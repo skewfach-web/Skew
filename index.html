@@ -432,6 +432,61 @@
       padding: 16px;
       border-radius: 12px;
     }
+    .glossary-section {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .glossary-section h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .glossary-section p.intro {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .glossary-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .glossary-card h3 {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .glossary-card p {
+      font-size: 0.84rem;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .methodology-note {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -490,6 +545,36 @@
         <tbody id="teamRows"></tbody>
       </table>
     </div>
+
+    <section class="glossary-section" id="metricsGuide">
+      <h2>Metrics Glossary &amp; Methodology</h2>
+      <p class="intro">Quick reference for reading Skew's efficiency ratings, pace estimates, and rolling last-20-game splits.</p>
+      <div class="glossary-grid">
+        <div class="glossary-card">
+          <h3>ORtg (Offensive Rating)</h3>
+          <p>Estimated points scored per 100 possessions. Measures offensive efficiency regardless of game tempo.</p>
+        </div>
+        <div class="glossary-card">
+          <h3>DRtg (Defensive Rating)</h3>
+          <p>Estimated points allowed per 100 possessions. Lower numbers indicate a stronger defense.</p>
+        </div>
+        <div class="glossary-card">
+          <h3>NetRtg (Net Rating)</h3>
+          <p>ORtg minus DRtg. Positive values show teams outscoring opponents per 100 possessions.</p>
+        </div>
+        <div class="glossary-card">
+          <h3>Pace</h3>
+          <p>Estimated possessions per 48 minutes. Higher pace means faster games and more scoring chances.</p>
+        </div>
+        <div class="glossary-card">
+          <h3>L20 Splits &amp; Home/Away</h3>
+          <p>Rolling form over each team's last 20 completed regular-season games, split by home and road venues.</p>
+        </div>
+      </div>
+      <p class="methodology-note">
+        Data covers active NBA regular-season games only and updates automatically each day. Exhibition and NBA Cup final games that do not count toward official standings are excluded from season records.
+      </p>
+    </section>
   </div>
 
   <div class="modal-backdrop" id="modalBackdrop">
@@ -562,6 +647,23 @@
       return `${firstRes}${count}`;
     };
 
+    const getHomeAwaySplits = (team) => {
+      const games = team.ultimos_20_partidos || [];
+      const calc = (list) => {
+        if (!list.length) return { record: "0-0", net: 0, gp: 0 };
+        let w = 0, l = 0, netSum = 0;
+        list.forEach(g => {
+          if (g.resultado === "W") w++;
+          else if (g.resultado === "L") l++;
+          netSum += Number(g.avanzadas_estimadas?.net_rtg ?? 0);
+        });
+        return { record: `${w}-${l}`, net: netSum / list.length, gp: list.length };
+      };
+      const home = games.filter(g => g.condicion === "local");
+      const away = games.filter(g => g.condicion !== "local");
+      return { home: calc(home), away: calc(away) };
+    };
+
     const populateMatchupSelects = () => {
       const sortedByName = [...allTeams].sort((a, b) => (a.nombre || "").localeCompare(b.nombre || ""));
       const selA = document.getElementById("teamASelect");
@@ -597,6 +699,7 @@
       const streak = getStreakText(team);
       const netVal = adv.net_rtg ?? 0;
       const l20NetVal = l20.net_rtg ?? 0;
+      const splits = getHomeAwaySplits(team);
 
       return `
         <div class="team-panel">
@@ -609,6 +712,8 @@
           <div class="metric-row"><span class="k">Pace</span><span class="v">${(adv.pace ?? 0).toFixed(1)}</span></div>
           <div class="metric-row"><span class="k">L20 Record &amp; Streak</span><span class="v">${l20.record || "-"} (${streak})</span></div>
           <div class="metric-row"><span class="k">L20 NetRtg</span><span class="v ${l20NetVal >= 0 ? "pos" : "neg"}">${fmtSigned(l20NetVal)}</span></div>
+          <div class="metric-row"><span class="k">L20 Home Split</span><span class="v ${splits.home.net >= 0 ? "pos" : "neg"}">${splits.home.record} (${fmtSigned(splits.home.net)})</span></div>
+          <div class="metric-row"><span class="k">L20 Road Split</span><span class="v ${splits.away.net >= 0 ? "pos" : "neg"}">${splits.away.record} (${fmtSigned(splits.away.net)})</span></div>
         </div>
       `;
     };
@@ -714,12 +819,15 @@
       document.getElementById("modalTitle").textContent = `${team.nombre} (${team.abreviatura})`;
       document.getElementById("modalSubtitle").textContent = `${team.conferencia} · ${team.division} — Last ${games.length} Games`;
 
+      const splits = getHomeAwaySplits(team);
       document.getElementById("modalSummary").innerHTML = `
         <div class="stat-box"><div class="label">L20 Record</div><div class="value">${l20.record || "-"}</div></div>
         <div class="stat-box"><div class="label">L20 ORtg</div><div class="value">${(l20.ortg ?? 0).toFixed(1)}</div></div>
         <div class="stat-box"><div class="label">L20 DRtg</div><div class="value">${(l20.drtg ?? 0).toFixed(1)}</div></div>
         <div class="stat-box"><div class="label">L20 NetRtg</div><div class="value ${(l20.net_rtg ?? 0) >= 0 ? "pos" : "neg"}">${fmtSigned(l20.net_rtg)}</div></div>
         <div class="stat-box"><div class="label">L20 Pace</div><div class="value">${(l20.pace ?? 0).toFixed(1)}</div></div>
+        <div class="stat-box"><div class="label">L20 Home</div><div class="value ${splits.home.net >= 0 ? "pos" : "neg"}">${splits.home.record}</div></div>
+        <div class="stat-box"><div class="label">L20 Road</div><div class="value ${splits.away.net >= 0 ? "pos" : "neg"}">${splits.away.record}</div></div>
       `;
 
       document.getElementById("modalGames").innerHTML = games.map(g => {
