@@ -1,9 +1,9 @@
 {
-  "actualizado_en": "2026-12-27T04:53:02.854784",
+  "actualizado_en": "2026-12-27T05:10:36.344317",
   "temporada": 2026,
   "total_equipos": 89,
   "total_partidos_temporada_cargados": 1231,
-  "total_partidos_finalizados_usados": 465,
+  "total_partidos_finalizados_usados": 464,
   "nota_metricas": "ORtg, DRtg, NetRtg y Pace se calculan a partir de los partidos finalizados de la temporada; si tu plan de balldontlie.io incluye endpoints avanzados/box score detallados, pueden integrarse aquí.",
   "equipos": [
     {
@@ -14,35 +14,35 @@
       "conferencia": "East",
       "division": "Atlantic",
       "temporada": {
-        "jugados": 32,
-        "ganados": 24,
+        "jugados": 31,
+        "ganados": 23,
         "perdidos": 8,
-        "pct_victorias": 0.75,
-        "pts_favor_prom": 113.5,
-        "pts_contra_prom": 103.2,
+        "pct_victorias": 0.742,
+        "pts_favor_prom": 114.2,
+        "pts_contra_prom": 103.9,
         "margen_prom": 10.3,
         "avanzadas": {
           "ortg": 107.2,
-          "drtg": 97.5,
-          "net_rtg": 9.7,
-          "pace": 105.9
+          "drtg": 97.6,
+          "net_rtg": 9.6,
+          "pace": 106.5
         },
         "promedios_por_cuarto": {
           "q1": {
-            "pts_favor_prom": 29.5,
-            "pts_contra_prom": 24.8
+            "pts_favor_prom": 29.6,
+            "pts_contra_prom": 24.9
           },
           "q2": {
-            "pts_favor_prom": 29.0,
-            "pts_contra_prom": 24.6
+            "pts_favor_prom": 29.1,
+            "pts_contra_prom": 24.7
           },
           "q3": {
-            "pts_favor_prom": 28.7,
-            "pts_contra_prom": 27.2
+            "pts_favor_prom": 29.0,
+            "pts_contra_prom": 27.5
           },
           "q4": {
             "pts_favor_prom": 25.6,
-            "pts_contra_prom": 26.0
+            "pts_contra_prom": 26.1
           }
         }
       },
@@ -50,9 +50,9 @@
         "partidos_incluidos": 20,
         "record": "14-6",
         "ortg": 107.1,
-        "drtg": 99.0,
-        "net_rtg": 8.1,
-        "pace": 105.5
+        "drtg": 99.3,
+        "net_rtg": 7.8,
+        "pace": 105.7
       },
       "ultimos_20_partidos": [
         {
@@ -689,97 +689,6 @@
               "name": "Celtics",
               "full_name": "Boston Celtics",
               "abbreviation": "BOS"
-            }
-          }
-        },
-        {
-          "game_id": 25248214,
-          "fecha": "2026-12-11",
-          "condicion": "local",
-          "rival": {
-            "id": 27,
-            "abreviatura": "SAS",
-            "nombre": "San Antonio Spurs"
-          },
-          "resultado": "W",
-          "puntos_a_favor": 94,
-          "puntos_en_contra": 84,
-          "diferencial": 10,
-          "periodos": 4,
-          "postseason": false,
-          "cuartos": {
-            "q1": {
-              "a_favor": 28,
-              "en_contra": 21
-            },
-            "q2": {
-              "a_favor": 25,
-              "en_contra": 19
-            },
-            "q3": {
-              "a_favor": 18,
-              "en_contra": 19
-            },
-            "q4": {
-              "a_favor": 23,
-              "en_contra": 25
-            }
-          },
-          "avanzadas_estimadas": {
-            "ortg": 106.0,
-            "drtg": 94.7,
-            "net_rtg": 11.3,
-            "pace": 88.7
-          },
-          "datos_crudos_partido": {
-            "id": 25248214,
-            "date": "2026-12-11",
-            "season": 2026,
-            "status": "Final",
-            "status_state": "final",
-            "period": 4,
-            "time": "Final",
-            "postseason": false,
-            "postponed": false,
-            "home_team_score": 94,
-            "visitor_team_score": 84,
-            "datetime": "2026-12-12T01:00:00.000Z",
-            "home_q1": 28,
-            "home_q2": 25,
-            "home_q3": 18,
-            "home_q4": 23,
-            "home_ot1": null,
-            "home_ot2": null,
-            "home_ot3": null,
-            "home_timeouts_remaining": 2,
-            "home_in_bonus": true,
-            "visitor_q1": 21,
-            "visitor_q2": 19,
-            "visitor_q3": 19,
-            "visitor_q4": 25,
-            "visitor_ot1": null,
-            "visitor_ot2": null,
-            "visitor_ot3": null,
-            "visitor_timeouts_remaining": 1,
-            "visitor_in_bonus": true,
-            "ist_stage": "Championship",
-            "home_team": {
-              "id": 2,
-              "conference": "East",
-              "division": "Atlantic",
-              "city": "Boston",
-              "name": "Celtics",
-              "full_name": "Boston Celtics",
-              "abbreviation": "BOS"
-            },
-            "visitor_team": {
-              "id": 27,
-              "conference": "West",
-              "division": "Southwest",
-              "city": "San Antonio",
-              "name": "Spurs",
-              "full_name": "San Antonio Spurs",
-              "abbreviation": "SAS"
             }
           }
         },
@@ -1874,6 +1783,97 @@
               "abbreviation": "DAL"
             }
           }
+        },
+        {
+          "game_id": 21718083,
+          "fecha": "2026-11-11",
+          "condicion": "visitante",
+          "rival": {
+            "id": 28,
+            "abreviatura": "TOR",
+            "nombre": "Toronto Raptors"
+          },
+          "resultado": "W",
+          "puntos_a_favor": 98,
+          "puntos_en_contra": 93,
+          "diferencial": 5,
+          "periodos": 4,
+          "postseason": false,
+          "cuartos": {
+            "q1": {
+              "a_favor": 29,
+              "en_contra": 38
+            },
+            "q2": {
+              "a_favor": 25,
+              "en_contra": 23
+            },
+            "q3": {
+              "a_favor": 21,
+              "en_contra": 19
+            },
+            "q4": {
+              "a_favor": 23,
+              "en_contra": 13
+            }
+          },
+          "avanzadas_estimadas": {
+            "ortg": 106.2,
+            "drtg": 100.8,
+            "net_rtg": 5.4,
+            "pace": 92.2
+          },
+          "datos_crudos_partido": {
+            "id": 21718083,
+            "date": "2026-11-11",
+            "season": 2026,
+            "status": "Final",
+            "status_state": "final",
+            "period": 4,
+            "time": "Final",
+            "postseason": false,
+            "postponed": false,
+            "home_team_score": 93,
+            "visitor_team_score": 98,
+            "datetime": "2026-11-12T00:00:00.000Z",
+            "home_q1": 38,
+            "home_q2": 23,
+            "home_q3": 19,
+            "home_q4": 13,
+            "home_ot1": null,
+            "home_ot2": null,
+            "home_ot3": null,
+            "home_timeouts_remaining": 0,
+            "home_in_bonus": false,
+            "visitor_q1": 29,
+            "visitor_q2": 25,
+            "visitor_q3": 21,
+            "visitor_q4": 23,
+            "visitor_ot1": null,
+            "visitor_ot2": null,
+            "visitor_ot3": null,
+            "visitor_timeouts_remaining": 1,
+            "visitor_in_bonus": true,
+            "ist_stage": null,
+            "home_team": {
+              "id": 28,
+              "conference": "East",
+              "division": "Atlantic",
+              "city": "Toronto",
+              "name": "Raptors",
+              "full_name": "Toronto Raptors",
+              "abbreviation": "TOR"
+            },
+            "visitor_team": {
+              "id": 2,
+              "conference": "East",
+              "division": "Atlantic",
+              "city": "Boston",
+              "name": "Celtics",
+              "full_name": "Boston Celtics",
+              "abbreviation": "BOS"
+            }
+          }
         }
       ]
     },
@@ -1885,45 +1885,45 @@
       "conferencia": "West",
       "division": "Southwest",
       "temporada": {
-        "jugados": 34,
+        "jugados": 33,
         "ganados": 27,
-        "perdidos": 7,
-        "pct_victorias": 0.794,
-        "pts_favor_prom": 114.0,
-        "pts_contra_prom": 104.9,
-        "margen_prom": 9.1,
+        "perdidos": 6,
+        "pct_victorias": 0.818,
+        "pts_favor_prom": 114.9,
+        "pts_contra_prom": 105.2,
+        "margen_prom": 9.7,
         "avanzadas": {
-          "ortg": 107.2,
-          "drtg": 98.7,
-          "net_rtg": 8.5,
-          "pace": 106.3
+          "ortg": 107.3,
+          "drtg": 98.2,
+          "net_rtg": 9.1,
+          "pace": 107.1
         },
         "promedios_por_cuarto": {
           "q1": {
-            "pts_favor_prom": 27.4,
+            "pts_favor_prom": 27.6,
             "pts_contra_prom": 27.6
           },
           "q2": {
-            "pts_favor_prom": 29.8,
+            "pts_favor_prom": 30.1,
             "pts_contra_prom": 25.4
           },
           "q3": {
-            "pts_favor_prom": 28.8,
-            "pts_contra_prom": 25.1
+            "pts_favor_prom": 29.1,
+            "pts_contra_prom": 25.3
           },
           "q4": {
-            "pts_favor_prom": 27.2,
-            "pts_contra_prom": 26.4
+            "pts_favor_prom": 27.3,
+            "pts_contra_prom": 26.5
           }
         }
       },
       "ultimos_20_resumen": {
         "partidos_incluidos": 20,
-        "record": "15-5",
-        "ortg": 107.0,
-        "drtg": 101.2,
-        "net_rtg": 5.8,
-        "pace": 103.3
+        "record": "16-4",
+        "ortg": 107.1,
+        "drtg": 100.3,
+        "net_rtg": 6.8,
+        "pace": 104.5
       },
       "ultimos_20_partidos": [
         {
@@ -2651,97 +2651,6 @@
               "name": "Clippers",
               "full_name": "LA Clippers",
               "abbreviation": "LAC"
-            }
-          }
-        },
-        {
-          "game_id": 25248214,
-          "fecha": "2026-12-11",
-          "condicion": "visitante",
-          "rival": {
-            "id": 2,
-            "abreviatura": "BOS",
-            "nombre": "Boston Celtics"
-          },
-          "resultado": "L",
-          "puntos_a_favor": 84,
-          "puntos_en_contra": 94,
-          "diferencial": -10,
-          "periodos": 4,
-          "postseason": false,
-          "cuartos": {
-            "q1": {
-              "a_favor": 21,
-              "en_contra": 28
-            },
-            "q2": {
-              "a_favor": 19,
-              "en_contra": 25
-            },
-            "q3": {
-              "a_favor": 19,
-              "en_contra": 18
-            },
-            "q4": {
-              "a_favor": 25,
-              "en_contra": 23
-            }
-          },
-          "avanzadas_estimadas": {
-            "ortg": 105.1,
-            "drtg": 117.6,
-            "net_rtg": -12.5,
-            "pace": 79.9
-          },
-          "datos_crudos_partido": {
-            "id": 25248214,
-            "date": "2026-12-11",
-            "season": 2026,
-            "status": "Final",
-            "status_state": "final",
-            "period": 4,
-            "time": "Final",
-            "postseason": false,
-            "postponed": false,
-            "home_team_score": 94,
-            "visitor_team_score": 84,
-            "datetime": "2026-12-12T01:00:00.000Z",
-            "home_q1": 28,
-            "home_q2": 25,
-            "home_q3": 18,
-            "home_q4": 23,
-            "home_ot1": null,
-            "home_ot2": null,
-            "home_ot3": null,
-            "home_timeouts_remaining": 2,
-            "home_in_bonus": true,
-            "visitor_q1": 21,
-            "visitor_q2": 19,
-            "visitor_q3": 19,
-            "visitor_q4": 25,
-            "visitor_ot1": null,
-            "visitor_ot2": null,
-            "visitor_ot3": null,
-            "visitor_timeouts_remaining": 1,
-            "visitor_in_bonus": true,
-            "ist_stage": "Championship",
-            "home_team": {
-              "id": 2,
-              "conference": "East",
-              "division": "Atlantic",
-              "city": "Boston",
-              "name": "Celtics",
-              "full_name": "Boston Celtics",
-              "abbreviation": "BOS"
-            },
-            "visitor_team": {
-              "id": 27,
-              "conference": "West",
-              "division": "Southwest",
-              "city": "San Antonio",
-              "name": "Spurs",
-              "full_name": "San Antonio Spurs",
-              "abbreviation": "SAS"
             }
           }
         },
@@ -3743,6 +3652,97 @@
               "name": "Pistons",
               "full_name": "Detroit Pistons",
               "abbreviation": "DET"
+            }
+          }
+        },
+        {
+          "game_id": 21718112,
+          "fecha": "2026-11-15",
+          "condicion": "visitante",
+          "rival": {
+            "id": 29,
+            "abreviatura": "UTA",
+            "nombre": "Utah Jazz"
+          },
+          "resultado": "W",
+          "puntos_a_favor": 110,
+          "puntos_en_contra": 102,
+          "diferencial": 8,
+          "periodos": 4,
+          "postseason": false,
+          "cuartos": {
+            "q1": {
+              "a_favor": 31,
+              "en_contra": 33
+            },
+            "q2": {
+              "a_favor": 27,
+              "en_contra": 22
+            },
+            "q3": {
+              "a_favor": 23,
+              "en_contra": 26
+            },
+            "q4": {
+              "a_favor": 29,
+              "en_contra": 21
+            }
+          },
+          "avanzadas_estimadas": {
+            "ortg": 107.0,
+            "drtg": 99.2,
+            "net_rtg": 7.8,
+            "pace": 102.8
+          },
+          "datos_crudos_partido": {
+            "id": 21718112,
+            "date": "2026-11-15",
+            "season": 2026,
+            "status": "Final",
+            "status_state": "final",
+            "period": 4,
+            "time": "Final",
+            "postseason": false,
+            "postponed": false,
+            "home_team_score": 102,
+            "visitor_team_score": 110,
+            "datetime": "2026-11-15T22:00:00.000Z",
+            "home_q1": 33,
+            "home_q2": 22,
+            "home_q3": 26,
+            "home_q4": 21,
+            "home_ot1": null,
+            "home_ot2": null,
+            "home_ot3": null,
+            "home_timeouts_remaining": 1,
+            "home_in_bonus": false,
+            "visitor_q1": 31,
+            "visitor_q2": 27,
+            "visitor_q3": 23,
+            "visitor_q4": 29,
+            "visitor_ot1": null,
+            "visitor_ot2": null,
+            "visitor_ot3": null,
+            "visitor_timeouts_remaining": 2,
+            "visitor_in_bonus": true,
+            "ist_stage": null,
+            "home_team": {
+              "id": 29,
+              "conference": "West",
+              "division": "Northwest",
+              "city": "Utah",
+              "name": "Jazz",
+              "full_name": "Utah Jazz",
+              "abbreviation": "UTA"
+            },
+            "visitor_team": {
+              "id": 27,
+              "conference": "West",
+              "division": "Southwest",
+              "city": "San Antonio",
+              "name": "Spurs",
+              "full_name": "San Antonio Spurs",
+              "abbreviation": "SAS"
             }
           }
         }
