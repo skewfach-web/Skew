@@ -1,9 +1,9 @@
 {
-  "actualizado_en": "2026-12-27T05:33:00.364977",
+  "actualizado_en": "2026-12-27T10:30:29.440222",
   "temporada": 2026,
   "total_equipos": 30,
   "total_partidos_temporada_cargados": 1231,
-  "total_partidos_finalizados_usados": 464,
+  "total_partidos_finalizados_usados": 465,
   "nota_metricas": "ORtg, DRtg, NetRtg y Pace se calculan a partir de los partidos finalizados de la temporada; si tu plan de balldontlie.io incluye endpoints avanzados/box score detallados, pueden integrarse aquí.",
   "equipos": [
     {
@@ -5627,35 +5627,35 @@
       "conferencia": "West",
       "division": "Southwest",
       "temporada": {
-        "jugados": 32,
-        "ganados": 21,
+        "jugados": 33,
+        "ganados": 22,
         "perdidos": 11,
-        "pct_victorias": 0.656,
-        "pts_favor_prom": 115.5,
-        "pts_contra_prom": 108.8,
-        "margen_prom": 6.8,
+        "pct_victorias": 0.667,
+        "pts_favor_prom": 115.7,
+        "pts_contra_prom": 108.5,
+        "margen_prom": 7.2,
         "avanzadas": {
           "ortg": 107.3,
-          "drtg": 101.0,
-          "net_rtg": 6.3,
-          "pace": 107.6
+          "drtg": 100.6,
+          "net_rtg": 6.7,
+          "pace": 107.8
         },
         "promedios_por_cuarto": {
           "q1": {
-            "pts_favor_prom": 28.4,
-            "pts_contra_prom": 28.4
+            "pts_favor_prom": 28.5,
+            "pts_contra_prom": 28.1
           },
           "q2": {
-            "pts_favor_prom": 29.4,
+            "pts_favor_prom": 29.6,
             "pts_contra_prom": 26.9
           },
           "q3": {
-            "pts_favor_prom": 29.1,
-            "pts_contra_prom": 27.2
+            "pts_favor_prom": 29.2,
+            "pts_contra_prom": 27.3
           },
           "q4": {
-            "pts_favor_prom": 28.3,
-            "pts_contra_prom": 25.9
+            "pts_favor_prom": 28.1,
+            "pts_contra_prom": 25.8
           }
         }
       },
@@ -5663,11 +5663,102 @@
         "partidos_incluidos": 20,
         "record": "13-7",
         "ortg": 107.0,
-        "drtg": 102.9,
-        "net_rtg": 4.1,
-        "pace": 105.3
+        "drtg": 102.8,
+        "net_rtg": 4.2,
+        "pace": 105.0
       },
       "ultimos_20_partidos": [
+        {
+          "game_id": 21718363,
+          "fecha": "2026-12-26",
+          "condicion": "visitante",
+          "rival": {
+            "id": 13,
+            "abreviatura": "LAC",
+            "nombre": "LA Clippers"
+          },
+          "resultado": "W",
+          "puntos_a_favor": 122,
+          "puntos_en_contra": 100,
+          "diferencial": 22,
+          "periodos": 4,
+          "postseason": false,
+          "cuartos": {
+            "q1": {
+              "a_favor": 32,
+              "en_contra": 19
+            },
+            "q2": {
+              "a_favor": 36,
+              "en_contra": 28
+            },
+            "q3": {
+              "a_favor": 31,
+              "en_contra": 31
+            },
+            "q4": {
+              "a_favor": 23,
+              "en_contra": 22
+            }
+          },
+          "avanzadas_estimadas": {
+            "ortg": 107.6,
+            "drtg": 88.2,
+            "net_rtg": 19.4,
+            "pace": 113.4
+          },
+          "datos_crudos_partido": {
+            "id": 21718363,
+            "date": "2026-12-26",
+            "season": 2026,
+            "status": "Final",
+            "status_state": "final",
+            "period": 4,
+            "time": "Final",
+            "postseason": false,
+            "postponed": false,
+            "home_team_score": 100,
+            "visitor_team_score": 122,
+            "datetime": "2026-12-27T03:30:00.000Z",
+            "home_q1": 19,
+            "home_q2": 28,
+            "home_q3": 31,
+            "home_q4": 22,
+            "home_ot1": null,
+            "home_ot2": null,
+            "home_ot3": null,
+            "home_timeouts_remaining": 2,
+            "home_in_bonus": false,
+            "visitor_q1": 32,
+            "visitor_q2": 36,
+            "visitor_q3": 31,
+            "visitor_q4": 23,
+            "visitor_ot1": null,
+            "visitor_ot2": null,
+            "visitor_ot3": null,
+            "visitor_timeouts_remaining": 2,
+            "visitor_in_bonus": true,
+            "ist_stage": null,
+            "home_team": {
+              "id": 13,
+              "conference": "West",
+              "division": "Pacific",
+              "city": "LA",
+              "name": "Clippers",
+              "full_name": "LA Clippers",
+              "abbreviation": "LAC"
+            },
+            "visitor_team": {
+              "id": 15,
+              "conference": "West",
+              "division": "Southwest",
+              "city": "Memphis",
+              "name": "Grizzlies",
+              "full_name": "Memphis Grizzlies",
+              "abbreviation": "MEM"
+            }
+          }
+        },
         {
           "game_id": 21718343,
           "fecha": "2026-12-23",
@@ -7394,97 +7485,6 @@
               "name": "Grizzlies",
               "full_name": "Memphis Grizzlies",
               "abbreviation": "MEM"
-            }
-          }
-        },
-        {
-          "game_id": 21718107,
-          "fecha": "2026-11-14",
-          "condicion": "local",
-          "rival": {
-            "id": 3,
-            "abreviatura": "BKN",
-            "nombre": "Brooklyn Nets"
-          },
-          "resultado": "W",
-          "puntos_a_favor": 129,
-          "puntos_en_contra": 110,
-          "diferencial": 19,
-          "periodos": 4,
-          "postseason": false,
-          "cuartos": {
-            "q1": {
-              "a_favor": 38,
-              "en_contra": 23
-            },
-            "q2": {
-              "a_favor": 33,
-              "en_contra": 31
-            },
-            "q3": {
-              "a_favor": 32,
-              "en_contra": 30
-            },
-            "q4": {
-              "a_favor": 26,
-              "en_contra": 26
-            }
-          },
-          "avanzadas_estimadas": {
-            "ortg": 107.9,
-            "drtg": 92.0,
-            "net_rtg": 15.9,
-            "pace": 119.5
-          },
-          "datos_crudos_partido": {
-            "id": 21718107,
-            "date": "2026-11-14",
-            "season": 2026,
-            "status": "Final",
-            "status_state": "final",
-            "period": 4,
-            "time": "Final",
-            "postseason": false,
-            "postponed": false,
-            "home_team_score": 129,
-            "visitor_team_score": 110,
-            "datetime": "2026-11-15T01:00:00.000Z",
-            "home_q1": 38,
-            "home_q2": 33,
-            "home_q3": 32,
-            "home_q4": 26,
-            "home_ot1": null,
-            "home_ot2": null,
-            "home_ot3": null,
-            "home_timeouts_remaining": 1,
-            "home_in_bonus": true,
-            "visitor_q1": 23,
-            "visitor_q2": 31,
-            "visitor_q3": 30,
-            "visitor_q4": 26,
-            "visitor_ot1": null,
-            "visitor_ot2": null,
-            "visitor_ot3": null,
-            "visitor_timeouts_remaining": 1,
-            "visitor_in_bonus": false,
-            "ist_stage": null,
-            "home_team": {
-              "id": 15,
-              "conference": "West",
-              "division": "Southwest",
-              "city": "Memphis",
-              "name": "Grizzlies",
-              "full_name": "Memphis Grizzlies",
-              "abbreviation": "MEM"
-            },
-            "visitor_team": {
-              "id": 3,
-              "conference": "East",
-              "division": "Atlantic",
-              "city": "Brooklyn",
-              "name": "Nets",
-              "full_name": "Brooklyn Nets",
-              "abbreviation": "BKN"
             }
           }
         }
@@ -50531,47 +50531,138 @@
       "conferencia": "West",
       "division": "Pacific",
       "temporada": {
-        "jugados": 29,
+        "jugados": 30,
         "ganados": 6,
-        "perdidos": 23,
-        "pct_victorias": 0.207,
-        "pts_favor_prom": 108.3,
-        "pts_contra_prom": 115.8,
-        "margen_prom": -7.5,
+        "perdidos": 24,
+        "pct_victorias": 0.2,
+        "pts_favor_prom": 108.1,
+        "pts_contra_prom": 116.0,
+        "margen_prom": -8.0,
         "avanzadas": {
           "ortg": 106.9,
-          "drtg": 114.3,
-          "net_rtg": -7.4,
-          "pace": 101.3
+          "drtg": 114.8,
+          "net_rtg": -7.9,
+          "pace": 101.1
         },
         "promedios_por_cuarto": {
           "q1": {
-            "pts_favor_prom": 27.5,
-            "pts_contra_prom": 27.4
+            "pts_favor_prom": 27.2,
+            "pts_contra_prom": 27.6
           },
           "q2": {
             "pts_favor_prom": 27.3,
-            "pts_contra_prom": 27.0
+            "pts_contra_prom": 27.3
           },
           "q3": {
-            "pts_favor_prom": 26.9,
+            "pts_favor_prom": 27.0,
             "pts_contra_prom": 31.0
           },
           "q4": {
-            "pts_favor_prom": 26.1,
-            "pts_contra_prom": 29.5
+            "pts_favor_prom": 25.9,
+            "pts_contra_prom": 29.3
           }
         }
       },
       "ultimos_20_resumen": {
         "partidos_incluidos": 20,
         "record": "4-16",
-        "ortg": 106.8,
-        "drtg": 116.4,
-        "net_rtg": -9.6,
-        "pace": 99.7
+        "ortg": 106.7,
+        "drtg": 116.5,
+        "net_rtg": -9.8,
+        "pace": 99.3
       },
       "ultimos_20_partidos": [
+        {
+          "game_id": 21718363,
+          "fecha": "2026-12-26",
+          "condicion": "local",
+          "rival": {
+            "id": 15,
+            "abreviatura": "MEM",
+            "nombre": "Memphis Grizzlies"
+          },
+          "resultado": "L",
+          "puntos_a_favor": 100,
+          "puntos_en_contra": 122,
+          "diferencial": -22,
+          "periodos": 4,
+          "postseason": false,
+          "cuartos": {
+            "q1": {
+              "a_favor": 19,
+              "en_contra": 32
+            },
+            "q2": {
+              "a_favor": 28,
+              "en_contra": 36
+            },
+            "q3": {
+              "a_favor": 31,
+              "en_contra": 31
+            },
+            "q4": {
+              "a_favor": 22,
+              "en_contra": 23
+            }
+          },
+          "avanzadas_estimadas": {
+            "ortg": 106.4,
+            "drtg": 129.8,
+            "net_rtg": -23.4,
+            "pace": 94.0
+          },
+          "datos_crudos_partido": {
+            "id": 21718363,
+            "date": "2026-12-26",
+            "season": 2026,
+            "status": "Final",
+            "status_state": "final",
+            "period": 4,
+            "time": "Final",
+            "postseason": false,
+            "postponed": false,
+            "home_team_score": 100,
+            "visitor_team_score": 122,
+            "datetime": "2026-12-27T03:30:00.000Z",
+            "home_q1": 19,
+            "home_q2": 28,
+            "home_q3": 31,
+            "home_q4": 22,
+            "home_ot1": null,
+            "home_ot2": null,
+            "home_ot3": null,
+            "home_timeouts_remaining": 2,
+            "home_in_bonus": false,
+            "visitor_q1": 32,
+            "visitor_q2": 36,
+            "visitor_q3": 31,
+            "visitor_q4": 23,
+            "visitor_ot1": null,
+            "visitor_ot2": null,
+            "visitor_ot3": null,
+            "visitor_timeouts_remaining": 2,
+            "visitor_in_bonus": true,
+            "ist_stage": null,
+            "home_team": {
+              "id": 13,
+              "conference": "West",
+              "division": "Pacific",
+              "city": "LA",
+              "name": "Clippers",
+              "full_name": "LA Clippers",
+              "abbreviation": "LAC"
+            },
+            "visitor_team": {
+              "id": 15,
+              "conference": "West",
+              "division": "Southwest",
+              "city": "Memphis",
+              "name": "Grizzlies",
+              "full_name": "Memphis Grizzlies",
+              "abbreviation": "MEM"
+            }
+          }
+        },
         {
           "game_id": 21718349,
           "fecha": "2026-12-23",
@@ -52298,97 +52389,6 @@
               "name": "Thunder",
               "full_name": "Oklahoma City Thunder",
               "abbreviation": "OKC"
-            }
-          }
-        },
-        {
-          "game_id": 21718076,
-          "fecha": "2026-11-10",
-          "condicion": "visitante",
-          "rival": {
-            "id": 24,
-            "abreviatura": "PHX",
-            "nombre": "Phoenix Suns"
-          },
-          "resultado": "L",
-          "puntos_a_favor": 110,
-          "puntos_en_contra": 133,
-          "diferencial": -23,
-          "periodos": 4,
-          "postseason": false,
-          "cuartos": {
-            "q1": {
-              "a_favor": 18,
-              "en_contra": 29
-            },
-            "q2": {
-              "a_favor": 29,
-              "en_contra": 35
-            },
-            "q3": {
-              "a_favor": 25,
-              "en_contra": 35
-            },
-            "q4": {
-              "a_favor": 38,
-              "en_contra": 34
-            }
-          },
-          "avanzadas_estimadas": {
-            "ortg": 107.0,
-            "drtg": 129.4,
-            "net_rtg": -22.4,
-            "pace": 102.8
-          },
-          "datos_crudos_partido": {
-            "id": 21718076,
-            "date": "2026-11-10",
-            "season": 2026,
-            "status": "Final",
-            "status_state": "final",
-            "period": 4,
-            "time": "Final",
-            "postseason": false,
-            "postponed": false,
-            "home_team_score": 133,
-            "visitor_team_score": 110,
-            "datetime": "2026-11-11T02:00:00.000Z",
-            "home_q1": 29,
-            "home_q2": 35,
-            "home_q3": 35,
-            "home_q4": 34,
-            "home_ot1": null,
-            "home_ot2": null,
-            "home_ot3": null,
-            "home_timeouts_remaining": 2,
-            "home_in_bonus": true,
-            "visitor_q1": 18,
-            "visitor_q2": 29,
-            "visitor_q3": 25,
-            "visitor_q4": 38,
-            "visitor_ot1": null,
-            "visitor_ot2": null,
-            "visitor_ot3": null,
-            "visitor_timeouts_remaining": 1,
-            "visitor_in_bonus": true,
-            "ist_stage": null,
-            "home_team": {
-              "id": 24,
-              "conference": "West",
-              "division": "Pacific",
-              "city": "Phoenix",
-              "name": "Suns",
-              "full_name": "Phoenix Suns",
-              "abbreviation": "PHX"
-            },
-            "visitor_team": {
-              "id": 13,
-              "conference": "West",
-              "division": "Pacific",
-              "city": "LA",
-              "name": "Clippers",
-              "full_name": "LA Clippers",
-              "abbreviation": "LAC"
             }
           }
         }
