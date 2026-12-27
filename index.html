@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skew — NBA Advanced Analytics</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131822;
+      --card-hover: #1a2130;
+      --border: #232c3d;
+      --text: #e6ebf5;
+      --muted: #8b98b1;
+      --accent: #3b82f6;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand h1 span { color: var(--accent); }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .meta {
+      text-align: right;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .controls input,
+    .controls button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+    }
+
+    .controls input {
+      flex: 1;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .controls input:focus { border-color: var(--accent); }
+
+    .controls button {
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .controls button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    th:first-child, td:first-child,
+    th:nth-child(2), td:nth-child(2) {
+      text-align: left;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    th:hover { color: var(--text); }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    tbody tr:hover { background: var(--card-hover); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .team-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .abbr {
+      display: inline-block;
+      width: 42px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 0;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+
+    .pos { color: var(--green); font-weight: 600; }
+    .neg { color: var(--red); font-weight: 600; }
+    .muted { color: var(--muted); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 980px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    .close-btn:hover { background: var(--card-hover); }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .stat-box .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+    .stat-box .value { font-size: 1.2rem; font-weight: 700; margin-top: 2px; }
+
+    .badge-w { color: var(--green); font-weight: 700; }
+    .badge-l { color: var(--red); font-weight: 700; }
+
+    .error-box {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid var(--red);
+      color: #fecaca;
+      padding: 16px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1><span>Skew</span> NBA</h1>
+        <p>Automated Team Advanced Metrics &amp; Last 20 Games</p>
+      </div>
+      <div class="meta" id="metaInfo">Loading data...</div>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search team (e.g. Celtics, LAL, Denver)..." />
+      <button class="active" data-conf="ALL">All</button>
+      <button data-conf="East">East</button>
+      <button data-conf="West">West</button>
+    </div>
+
+    <div id="content" class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th data-sort="nombre">Team</th>
+            <th data-sort="pct">W-L</th>
+            <th data-sort="ortg">ORtg</th>
+            <th data-sort="drtg">DRtg</th>
+            <th data-sort="net_rtg">NetRtg</th>
+            <th data-sort="pace">Pace</th>
+            <th data-sort="pts_f">PTS/G</th>
+            <th data-sort="pts_c">OPP/G</th>
+            <th data-sort="l20_net">L20 Net</th>
+          </tr>
+        </thead>
+        <tbody id="teamRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">Team</h2>
+          <p class="muted" id="modalSubtitle"></p>
+        </div>
+        <button class="close-btn" id="closeModal">Close</button>
+      </div>
+      <div class="summary-grid" id="modalSummary"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Matchup</th>
+              <th>Res</th>
+              <th>Score</th>
+              <th>Diff</th>
+              <th>ORtg</th>
+              <th>DRtg</th>
+              <th>Net</th>
+              <th>Pace</th>
+              <th>Q1-Q4</th>
+            </tr>
+          </thead>
+          <tbody id="modalGames"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allTeams = [];
+    let currentConf = "ALL";
+    let sortKey = "net_rtg";
+    let sortDesc = true;
+
+    const getSortValue = (t, key) => {
+      switch (key) {
+        case "nombre": return t.nombre || "";
+        case "pct": return t.temporada?.pct_victorias ?? 0;
+        case "ortg": return t.temporada?.avanzadas?.ortg ?? 0;
+        case "drtg": return t.temporada?.avanzadas?.drtg ?? 0;
+        case "net_rtg": return t.temporada?.avanzadas?.net_rtg ?? 0;
+        case "pace": return t.temporada?.avanzadas?.pace ?? 0;
+        case "pts_f": return t.temporada?.pts_favor_prom ?? 0;
+        case "pts_c": return t.temporada?.pts_contra_prom ?? 0;
+        case "l20_net": return t.ultimos_20_resumen?.net_rtg ?? 0;
+        default: return 0;
+      }
+    };
+
+    const fmtSigned = (n) => {
+      const val = Number(n ?? 0);
+      return (val > 0 ? "+" : "") + val.toFixed(1);
+    };
+
+    const renderTable = () => {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      let filtered = allTeams.filter(t => {
+        const matchConf = currentConf === "ALL" || (t.conferencia || "") === currentConf;
+        const matchText =
+          !query ||
+          (t.nombre || "").toLowerCase().includes(query) ||
+          (t.abreviatura || "").toLowerCase().includes(query) ||
+          (t.ciudad || "").toLowerCase().includes(query);
+        return matchConf && matchText;
+      });
+
+      filtered.sort((a, b) => {
+        const va = getSortValue(a, sortKey);
+        const vb = getSortValue(b, sortKey);
+        if (typeof va === "string") return sortDesc ? vb.localeCompare(va) : va.localeCompare(vb);
+        return sortDesc ? vb - va : va - vb;
+      });
+
+      const tbody = document.getElementById("teamRows");
+      tbody.innerHTML = filtered.map((t, idx) => {
+        const s = t.temporada || {};
+        const adv = s.avanzadas || {};
+        const l20 = t.ultimos_20_resumen || {};
+        const netClass = (adv.net_rtg ?? 0) >= 0 ? "pos" : "neg";
+        const l20Class = (l20.net_rtg ?? 0) >= 0 ? "pos" : "neg";
+
+        return `
+          <tr data-id="${t.id}">
+            <td class="muted">${idx + 1}</td>
+            <td>
+              <div class="team-cell">
+                <span class="abbr">${t.abreviatura}</span>
+                <span>${t.nombre}</span>
+              </div>
+            </td>
+            <td>${s.ganados ?? 0}-${s.perdidos ?? 0}</td>
+            <td>${(adv.ortg ?? 0).toFixed(1)}</td>
+            <td>${(adv.drtg ?? 0).toFixed(1)}</td>
+            <td class="${netClass}">${fmtSigned(adv.net_rtg)}</td>
+            <td>${(adv.pace ?? 0).toFixed(1)}</td>
+            <td>${(s.pts_favor_prom ?? 0).toFixed(1)}</td>
+            <td>${(s.pts_contra_prom ?? 0).toFixed(1)}</td>
+            <td class="${l20Class}">${fmtSigned(l20.net_rtg)} <span class="muted">(${l20.record || "-"})</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr").forEach(row => {
+        row.addEventListener("click", () => {
+          const team = allTeams.find(x => String(x.id) === row.dataset.id);
+          if (team) openModal(team);
+        });
+      });
+    };
+
+    const openModal = (team) => {
+      const l20 = team.ultimos_20_resumen || {};
+      const games = team.ultimos_20_partidos || [];
+
+      document.getElementById("modalTitle").textContent = `${team.nombre} (${team.abreviatura})`;
+      document.getElementById("modalSubtitle").textContent = `${team.conferencia} · ${team.division} — Last ${games.length} Games`;
+
+      document.getElementById("modalSummary").innerHTML = `
+        <div class="stat-box"><div class="label">L20 Record</div><div class="value">${l20.record || "-"}</div></div>
+        <div class="stat-box"><div class="label">L20 ORtg</div><div class="value">${(l20.ortg ?? 0).toFixed(1)}</div></div>
+        <div class="stat-box"><div class="label">L20 DRtg</div><div class="value">${(l20.drtg ?? 0).toFixed(1)}</div></div>
+        <div class="stat-box"><div class="label">L20 NetRtg</div><div class="value ${(l20.net_rtg ?? 0) >= 0 ? "pos" : "neg"}">${fmtSigned(l20.net_rtg)}</div></div>
+        <div class="stat-box"><div class="label">L20 Pace</div><div class="value">${(l20.pace ?? 0).toFixed(1)}</div></div>
+      `;
+
+      document.getElementById("modalGames").innerHTML = games.map(g => {
+        const adv = g.avanzadas_estimadas || {};
+        const q = g.cuartos || {};
+        const qText = ["q1", "q2", "q3", "q4"]
+          .map(k => q[k]?.a_favor ?? "-")
+          .join(" / ");
+        const vs = g.condicion === "local" ? "vs" : "@";
+        const resClass = g.resultado === "W" ? "badge-w" : "badge-l";
+        const diffClass = (g.diferencial ?? 0) >= 0 ? "pos" : "neg";
+
+        return `
+          <tr>
+            <td class="muted">${g.fecha || "-"}</td>
+            <td>${vs} ${g.rival?.abreviatura || "-"}</td>
+            <td class="${resClass}">${g.resultado}</td>
+            <td>${g.puntos_a_favor}-${g.puntos_en_contra}</td>
+            <td class="${diffClass}">${g.diferencial > 0 ? "+" : ""}${g.diferencial}</td>
+            <td>${(adv.ortg ?? 0).toFixed(1)}</td>
+            <td>${(adv.drtg ?? 0).toFixed(1)}</td>
+            <td class="${(adv.net_rtg ?? 0) >= 0 ? "pos" : "neg"}">${fmtSigned(adv.net_rtg)}</td>
+            <td>${(adv.pace ?? 0).toFixed(1)}</td>
+            <td class="muted">${qText}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("modalBackdrop").classList.add("open");
+    };
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") {
+        document.getElementById("modalBackdrop").classList.remove("open");
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderTable);
+
+    document.querySelectorAll(".controls button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".controls button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentConf = btn.dataset.conf;
+        renderTable();
+      });
+    });
+
+    document.querySelectorAll("th[data-sort]").forEach(th => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (sortKey === key) sortDesc = !sortDesc;
+        else { sortKey = key; sortDesc = key !== "nombre" && key !== "drtg"; }
+        renderTable();
+      });
+    });
+
+    async function loadData() {
+      try {
+        const res = await fetch("./datos.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        allTeams = data.equipos || [];
+
+        const dt = data.actualizado_en ? new Date(data.actualizado_en).toLocaleString() : "N/A";
+        document.getElementById("metaInfo").innerHTML = `
+          Season ${data.temporada || "2026"} · ${data.total_partidos_finalizados_usados ?? 0} games<br />
+          Updated: ${dt}
+        `;
+        renderTable();
+      } catch (err) {
+        document.getElementById("content").innerHTML = `
+          <div class="error-box">
+            <strong>Could not load datos.json</strong><br />
+            Make sure <code>index.html</code> and <code>datos.json</code> are in the same folder on GitHub/Vercel. (${err.message})
+          </div>
+        `;
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
