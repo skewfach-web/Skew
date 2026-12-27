@@ -210,6 +210,8 @@ def main():
     finalizados = [
         p for p in partidos
         if str(p.get("status", "")).lower() == "final"
+        and not p.get("postseason", False)
+        and str(p.get("ist_stage") or "").lower() not in ("final", "finals")
         and p.get("home_team_score") is not None
         and p.get("visitor_team_score") is not None
     ]
