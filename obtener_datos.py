@@ -219,13 +219,20 @@ def main():
 
     resumen_equipos = []
     for eq in equipos:
+        conf = eq.get("conference")
+        if conf not in ("East", "West"):
+            continue
+
         stats = calcular_estadisticas_equipo(eq, finalizados)
+        if stats["temporada"]["jugados"] == 0:
+            continue
+
         resumen_equipos.append({
             "id": eq.get("id"),
             "abreviatura": eq.get("abbreviation"),
             "nombre": eq.get("full_name"),
             "ciudad": eq.get("city"),
-            "conferencia": eq.get("conference"),
+            "conferencia": conf,
             "division": eq.get("division"),
             **stats,
         })
