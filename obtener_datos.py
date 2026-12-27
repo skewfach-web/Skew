@@ -11,7 +11,8 @@ headers = {
 }
 
 params = {
-    "per_page": 10
+    "per_page": 10,
+    "seasons[]": [2026]
 }
 
 respuesta = requests.get(URL, headers=headers, params=params, timeout=15)
