@@ -8,6 +8,7 @@ API_KEY = os.environ.get("BALLDONTLIE_API_KEY", "TU_API_KEY_AQUI")
 BASE_URL = "https://api.balldontlie.io/v1"
 TEMPORADA = 2026
 ULTIMOS_N_PARTIDOS = 20
+JUEGOS_EXCLUIDOS_RECORD = {25248214}
 
 HEADERS = {"Authorization": API_KEY}
 
@@ -211,7 +212,7 @@ def main():
         p for p in partidos
         if str(p.get("status", "")).lower() == "final"
         and not p.get("postseason", False)
-        and str(p.get("ist_stage") or "").lower() not in ("final", "finals")
+        and p.get("id") not in JUEGOS_EXCLUIDOS_RECORD
         and p.get("home_team_score") is not None
         and p.get("visitor_team_score") is not None
     ]
