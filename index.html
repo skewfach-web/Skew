@@ -543,6 +543,197 @@
 
     .trend-up { color: #4ade80; font-weight: 700; }
     .trend-down { color: #f87171; font-weight: 700; }
+
+    .vip-nav-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-vip {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border: 1px solid #3b82f6;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-login {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .vip-section {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .vip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .vip-header h2 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+    }
+
+    .vip-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .tier-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tier-card.featured {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.25);
+    }
+
+    .tier-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93c5fd;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .tier-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .tier-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .tier-price span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .tier-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 7px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .tier-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tier-card.featured .tier-btn {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #fff;
+    }
+
+    .auth-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .auth-backdrop.open {
+      display: flex;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .auth-box h3 {
+      margin: 0 0 6px;
+    }
+
+    .auth-box p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .auth-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .auth-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .auth-status {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: #4ade80;
+    }
   </style>
 </head>
 <body>
@@ -552,8 +743,82 @@
         <div class="brand-tag">NBA Analytics · Automated Daily Feed</div>
         <h1><span>Skew</span> Basketball</h1>
         <p>Team efficiency ratings, pace splits, head-to-head matchups &amp; rolling last-20-game logs</p>
+      </div><div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+    <div class="vip-nav-group">
+      <button type="button" class="btn-login" id="openAuthBtn">Email Sign In</button>
+      <button type="button" class="btn-vip" id="jumpVipBtn">VIP Plans</button>
+    </div>
+    <div class="meta" id="metaInfo">Loading season feed...</div>
+        <section class="vip-section" id="vipSection">
+      <div class="vip-header">
+        <div>
+          <h2>Skew Membership Tiers</h2>
+          <p>Team-level quantitative edges, margin volatility, and audit tools. Email-only registration—no phone required.</p>
+        </div>
+        <span class="muted" id="activePlanBadge">Current status: Free</span>
       </div>
-      <div class="meta" id="metaInfo">Loading season feed...</div>
+
+      <div class="tiers-grid">
+        <div class="tier-card">
+          <div>
+            <div class="tier-tag">Tier 1 · Core</div>
+            <div class="tier-name">Core / Edge</div>
+            <div class="tier-price">$14 <span>/ month</span></div>
+            <ul class="tier-list">
+              <li>• Daily matchup pace &amp; rating projections</li>
+              <li>• Side &amp; total point edge vs. reference line</li>
+              <li>• Clean pre-slate slate overview</li>
+            </ul>
+          </div>
+          <button type="button" class="tier-btn select-tier-btn" data-tier="Tier 1 — Core / Edge ($14/mo)">Select Tier 1</button>
+        </div>
+
+        <div class="tier-card featured">
+          <div>
+            <div class="tier-tag">Tier 2 · Pro</div>
+            <div class="tier-name">Pro / Volatility &amp; Splits</div>
+            <div class="tier-price">$29 <span>/ month</span></div>
+            <ul class="tier-list">
+              <li>• Everything in Core / Edge</li>
+              <li>• Rolling Last-10 / Last-20 &amp; margin std. dev. (σ)</li>
+              <li>• Home/Road &amp; situational split filters</li>
+            </ul>
+          </div>
+          <button type="button" class="tier-btn select-tier-btn" data-tier="Tier 2 — Pro / Volatility & Splits ($29/mo)">Select Tier 2</button>
+        </div>
+
+        <div class="tier-card">
+          <div>
+            <div class="tier-tag">Tier 3 · Sharp Desk</div>
+            <div class="tier-name">Sharp / Desk &amp; Audit</div>
+            <div class="tier-price">$79 <span>/ month</span></div>
+            <ul class="tier-list">
+              <li>• Top daily edges ranked by model-vs-market gap</li>
+              <li>• Auditable track record, CLV &amp; ROI by edge tier</li>
+              <li>• Schedule/margin stability &amp; advanced filters</li>
+            </ul>
+          </div>
+          <button type="button" class="tier-btn select-tier-btn" data-tier="Tier 3 — Sharp / Desk & Audit ($79/mo)">Select Tier 3</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="auth-backdrop" id="authBackdrop">
+    <div class="auth-box">
+      <h3 id="authTitle">Continue with Email</h3>
+      <p id="authSubtitle">Register or sign in with your email address only. Payment methods will connect in the next step.</p>
+      <form id="authForm">
+        <input type="email" class="auth-input" id="authEmail" placeholder="you@example.com" required />
+        <div class="auth-actions">
+          <button type="button" class="btn-login" id="closeAuthBtn">Cancel</button>
+          <button type="submit" class="btn-vip">Save Email</button>
+        </div>
+        <div class="auth-status" id="authStatus"></div>
+      </form>
+    </div>
+  </div>
+  </div>
     </header>
 
     <div class="section-title">
@@ -1050,6 +1315,51 @@
     }
 
     loadData();
+    let selectedTierLabel = "Tier 2 — Pro / Volatility & Splits ($29/mo)";
+
+    const openAuthModal = (tierText = "") => {
+      if (tierText) selectedTierLabel = tierText;
+      document.getElementById("authTitle").textContent = "Email Access & Plan Preview";
+      document.getElementById("authSubtitle").textContent = `Selected: ${selectedTierLabel}. Enter your email to register (checkout activates next).`;
+      document.getElementById("authStatus").textContent = "";
+      document.getElementById("authBackdrop").classList.add("open");
+    };
+
+    document.getElementById("jumpVipBtn")?.addEventListener("click", () => {
+      document.getElementById("vipSection")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("openAuthBtn")?.addEventListener("click", () => openAuthModal());
+
+    document.querySelectorAll(".select-tier-btn").forEach(btn => {
+      btn.addEventListener("click", () => openAuthModal(btn.dataset.tier));
+    });
+
+    document.getElementById("closeAuthBtn")?.addEventListener("click", () => {
+      document.getElementById("authBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("authBackdrop")?.addEventListener("click", (e) => {
+      if (e.target.id === "authBackdrop") {
+        document.getElementById("authBackdrop").classList.remove("open");
+      }
+    });
+
+    document.getElementById("authForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim();
+      if (!email) return;
+      localStorage.setItem("skew_user_email", email);
+      localStorage.setItem("skew_selected_tier", selectedTierLabel);
+      document.getElementById("activePlanBadge").textContent = `Email: ${email} · ${selectedTierLabel}`;
+      document.getElementById("authStatus").textContent = `Saved ${email} for ${selectedTierLabel}. Checkout wiring comes next.`;
+    });
+
+    const savedEmail = localStorage.getItem("skew_user_email");
+    const savedTier = localStorage.getItem("skew_selected_tier");
+    if (savedEmail) {
+      document.getElementById("activePlanBadge").textContent = `Email: ${savedEmail} · ${savedTier || "Free"}`;
+    }
   </script>
 </body>
 </html>
