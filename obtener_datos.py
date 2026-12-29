@@ -212,11 +212,13 @@ def main():
 
     finalizados = [
         p for p in partidos
-        if str(p.get("status", "")).lower() == "final"
+        if p.get("season") == TEMPORADA
+        and str(p.get("status", "")).lower() == "final"
         and not p.get("postseason", False)
         and p.get("id") not in JUEGOS_EXCLUIDOS_RECORD
         and p.get("home_team_score") is not None
         and p.get("visitor_team_score") is not None
+    ]
     ]
 
     resumen_equipos = []
