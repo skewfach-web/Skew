@@ -252,10 +252,10 @@ def main():
         and p.get("id") not in JUEGOS_EXCLUIDOS_RECORD
         and p.get("home_team_score") is not None
         and p.get("visitor_team_score") is not None
-        ids_finalizados = [p["id"] for p in finalizados if p.get("id") is not None]
-    box_scores = obtener_box_scores_por_juegos(ids_finalizados)
     ]
-
+ids_finalizados = [p["id"] for p in finalizados if p.get("id") is not None]
+    box_scores = obtener_box_scores_por_juegos(ids_finalizados)
+    
     resumen_equipos = []
     for eq in equipos:
         conf = eq.get("conference")
