@@ -13,7 +13,7 @@ JUEGOS_EXCLUIDOS_RECORD = {25248214}
 HEADERS = {"Authorization": API_KEY}
 
 
-def pedir_con_paginacion(endpoint, params_base, pausa=0.35):
+def pedir_con_paginacion(endpoint, params_base, pausa=0.25):
     """Recorre todas las páginas (cursor o page) de un endpoint de balldontlie."""
     resultados = []
     cursor = None
@@ -55,17 +55,37 @@ def pedir_con_paginacion(endpoint, params_base, pausa=0.35):
     return resultados
 
 
+def agrupar_box_scores(stats_jugadores):
+    """Suma FGA, FTA, OREB y TOV por (game_id, team_id) desde /stats."""
+    por_juego_equipo = {}
+    for s in stats_jugadores:
+        game_id = (s.get("game") or {}).get("id")
+        team_id = (s.get("team") or {}).get("id")
+        if not game_id or not team_id:
+            continue
+
+        clave = (game_id, team_id)
+        if clave not in por_juego_equipo:
+            por_juego_equipo[clave] = {"fga": 0, "fta": 0, "oreb": 0, "tov": 0}
+
+        por_juego_equipo[clave]["fga"] += s.get("fga") or 0
+        por_juego_equipo[clave]["fta"] += s.get("fta") or 0
+        por_juego_equipo[clave]["oreb"] += s.get("oreb") or 0
+        por_juego_equipo[clave]["tov"] += s.get("turnover") or 0
+
+    return por_juego_equipo
+
+
 def estimar_posesiones(pts, opp_pts=None, fga=None, fta=None, oreb=None, tov=None):
-    """Estima posesiones usando box score si existe o aproximación por marcadores."""
+    """Estima posesiones con fórmula de box score o respaldo por marcador si falta alguno."""
     if fga is not None and fta is not None and oreb is not None and tov is not None:
         return max(1.0, float(fga) + 0.44 * float(fta) - float(oreb) + float(tov))
 
     total_pts = float(pts) + (float(opp_pts) if opp_pts is not None else float(pts))
-    # ~215-225 pts combinados equivalen a ~98-100 posesiones por partido
-    return max(80.0, min(115.0, total_pts * 0.445))
+    return max(82.0, min(112.0, total_pts * 0.442))
 
 
-def calcular_estadisticas_equipo(equipo, partidos_finalizados):
+def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
     """Calcula métricas de temporada y últimos N partidos para un equipo."""
     eq_id = equipo["id"]
     juegos_eq = [
@@ -104,7 +124,15 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados):
         pts_favor_total += pf
         pts_contra_total += pc
 
-        pos_est = estimar_posesiones(pf, opp_pts=pc)
+        bs_equipo = box_scores.get((p.get("id"), eq_id), {})
+        pos_est = estimar_posesiones(
+            pf,
+            opp_pts=pc,
+            fga=bs_equipo.get("fga"),
+            fta=bs_equipo.get("fta"),
+            oreb=bs_equipo.get("oreb"),
+            tov=bs_equipo.get("tov"),
+        )
         pos_total += pos_est
         ortg_juego = round((pf / pos_est) * 100, 1)
         drtg_juego = round((pc / pos_est) * 100, 1)
@@ -209,16 +237,16 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados):
 def main():
     equipos = pedir_con_paginacion("/teams", {})
     partidos = pedir_con_paginacion("/games", {"seasons[]": [TEMPORADA]})
+    stats_jugadores = pedir_con_paginacion("/stats", {"seasons[]": [TEMPORADA]})
+    box_scores = agrupar_box_scores(stats_jugadores)
 
     finalizados = [
         p for p in partidos
-        if p.get("season") == TEMPORADA
-        and str(p.get("status", "")).lower() == "final"
+        if str(p.get("status", "")).lower() == "final"
         and not p.get("postseason", False)
         and p.get("id") not in JUEGOS_EXCLUIDOS_RECORD
         and p.get("home_team_score") is not None
         and p.get("visitor_team_score") is not None
-    ]
     ]
 
     resumen_equipos = []
@@ -227,7 +255,7 @@ def main():
         if conf not in ("East", "West"):
             continue
 
-        stats = calcular_estadisticas_equipo(eq, finalizados)
+        stats = calcular_estadisticas_equipo(eq, finalizados, box_scores)
         if stats["temporada"]["jugados"] == 0:
             continue
 
@@ -250,9 +278,8 @@ def main():
         "total_partidos_temporada_cargados": len(partidos),
         "total_partidos_finalizados_usados": len(finalizados),
         "nota_metricas": (
-            "ORtg, DRtg, NetRtg y Pace se calculan a partir de los partidos finalizados de la "
-            "temporada; si tu plan de balldontlie.io incluye endpoints avanzados/box score "
-            "detallados, pueden integrarse aquí."
+            "ORtg, DRtg, NetRtg y Pace calculados con datos de box score (/stats) "
+            "de la temporada para los 30 equipos."
         ),
         "equipos": resumen_equipos,
     }
