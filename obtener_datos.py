@@ -185,10 +185,10 @@ def obtener_y_cachear_datos_partidos(game_ids_finalizados, tamano_lote=50, pausa
 def estimar_posesiones_lado(fga, fta, oreb, tov, pts, opp_pts):
     """Estima posesiones de un lado con box score o respaldo por marcador."""
     if fga is not None and fta is not None and oreb is not None and tov is not None:
-        return max(1.0, float(fga) + 0.475 * float(fta) - float(oreb) + float(tov))
+        return max(1.0, float(fga) + 0.44 * float(fta) - float(oreb) + float(tov))
 
     total_pts = float(pts) + (float(opp_pts) if opp_pts is not None else float(pts))
-    return max(82.0, min(112.0, total_pts * 0.428))
+    return max(82.0, min(112.0, total_pts * 0.442))
 
 
 def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
@@ -249,6 +249,18 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
             pc,
             pf,
         )
+
+        # Balance de rebotes ofensivos entre ambos lados para evitar doble conteo
+        oreb_eq = float(bs_equipo.get("oreb") or 0.0)
+        oreb_riv = float(bs_rival.get("oreb") or 0.0)
+        ajuste_reb = 0.5 * (oreb_eq - oreb_riv)
+
+        pos_est = max(1.0, ((pos_eq + pos_riv) / 2.0) - ajuste_reb)
+        pos_total += pos_est
+        ortg_juego = round((pf / pos_est) * 100, 1)
+        drtg_juego = round((pc / pos_est) * 100, 1)
+        pace_juego = round(pos_est, 1)
+        
         pos_est = (pos_eq + pos_riv) / 2.0
         pos_total += pos_est
         ortg_juego = round((pf / pos_est) * 100, 1)
