@@ -229,8 +229,11 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
         pts_favor_total += pf
         pts_contra_total += pc
 
+        rival_id = (rival or {}).get("id")
         bs_equipo = box_scores.get((p.get("id"), eq_id), {})
-        pos_est = estimar_posesiones(
+        bs_rival = box_scores.get((p.get("id"), rival_id), {}) if rival_id is not None else {}
+
+        pos_eq = estimar_posesiones(
             pf,
             opp_pts=pc,
             fga=bs_equipo.get("fga"),
@@ -238,6 +241,15 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
             oreb=bs_equipo.get("oreb"),
             tov=bs_equipo.get("tov"),
         )
+        pos_riv = estimar_posesiones(
+            pc,
+            opp_pts=pf,
+            fga=bs_rival.get("fga"),
+            fta=bs_rival.get("fta"),
+            oreb=bs_rival.get("oreb"),
+            tov=bs_rival.get("tov"),
+        )
+        pos_est = (pos_eq + pos_riv) / 2.0
         pos_total += pos_est
         ortg_juego = round((pf / pos_est) * 100, 1)
         drtg_juego = round((pc / pos_est) * 100, 1)
