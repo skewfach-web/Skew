@@ -487,6 +487,62 @@
       font-size: 0.8rem;
       color: var(--muted);
     }
+    .signals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .signal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .signal-card .s-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .signal-card .s-team {
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .signal-card .s-val {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .badge-steady {
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .badge-volatile {
+      background: rgba(249, 115, 22, 0.14);
+      color: #fb923c;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .trend-up { color: #4ade80; font-weight: 700; }
+    .trend-down { color: #f87171; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -526,6 +582,8 @@
       <button type="button" data-conf="West">West</button>
     </div>
 
+    <div class="signals-grid" id="signalsGrid"></div>
+    
     <div id="content" class="table-wrap">
       <table>
         <thead>
@@ -664,6 +722,59 @@
       return { home: calc(home), away: calc(away) };
     };
 
+    const getMarginVolatility = (team) => {
+      const games = team.ultimos_20_partidos || [];
+      if (games.length < 2) return { stdDev: 0, label: "N/A", isVolatile: false };
+      const diffs = games.map(g => Number(g.diferencial ?? 0));
+      const mean = diffs.reduce((a, b) => a + b, 0) / diffs.length;
+      const variance = diffs.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / diffs.length;
+      const stdDev = Math.sqrt(variance);
+      const isVolatile = stdDev >= 13.5;
+      return {
+        stdDev,
+        label: isVolatile ? "High Variance" : stdDev >= 10.5 ? "Moderate" : "Steady",
+        isVolatile
+      };
+    };
+
+    const renderSignals = () => {
+      if (!allTeams.length) return;
+      const bestOff = [...allTeams].sort((a, b) => (b.temporada?.avanzadas?.ortg ?? 0) - (a.temporada?.avanzadas?.ortg ?? 0))[0];
+      const bestDef = [...allTeams].sort((a, b) => (a.temporada?.avanzadas?.drtg ?? 999) - (b.temporada?.avanzadas?.drtg ?? 999))[0];
+      const fastest = [...allTeams].sort((a, b) => (b.temporada?.avanzadas?.pace ?? 0) - (a.temporada?.avanzadas?.pace ?? 0))[0];
+      const hottestL20 = [...allTeams].sort((a, b) => (b.ultimos_20_resumen?.net_rtg ?? -99) - (a.ultimos_20_resumen?.net_rtg ?? -99))[0];
+      const surging = [...allTeams].sort((a, b) => {
+        const diffA = (a.ultimos_20_resumen?.net_rtg ?? 0) - (a.temporada?.avanzadas?.net_rtg ?? 0);
+        const diffB = (b.ultimos_20_resumen?.net_rtg ?? 0) - (b.temporada?.avanzadas?.net_rtg ?? 0);
+        return diffB - diffA;
+      })[0];
+
+      const surgeDiff = (surging.ultimos_20_resumen?.net_rtg ?? 0) - (surging.temporada?.avanzadas?.net_rtg ?? 0);
+
+      document.getElementById("signalsGrid").innerHTML = `
+        <div class="signal-card">
+          <div class="s-label">Top Offense (ORtg)</div>
+          <div class="s-team"><span>${bestOff.abreviatura}</span><span class="s-val pos">${(bestOff.temporada?.avanzadas?.ortg ?? 0).toFixed(1)}</span></div>
+        </div>
+        <div class="signal-card">
+          <div class="s-label">Top Defense (DRtg)</div>
+          <div class="s-team"><span>${bestDef.abreviatura}</span><span class="s-val pos">${(bestDef.temporada?.avanzadas?.drtg ?? 0).toFixed(1)}</span></div>
+        </div>
+        <div class="signal-card">
+          <div class="s-label">Fastest Pace</div>
+          <div class="s-team"><span>${fastest.abreviatura}</span><span class="s-val">${(fastest.temporada?.avanzadas?.pace ?? 0).toFixed(1)}</span></div>
+        </div>
+        <div class="signal-card">
+          <div class="s-label">Hottest Form (L20)</div>
+          <div class="s-team"><span>${hottestL20.abreviatura}</span><span class="s-val pos">${fmtSigned(hottestL20.ultimos_20_resumen?.net_rtg)}</span></div>
+        </div>
+        <div class="signal-card">
+          <div class="s-label">Biggest Surge (vs Season)</div>
+          <div class="s-team"><span>${surging.abreviatura}</span><span class="s-val pos">▲ ${fmtSigned(surgeDiff)}</span></div>
+        </div>
+      `;
+    };
+
     const populateMatchupSelects = () => {
       const sortedByName = [...allTeams].sort((a, b) => (a.nombre || "").localeCompare(b.nombre || ""));
       const selA = document.getElementById("teamASelect");
@@ -700,6 +811,10 @@
       const netVal = adv.net_rtg ?? 0;
       const l20NetVal = l20.net_rtg ?? 0;
       const splits = getHomeAwaySplits(team);
+      const vol = getMarginVolatility(team);
+      const volBadge = vol.isVolatile
+        ? `<span class="badge-volatile">σ ${vol.stdDev.toFixed(1)} · ${vol.label}</span>`
+        : `<span class="badge-steady">σ ${vol.stdDev.toFixed(1)} · ${vol.label}</span>`;
 
       return `
         <div class="team-panel">
@@ -714,6 +829,7 @@
           <div class="metric-row"><span class="k">L20 NetRtg</span><span class="v ${l20NetVal >= 0 ? "pos" : "neg"}">${fmtSigned(l20NetVal)}</span></div>
           <div class="metric-row"><span class="k">L20 Home Split</span><span class="v ${splits.home.net >= 0 ? "pos" : "neg"}">${splits.home.record} (${fmtSigned(splits.home.net)})</span></div>
           <div class="metric-row"><span class="k">L20 Road Split</span><span class="v ${splits.away.net >= 0 ? "pos" : "neg"}">${splits.away.record} (${fmtSigned(splits.away.net)})</span></div>
+          <div class="metric-row"><span class="k">Margin Volatility</span><span class="v">${volBadge}</span></div>
         </div>
       `;
     };
@@ -782,6 +898,12 @@
         const l20 = t.ultimos_20_resumen || {};
         const netClass = (adv.net_rtg ?? 0) >= 0 ? "pos" : "neg";
         const l20Class = (l20.net_rtg ?? 0) >= 0 ? "pos" : "neg";
+        const trendDelta = (l20.net_rtg ?? 0) - (adv.net_rtg ?? 0);
+        const trendHtml = trendDelta >= 1.0
+          ? `<span class="trend-up" title="Trending up vs season">▲</span>`
+          : trendDelta <= -1.0
+          ? `<span class="trend-down" title="Trending down vs season">▼</span>`
+          : "";
 
         return `
           <tr data-id="${t.id}">
@@ -799,7 +921,7 @@
             <td>${(adv.pace ?? 0).toFixed(1)}</td>
             <td>${(s.pts_favor_prom ?? 0).toFixed(1)}</td>
             <td>${(s.pts_contra_prom ?? 0).toFixed(1)}</td>
-            <td class="${l20Class}">${fmtSigned(l20.net_rtg)} <span class="muted">(${l20.record || "-"})</span></td>
+            <td class="${l20Class}">${fmtSigned(l20.net_rtg)} ${trendHtml} <span class="muted">(${l20.record || "-"})</span></td>
           </tr>
         `;
       }).join("");
@@ -815,11 +937,12 @@
     const openModal = (team) => {
       const l20 = team.ultimos_20_resumen || {};
       const games = team.ultimos_20_partidos || [];
+      const splits = getHomeAwaySplits(team);
+      const vol = getMarginVolatility(team);
 
       document.getElementById("modalTitle").textContent = `${team.nombre} (${team.abreviatura})`;
       document.getElementById("modalSubtitle").textContent = `${team.conferencia} · ${team.division} — Last ${games.length} Games`;
 
-      const splits = getHomeAwaySplits(team);
       document.getElementById("modalSummary").innerHTML = `
         <div class="stat-box"><div class="label">L20 Record</div><div class="value">${l20.record || "-"}</div></div>
         <div class="stat-box"><div class="label">L20 ORtg</div><div class="value">${(l20.ortg ?? 0).toFixed(1)}</div></div>
@@ -828,6 +951,7 @@
         <div class="stat-box"><div class="label">L20 Pace</div><div class="value">${(l20.pace ?? 0).toFixed(1)}</div></div>
         <div class="stat-box"><div class="label">L20 Home</div><div class="value ${splits.home.net >= 0 ? "pos" : "neg"}">${splits.home.record}</div></div>
         <div class="stat-box"><div class="label">L20 Road</div><div class="value ${splits.away.net >= 0 ? "pos" : "neg"}">${splits.away.record}</div></div>
+        <div class="stat-box"><div class="label">Volatility (σ)</div><div class="value">${vol.stdDev.toFixed(1)}</div></div>
       `;
 
       document.getElementById("modalGames").innerHTML = games.map(g => {
@@ -912,6 +1036,7 @@
           Season ${data.temporada || "2026"} · ${data.total_partidos_finalizados_usados ?? 0} final games<br />
           Updated: ${dt}
         `;
+        renderSignals();
         populateMatchupSelects();
         renderTable();
       } catch (err) {
