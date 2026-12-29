@@ -55,12 +55,14 @@ def pedir_con_paginacion(endpoint, params_base, pausa=0.35):
     return resultados
 
 
-def estimar_posesiones(pts, fga=None, fta=None, oreb=None, tov=None):
-    """Estima posesiones: usa fórmula de cuatro factores si hay box score o aproximación por puntos/ritmo."""
+def estimar_posesiones(pts, opp_pts=None, fga=None, fta=None, oreb=None, tov=None):
+    """Estima posesiones usando box score si existe o aproximación por marcadores."""
     if fga is not None and fta is not None and oreb is not None and tov is not None:
         return max(1.0, float(fga) + 0.44 * float(fta) - float(oreb) + float(tov))
-    # Estimación base de ritmo NBA (~100 posesiones por partido estándar)
-    return max(75.0, float(pts) * 0.88 + 6.0)
+
+    total_pts = float(pts) + (float(opp_pts) if opp_pts is not None else float(pts))
+    # ~215-225 pts combinados equivalen a ~98-100 posesiones por partido
+    return max(80.0, min(115.0, total_pts * 0.445))
 
 
 def calcular_estadisticas_equipo(equipo, partidos_finalizados):
@@ -102,7 +104,7 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados):
         pts_favor_total += pf
         pts_contra_total += pc
 
-        pos_est = estimar_posesiones(pf)
+        pos_est = estimar_posesiones(pf, opp_pts=pc)
         pos_total += pos_est
         ortg_juego = round((pf / pos_est) * 100, 1)
         drtg_juego = round((pc / pos_est) * 100, 1)
