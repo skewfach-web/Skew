@@ -18,7 +18,7 @@ jobs:
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.14'
+          python-version: '3.12'
 
       - name: Instalar requests
         run: pip install requests
@@ -26,7 +26,7 @@ jobs:
       - name: Ejecutar script de datos
         env:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
-        run: python obtener_datos.py
+        run: python -u obtener_datos.py
 
       - name: Guardar cambios en datos.json
         run: |
