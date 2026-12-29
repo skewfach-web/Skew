@@ -260,12 +260,6 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
         ortg_juego = round((pf / pos_est) * 100, 1)
         drtg_juego = round((pc / pos_est) * 100, 1)
         pace_juego = round(pos_est, 1)
-        
-        pos_est = (pos_eq + pos_riv) / 2.0
-        pos_total += pos_est
-        ortg_juego = round((pf / pos_est) * 100, 1)
-        drtg_juego = round((pc / pos_est) * 100, 1)
-        pace_juego = round(pos_est, 1)
 
         prefijo_propio = "home_" if es_local else "visitor_"
         prefijo_rival = "visitor_" if es_local else "home_"
