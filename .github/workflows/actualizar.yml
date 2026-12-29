@@ -28,9 +28,9 @@ jobs:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
         run: python -u obtener_datos.py
 
-      - name: Guardar cambios en datos.json
+      - name: Guardar cambios en datos.json y cachés
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add datos.json
-          git diff --staged --quiet || (git commit -m "Actualizar datos.json automáticamente" && git push)
+          git add datos.json box_scores_cache.json stats_jugadores_2026.json
+          git diff --staged --quiet || (git commit -m "Actualizar datos y caché automáticamente" && git push)
