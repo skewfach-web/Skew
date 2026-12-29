@@ -10,10 +10,13 @@ TEMPORADA = 2026
 ULTIMOS_N_PARTIDOS = 20
 JUEGOS_EXCLUIDOS_RECORD = {25248214}
 
+ARCHIVO_CACHE_BOX_SCORES = "box_scores_cache.json"
+ARCHIVO_STATS_JUGADORES = "stats_jugadores_2026.json"
+
 HEADERS = {"Authorization": API_KEY}
 
 
-def pedir_con_paginacion(endpoint, params_base, pausa=0.25):
+def pedir_con_paginacion(endpoint, params_base, pausa=0.1):
     """Recorre todas las páginas (cursor o page) de un endpoint de balldontlie."""
     resultados = []
     cursor = None
@@ -55,15 +58,88 @@ def pedir_con_paginacion(endpoint, params_base, pausa=0.25):
     return resultados
 
 
-def obtener_box_scores_por_juegos(game_ids, tamano_lote=25, pausa=0.1):
-    """Descarga /stats por lotes de game_ids y suma FGA, FTA, OREB y TOV."""
-    por_juego_equipo = {}
-    total_lotes = (len(game_ids) + tamano_lote - 1) // tamano_lote
+def cargar_json_si_existe(ruta, valor_por_defecto):
+    """Carga un archivo JSON si existe; si no, devuelve valor_por_defecto."""
+    if not os.path.exists(ruta):
+        return valor_por_defecto
+    try:
+        with open(ruta, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data if isinstance(data, type(valor_por_defecto)) else valor_por_defecto
+    except (OSError, json.JSONDecodeError):
+        return valor_por_defecto
 
-    for idx, i in enumerate(range(0, len(game_ids), tamano_lote), start=1):
-        lote_ids = game_ids[i : i + tamano_lote]
-        print(f"Descargando box scores: lote {idx}/{total_lotes}...", flush=True)
+
+def guardar_json(ruta, data):
+    """Guarda un diccionario o lista en JSON con formato legible."""
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+
+
+def resumir_jugador_stat(s):
+    """Extrae los campos clave de un registro de /stats para no inflar de más el JSON."""
+    jugador = s.get("player") or {}
+    equipo = s.get("team") or {}
+    return {
+        "player_id": jugador.get("id"),
+        "nombre": f"{jugador.get('first_name') or ''} {jugador.get('last_name') or ''}".strip(),
+        "posicion": jugador.get("position"),
+        "team_id": equipo.get("id"),
+        "abreviatura_equipo": equipo.get("abbreviation"),
+        "min": s.get("min"),
+        "pts": s.get("pts"),
+        "reb": s.get("reb"),
+        "oreb": s.get("oreb"),
+        "dreb": s.get("dreb"),
+        "ast": s.get("ast"),
+        "stl": s.get("stl"),
+        "blk": s.get("blk"),
+        "turnover": s.get("turnover"),
+        "fgm": s.get("fgm"),
+        "fga": s.get("fga"),
+        "fg3m": s.get("fg3m"),
+        "fg3a": s.get("fg3a"),
+        "ftm": s.get("ftm"),
+        "fta": s.get("fta"),
+        "plus_minus": s.get("plus_minus"),
+    }
+
+
+def obtener_y_cachear_datos_partidos(game_ids_finalizados, tamano_lote=50, pausa=0.1):
+    """
+    Usa caché para partidos ya procesados y descarga solo los game_ids faltantes.
+    Devuelve:
+      - box_scores_lookup: {(game_id_int, team_id_int): {"fga": ..., "fta": ..., "oreb": ..., "tov": ...}}
+      - stats_jugadores_cache: {str(game_id): [resumen_jugador, ...]}
+    """
+    box_scores_cache = cargar_json_si_existe(ARCHIVO_CACHE_BOX_SCORES, {})
+    stats_jugadores_cache = cargar_json_si_existe(ARCHIVO_STATS_JUGADORES, {})
+
+    faltantes = [
+        gid for gid in game_ids_finalizados
+        if str(gid) not in box_scores_cache
+    ]
+
+    print(
+        f"Caché box scores: {len(game_ids_finalizados) - len(faltantes)} partidos listos, "
+        f"{len(faltantes)} nuevos por descargar.",
+        flush=True,
+    )
+
+    total_lotes = (len(faltantes) + tamano_lote - 1) // tamano_lote if faltantes else 0
+
+    for idx, i in enumerate(range(0, len(faltantes), tamano_lote), start=1):
+        lote_ids = faltantes[i : i + tamano_lote]
+        print(f"Descargando /stats nuevos: lote {idx}/{total_lotes} ({len(lote_ids)} juegos)...", flush=True)
         stats_lote = pedir_con_paginacion("/stats", {"game_ids[]": lote_ids}, pausa=pausa)
+
+        # Inicializar entradas del lote para que queden cacheadas incluso si un juego no tuviera filas
+        for gid in lote_ids:
+            gid_str = str(gid)
+            if gid_str not in box_scores_cache:
+                box_scores_cache[gid_str] = {}
+            if gid_str not in stats_jugadores_cache:
+                stats_jugadores_cache[gid_str] = []
 
         for s in stats_lote:
             game_id = (s.get("game") or {}).get("id")
@@ -71,16 +147,39 @@ def obtener_box_scores_por_juegos(game_ids, tamano_lote=25, pausa=0.1):
             if not game_id or not team_id:
                 continue
 
-            clave = (game_id, team_id)
-            if clave not in por_juego_equipo:
-                por_juego_equipo[clave] = {"fga": 0, "fta": 0, "oreb": 0, "tov": 0}
+            gid_str = str(game_id)
+            tid_str = str(team_id)
 
-            por_juego_equipo[clave]["fga"] += s.get("fga") or 0
-            por_juego_equipo[clave]["fta"] += s.get("fta") or 0
-            por_juego_equipo[clave]["oreb"] += s.get("oreb") or 0
-            por_juego_equipo[clave]["tov"] += s.get("turnover") or 0
+            box_scores_cache.setdefault(gid_str, {})
+            if tid_str not in box_scores_cache[gid_str]:
+                box_scores_cache[gid_str][tid_str] = {"fga": 0, "fta": 0, "oreb": 0, "tov": 0}
 
-    return por_juego_equipo
+            box_scores_cache[gid_str][tid_str]["fga"] += s.get("fga") or 0
+            box_scores_cache[gid_str][tid_str]["fta"] += s.get("fta") or 0
+            box_scores_cache[gid_str][tid_str]["oreb"] += s.get("oreb") or 0
+            box_scores_cache[gid_str][tid_str]["tov"] += s.get("turnover") or 0
+
+            stats_jugadores_cache.setdefault(gid_str, []).append(resumir_jugador_stat(s))
+
+        # Guardar de forma incremental tras cada lote
+        guardar_json(ARCHIVO_CACHE_BOX_SCORES, box_scores_cache)
+        guardar_json(ARCHIVO_STATS_JUGADORES, stats_jugadores_cache)
+
+    # Asegurar que existan ambos archivos aunque no haya habido faltantes
+    guardar_json(ARCHIVO_CACHE_BOX_SCORES, box_scores_cache)
+    guardar_json(ARCHIVO_STATS_JUGADORES, stats_jugadores_cache)
+
+    box_scores_lookup = {}
+    for gid_str, equipos_dict in box_scores_cache.items():
+        if not isinstance(equipos_dict, dict):
+            continue
+        for tid_str, vals in equipos_dict.items():
+            try:
+                box_scores_lookup[(int(gid_str), int(tid_str))] = vals
+            except ValueError:
+                continue
+
+    return box_scores_lookup, stats_jugadores_cache
 
 
 def estimar_posesiones(pts, opp_pts=None, fga=None, fta=None, oreb=None, tov=None):
@@ -99,7 +198,6 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
         p for p in partidos_finalizados
         if (p.get("home_team") or {}).get("id") == eq_id or (p.get("visitor_team") or {}).get("id") == eq_id
     ]
-    # Ordenar de más reciente a más antiguo por fecha/id
     juegos_eq.sort(key=lambda x: (x.get("date") or "", x.get("id") or 0), reverse=True)
 
     historial_detallado = []
@@ -255,7 +353,7 @@ def main():
     ]
 
     ids_finalizados = [p["id"] for p in finalizados if p.get("id") is not None]
-    box_scores = obtener_box_scores_por_juegos(ids_finalizados)
+    box_scores_lookup, stats_jugadores_cache = obtener_y_cachear_datos_partidos(ids_finalizados)
 
     resumen_equipos = []
     for eq in equipos:
@@ -263,7 +361,7 @@ def main():
         if conf not in ("East", "West"):
             continue
 
-        stats = calcular_estadisticas_equipo(eq, finalizados, box_scores)
+        stats = calcular_estadisticas_equipo(eq, finalizados, box_scores_lookup)
         if stats["temporada"]["jugados"] == 0:
             continue
 
@@ -285,15 +383,15 @@ def main():
         "total_equipos": len(resumen_equipos),
         "total_partidos_temporada_cargados": len(partidos),
         "total_partidos_finalizados_usados": len(finalizados),
+        "total_partidos_con_stats_jugadores": len(stats_jugadores_cache),
         "nota_metricas": (
             "ORtg, DRtg, NetRtg y Pace calculados con datos de box score (/stats) "
-            "de la temporada para los 30 equipos."
+            "de la temporada para los 30 equipos, usando caché incremental."
         ),
         "equipos": resumen_equipos,
     }
 
-    with open("datos.json", "w", encoding="utf-8") as archivo:
-        json.dump(salida, archivo, indent=2, ensure_ascii=False)
+    guardar_json("datos.json", salida)
 
     print(
         f"Listo: {len(resumen_equipos)} equipos y {len(finalizados)} partidos finalizados "
