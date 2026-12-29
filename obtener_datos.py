@@ -55,23 +55,30 @@ def pedir_con_paginacion(endpoint, params_base, pausa=0.25):
     return resultados
 
 
-def agrupar_box_scores(stats_jugadores):
-    """Suma FGA, FTA, OREB y TOV por (game_id, team_id) desde /stats."""
+def obtener_box_scores_por_juegos(game_ids, tamano_lote=25, pausa=0.1):
+    """Descarga /stats por lotes de game_ids y suma FGA, FTA, OREB y TOV."""
     por_juego_equipo = {}
-    for s in stats_jugadores:
-        game_id = (s.get("game") or {}).get("id")
-        team_id = (s.get("team") or {}).get("id")
-        if not game_id or not team_id:
-            continue
+    total_lotes = (len(game_ids) + tamano_lote - 1) // tamano_lote
 
-        clave = (game_id, team_id)
-        if clave not in por_juego_equipo:
-            por_juego_equipo[clave] = {"fga": 0, "fta": 0, "oreb": 0, "tov": 0}
+    for idx, i in enumerate(range(0, len(game_ids), tamano_lote), start=1):
+        lote_ids = game_ids[i : i + tamano_lote]
+        print(f"Descargando box scores: lote {idx}/{total_lotes}...", flush=True)
+        stats_lote = pedir_con_paginacion("/stats", {"game_ids[]": lote_ids}, pausa=pausa)
 
-        por_juego_equipo[clave]["fga"] += s.get("fga") or 0
-        por_juego_equipo[clave]["fta"] += s.get("fta") or 0
-        por_juego_equipo[clave]["oreb"] += s.get("oreb") or 0
-        por_juego_equipo[clave]["tov"] += s.get("turnover") or 0
+        for s in stats_lote:
+            game_id = (s.get("game") or {}).get("id")
+            team_id = (s.get("team") or {}).get("id")
+            if not game_id or not team_id:
+                continue
+
+            clave = (game_id, team_id)
+            if clave not in por_juego_equipo:
+                por_juego_equipo[clave] = {"fga": 0, "fta": 0, "oreb": 0, "tov": 0}
+
+            por_juego_equipo[clave]["fga"] += s.get("fga") or 0
+            por_juego_equipo[clave]["fta"] += s.get("fta") or 0
+            por_juego_equipo[clave]["oreb"] += s.get("oreb") or 0
+            por_juego_equipo[clave]["tov"] += s.get("turnover") or 0
 
     return por_juego_equipo
 
@@ -237,8 +244,6 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
 def main():
     equipos = pedir_con_paginacion("/teams", {})
     partidos = pedir_con_paginacion("/games", {"seasons[]": [TEMPORADA]})
-    stats_jugadores = pedir_con_paginacion("/stats", {"seasons[]": [TEMPORADA]})
-    box_scores = agrupar_box_scores(stats_jugadores)
 
     finalizados = [
         p for p in partidos
@@ -247,6 +252,8 @@ def main():
         and p.get("id") not in JUEGOS_EXCLUIDOS_RECORD
         and p.get("home_team_score") is not None
         and p.get("visitor_team_score") is not None
+        ids_finalizados = [p["id"] for p in finalizados if p.get("id") is not None]
+    box_scores = obtener_box_scores_por_juegos(ids_finalizados)
     ]
 
     resumen_equipos = []
