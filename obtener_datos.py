@@ -182,13 +182,13 @@ def obtener_y_cachear_datos_partidos(game_ids_finalizados, tamano_lote=50, pausa
     return box_scores_lookup, stats_jugadores_cache
 
 
-def estimar_posesiones(pts, opp_pts=None, fga=None, fta=None, oreb=None, tov=None):
-    """Estima posesiones con fórmula de box score o respaldo por marcador si falta alguno."""
+def estimar_posesiones_lado(fga, fta, oreb, tov, pts, opp_pts):
+    """Estima posesiones de un lado con box score o respaldo por marcador."""
     if fga is not None and fta is not None and oreb is not None and tov is not None:
-        return max(1.0, float(fga) + 0.44 * float(fta) - float(oreb) + float(tov))
+        return max(1.0, float(fga) + 0.475 * float(fta) - float(oreb) + float(tov))
 
     total_pts = float(pts) + (float(opp_pts) if opp_pts is not None else float(pts))
-    return max(82.0, min(112.0, total_pts * 0.442))
+    return max(82.0, min(112.0, total_pts * 0.428))
 
 
 def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
@@ -233,21 +233,21 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
         bs_equipo = box_scores.get((p.get("id"), eq_id), {})
         bs_rival = box_scores.get((p.get("id"), rival_id), {}) if rival_id is not None else {}
 
-        pos_eq = estimar_posesiones(
+        pos_eq = estimar_posesiones_lado(
+            bs_equipo.get("fga"),
+            bs_equipo.get("fta"),
+            bs_equipo.get("oreb"),
+            bs_equipo.get("tov"),
             pf,
-            opp_pts=pc,
-            fga=bs_equipo.get("fga"),
-            fta=bs_equipo.get("fta"),
-            oreb=bs_equipo.get("oreb"),
-            tov=bs_equipo.get("tov"),
-        )
-        pos_riv = estimar_posesiones(
             pc,
-            opp_pts=pf,
-            fga=bs_rival.get("fga"),
-            fta=bs_rival.get("fta"),
-            oreb=bs_rival.get("oreb"),
-            tov=bs_rival.get("tov"),
+        )
+        pos_riv = estimar_posesiones_lado(
+            bs_rival.get("fga"),
+            bs_rival.get("fta"),
+            bs_rival.get("oreb"),
+            bs_rival.get("tov"),
+            pc,
+            pf,
         )
         pos_est = (pos_eq + pos_riv) / 2.0
         pos_total += pos_est
