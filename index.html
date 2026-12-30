@@ -262,7 +262,7 @@
       color: var(--muted);
     }
 
-    /* Locked VIP Wrapper */
+    /* Locked VIP Wrapper & Tabs */
     .locked-wrap {
       position: relative;
       border-radius: 14px;
@@ -290,11 +290,65 @@
     }
 
     .lock-overlay.hidden { display: none; }
-
     .lock-overlay h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
     .lock-overlay p { font-size: 0.88rem; color: var(--muted); max-width: 440px; margin-bottom: 14px; }
-
     .lock-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+    .core-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tab-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .core-tab-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .core-tab-btn.active {
+      background: var(--accent-strong);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .core-panel { display: none; }
+    .core-panel.active { display: block; }
+
+    .q-metric-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag-hot { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+    .tag-cold { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+    .tag-over { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+    .tag-under { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+    .tag-neutral { background: rgba(138, 153, 181, 0.14); color: var(--muted); }
 
     /* Controls & Table */
     .controls {
@@ -405,9 +459,7 @@
       padding: 20px;
     }
 
-    .login-modal {
-      max-width: 420px;
-    }
+    .login-modal { max-width: 420px; }
 
     .modal-header {
       display: flex;
@@ -648,40 +700,74 @@
       </table>
     </div>
 
-<!-- NIVEL 1: CORE (Incluido en Core, Pro y Sharp) -->
+    <!-- NIVEL 1: CORE+ (Pestañas compactas) -->
     <div class="section-title">
-      <h2>Quarter-by-Quarter Splits (Q1–Q4 + 1H / 2H) <span class="tier-badge">Core+</span></h2>
-      <span>L20 average scoring margin by quarter — included in Core, Pro &amp; Sharp</span>
+      <h2>Core Analytics Lab <span class="tier-badge">Core+</span></h2>
+      <span>4-Window Trends &amp; Full Quarter/Half Splits — included in Core, Pro &amp; Sharp</span>
     </div>
 
     <div class="locked-wrap" id="coreQuarterWrap">
       <div class="lock-overlay" id="coreLockOverlay">
         <h3>🔒 Core Member Feature</h3>
-        <p>Unlock Q1–Q4 and 1st Half / 2nd Half net scoring splits for all 30 teams. Available on <strong>Core ($5)</strong>, <strong>Pro ($15)</strong>, and <strong>Sharp ($50)</strong>.</p>
+        <p>Unlock 4-Window NetRtg Trends (L5/L10/L20/Season) and full Q1–Q4 + 1H/2H scoring, margin &amp; win% splits. Available on <strong>Core ($5)</strong>, <strong>Pro ($15)</strong>, and <strong>Sharp ($50)</strong>.</p>
         <div class="lock-actions">
           <button type="button" class="btn-auth" id="lockLoginBtn">Member Login</button>
           <a href="./vip.html" class="btn-vip">Unlock Core Access</a>
         </div>
       </div>
-      <div class="table-wrap locked-content is-locked" id="coreQuarterContent">
-        <table>
-          <thead>
-            <tr>
-              <th>Team</th>
-              <th>Q1 Diff</th>
-              <th>Q2 Diff</th>
-              <th>1H Diff</th>
-              <th>Q3 Diff</th>
-              <th>Q4 Diff</th>
-              <th>2H Diff</th>
-              <th>Q1 Win%</th>
-            </tr>
-          </thead>
-          <tbody id="quarterRows"></tbody>
-        </table>
+
+      <div class="locked-content is-locked" id="coreQuarterContent">
+        <div class="core-tabs">
+          <div class="tab-group">
+            <button type="button" class="core-tab-btn active" data-core-tab="trendPanel">1. 4-Window Trend (L5 / L10 / L20 / Season)</button>
+            <button type="button" class="core-tab-btn" data-core-tab="quarterPanel">2. Quarter &amp; Half Splits (Q1–Q4 / 1H / 2H)</button>
+          </div>
+          <select id="quarterViewSelect" class="q-metric-select" style="display: none;">
+            <option value="all">View: All (PTS · Diff · Win%)</option>
+            <option value="pts">View: Avg Points Scored</option>
+            <option value="diff">View: Avg Point Margin (Diff)</option>
+            <option value="win">View: Win Percentage (%)</option>
+          </select>
+        </div>
+
+        <!-- Pestaña 1: Tendencia 4 ventanas -->
+        <div class="table-wrap core-panel active" id="trendPanel">
+          <table>
+            <thead>
+              <tr>
+                <th>Team</th>
+                <th>Season Net</th>
+                <th>L20 Net</th>
+                <th>L10 Net</th>
+                <th>L5 Net</th>
+                <th>Δ L5 vs Season</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="trendRows"></tbody>
+          </table>
+        </div>
+
+        <!-- Pestaña 2: Mapa de Cuartos y Mitades -->
+        <div class="table-wrap core-panel" id="quarterPanel">
+          <table>
+            <thead>
+              <tr>
+                <th>Team</th>
+                <th>Q1</th>
+                <th>Q2</th>
+                <th>1H</th>
+                <th>Q3</th>
+                <th>Q4</th>
+                <th>2H</th>
+              </tr>
+            </thead>
+            <tbody id="quarterRows"></tbody>
+          </table>
+        </div>
       </div>
     </div>
-    
+
     <section class="glossary-section" id="metricsGuide">
       <h2>Metrics Glossary &amp; Methodology</h2>
       <p class="intro">Quick reference for reading Skew's efficiency ratings, pace estimates, and rolling last-20-game splits.</p>
@@ -824,7 +910,6 @@
         planPill.style.display = 'none';
       }
 
-      // Desbloqueo Nivel Core (Core, Pro y Sharp)
       const coreUnlocked = hasAccess('core');
       document.getElementById('coreLockOverlay').classList.toggle('hidden', coreUnlocked);
       document.getElementById('coreQuarterContent').classList.toggle('is-locked', !coreUnlocked);
@@ -852,35 +937,101 @@
       applyAccessUI(session.user.email);
     }
 
-    const renderQuarterSplits = () => {
+    const renderTrendWindows = () => {
+      const avgNet = (games) => {
+        if (!games.length) return 0;
+        return games.reduce((acc, g) => acc + Number(g.avanzadas_estimadas?.net_rtg ?? 0), 0) / games.length;
+      };
+
       const rows = allTeams.map(t => {
         const games = t.ultimos_20_partidos || [];
-        let n = 0, q1 = 0, q2 = 0, q3 = 0, q4 = 0, q1Wins = 0;
+        const sNet = Number(t.temporada?.avanzadas?.net_rtg ?? 0);
+        const l20 = avgNet(games);
+        const l10 = avgNet(games.slice(0, 10));
+        const l5 = avgNet(games.slice(0, 5));
+        const delta = l5 - sNet;
+
+        const winPct = Number(t.temporada?.pct_victorias ?? 0.5);
+        const expectedWinPct = 0.5 + (sNet * 0.032);
+        let tag = `<span class="tag-pill tag-neutral">Steady</span>`;
+        if (delta >= 4.0) tag = `<span class="tag-pill tag-hot">Heating Up</span>`;
+        else if (delta <= -4.0) tag = `<span class="tag-pill tag-cold">Cooling Off</span>`;
+        else if (winPct - expectedWinPct >= 0.08) tag = `<span class="tag-pill tag-over">Overperforming</span>`;
+        else if (expectedWinPct - winPct >= 0.08) tag = `<span class="tag-pill tag-under">Underperforming</span>`;
+
+        return { t, sNet, l20, l10, l5, delta, tag };
+      }).sort((a, b) => b.delta - a.delta);
+
+      document.getElementById('trendRows').innerHTML = rows.map(r => `
+        <tr>
+          <td>
+            <div class="team-cell">
+              <span class="abbr">${r.t.abreviatura}</span>
+              <span>${r.t.nombre}</span>
+            </div>
+          </td>
+          <td class="${r.sNet >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.sNet)}</td>
+          <td class="${r.l20 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.l20)}</td>
+          <td class="${r.l10 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.l10)}</td>
+          <td class="${r.l5 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.l5)}</td>
+          <td class="${r.delta >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.delta)}</td>
+          <td>${r.tag}</td>
+        </tr>
+      `).join('');
+    };
+
+    const renderQuarterSplits = () => {
+      const mode = document.getElementById('quarterViewSelect')?.value || 'all';
+      const fmtCell = (obj) => {
+        if (mode === 'pts') return `${obj.pts.toFixed(1)}`;
+        if (mode === 'diff') return `<span class="${obj.diff >= 0 ? 'pos' : 'neg'}">${fmtSigned(obj.diff)}</span>`;
+        if (mode === 'win') return `${obj.win.toFixed(0)}%`;
+        return `
+          <div style="font-weight:700;">${obj.pts.toFixed(1)} <span class="muted" style="font-weight:400;font-size:0.75rem;">PTS</span></div>
+          <div style="font-size:0.78rem;">
+            <span class="${obj.diff >= 0 ? 'pos' : 'neg'}">${fmtSigned(obj.diff)}</span> · ${obj.win.toFixed(0)}% W
+          </div>
+        `;
+      };
+
+      const rows = allTeams.map(t => {
+        const games = t.ultimos_20_partidos || [];
+        let n = 0;
+        const acc = {
+          q1: { pts: 0, diff: 0, w: 0 },
+          q2: { pts: 0, diff: 0, w: 0 },
+          h1: { pts: 0, diff: 0, w: 0 },
+          q3: { pts: 0, diff: 0, w: 0 },
+          q4: { pts: 0, diff: 0, w: 0 },
+          h2: { pts: 0, diff: 0, w: 0 }
+        };
+
         games.forEach(g => {
           const q = g.cuartos || {};
           if (q.q1?.a_favor != null && q.q1?.en_contra != null) {
-            const d1 = q.q1.a_favor - q.q1.en_contra;
-            const d2 = (q.q2?.a_favor ?? 0) - (q.q2?.en_contra ?? 0);
-            const d3 = (q.q3?.a_favor ?? 0) - (q.q3?.en_contra ?? 0);
-            const d4 = (q.q4?.a_favor ?? 0) - (q.q4?.en_contra ?? 0);
-            q1 += d1; q2 += d2; q3 += d3; q4 += d4;
-            if (d1 > 0) q1Wins++;
+            const p1 = Number(q.q1.a_favor), c1 = Number(q.q1.en_contra);
+            const p2 = Number(q.q2?.a_favor ?? 0), c2 = Number(q.q2?.en_contra ?? 0);
+            const p3 = Number(q.q3?.a_favor ?? 0), c3 = Number(q.q3?.en_contra ?? 0);
+            const p4 = Number(q.q4?.a_favor ?? 0), c4 = Number(q.q4?.en_contra ?? 0);
+
+            const add = (k, p, c) => {
+              acc[k].pts += p;
+              acc[k].diff += (p - c);
+              if (p > c) acc[k].w++;
+            };
+            add('q1', p1, c1);
+            add('q2', p2, c2);
+            add('h1', p1 + p2, c1 + c2);
+            add('q3', p3, c3);
+            add('q4', p4, c4);
+            add('h2', p3 + p4, c3 + c4);
             n++;
           }
         });
-        if (!n) return { t, n: 0, q1: 0, q2: 0, h1: 0, q3: 0, q4: 0, h2: 0, q1Pct: 0 };
-        return {
-          t,
-          n,
-          q1: q1 / n,
-          q2: q2 / n,
-          h1: (q1 + q2) / n,
-          q3: q3 / n,
-          q4: q4 / n,
-          h2: (q3 + q4) / n,
-          q1Pct: (q1Wins / n) * 100
-        };
-      }).sort((a, b) => b.h1 - a.h1);
+
+        const norm = (k) => n ? { pts: acc[k].pts / n, diff: acc[k].diff / n, win: (acc[k].w / n) * 100 } : { pts: 0, diff: 0, win: 0 };
+        return { t, q1: norm('q1'), q2: norm('q2'), h1: norm('h1'), q3: norm('q3'), q4: norm('q4'), h2: norm('h2') };
+      }).sort((a, b) => b.h1.diff - a.h1.diff);
 
       document.getElementById('quarterRows').innerHTML = rows.map(r => `
         <tr>
@@ -890,16 +1041,28 @@
               <span>${r.t.nombre}</span>
             </div>
           </td>
-          <td class="${r.q1 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.q1)}</td>
-          <td class="${r.q2 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.q2)}</td>
-          <td class="${r.h1 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.h1)}</td>
-          <td class="${r.q3 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.q3)}</td>
-          <td class="${r.q4 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.q4)}</td>
-          <td class="${r.h2 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.h2)}</td>
-          <td>${r.q1Pct.toFixed(0)}%</td>
+          <td>${fmtCell(r.q1)}</td>
+          <td>${fmtCell(r.q2)}</td>
+          <td>${fmtCell(r.h1)}</td>
+          <td>${fmtCell(r.q3)}</td>
+          <td>${fmtCell(r.q4)}</td>
+          <td>${fmtCell(r.h2)}</td>
         </tr>
       `).join('');
     };
+
+    document.querySelectorAll('.core-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.core-tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.core-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.coreTab;
+        document.getElementById(target).classList.add('active');
+        document.getElementById('quarterViewSelect').style.display = target === 'quarterPanel' ? 'inline-block' : 'none';
+      });
+    });
+
+    document.getElementById('quarterViewSelect').addEventListener('change', renderQuarterSplits);
 
     const getStreakText = (team) => {
       const games = team.ultimos_20_partidos || [];
@@ -1176,7 +1339,6 @@
       document.getElementById("modalBackdrop").classList.add("open");
     };
 
-    // Eventos UI
     document.getElementById("teamASelect").addEventListener("change", renderMatchup);
     document.getElementById("teamBSelect").addEventListener("change", renderMatchup);
     document.getElementById("swapTeamsBtn").addEventListener("click", () => {
@@ -1269,6 +1431,7 @@
         `;
         renderSignals();
         populateMatchupSelects();
+        renderTrendWindows();
         renderQuarterSplits();
         renderTable();
       } catch (err) {
