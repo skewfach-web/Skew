@@ -183,12 +183,13 @@ def obtener_y_cachear_datos_partidos(game_ids_finalizados, tamano_lote=50, pausa
 
 
 def estimar_posesiones_lado(fga, fta, oreb, tov, pts, opp_pts):
-    """Estima posesiones de un lado con box score o respaldo por marcador."""
+    """Estima posesiones de un lado ajustando el factor de tiros libres y rebotes de equipo."""
     if fga is not None and fta is not None and oreb is not None and tov is not None:
-        return max(1.0, float(fga) + 0.44 * float(fta) - float(oreb) + float(tov))
+        # El 0.4 en FTA y el 1.07 en OREB compensan los rebotes de equipo que no vienen en /stats
+        return max(1.0, float(fga) + 0.4 * float(fta) - 1.07 * float(oreb) + float(tov))
 
     total_pts = float(pts) + (float(opp_pts) if opp_pts is not None else float(pts))
-    return max(82.0, min(112.0, total_pts * 0.442))
+    return max(82.0, min(112.0, total_pts * 0.428))
 
 
 def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
@@ -229,10 +230,6 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
         pts_favor_total += pf
         pts_contra_total += pc
 
-        rival_id = (rival or {}).get("id")
-        bs_equipo = box_scores.get((p.get("id"), eq_id), {})
-        bs_rival = box_scores.get((p.get("id"), rival_id), {}) if rival_id is not None else {}
-
         pos_eq = estimar_posesiones_lado(
             bs_equipo.get("fga"),
             bs_equipo.get("fta"),
@@ -250,12 +247,7 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
             pf,
         )
 
-        # Balance de rebotes ofensivos entre ambos lados para evitar doble conteo
-        oreb_eq = float(bs_equipo.get("oreb") or 0.0)
-        oreb_riv = float(bs_rival.get("oreb") or 0.0)
-        ajuste_reb = 0.5 * (oreb_eq - oreb_riv)
-
-        pos_est = max(1.0, ((pos_eq + pos_riv) / 2.0) - ajuste_reb)
+        pos_est = (pos_eq + pos_riv) / 2.0
         pos_total += pos_est
         ortg_juego = round((pf / pos_est) * 100, 1)
         drtg_juego = round((pc / pos_est) * 100, 1)
