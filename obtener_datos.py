@@ -109,8 +109,8 @@ def obtener_y_cachear_datos_partidos(game_ids_finalizados, tamano_lote=50, pausa
     """
     Usa caché para partidos ya procesados y descarga solo los game_ids faltantes.
     Devuelve:
-      - box_scores_lookup: {(game_id_int, team_id_int): {"fga": ..., "fta": ..., "oreb": ..., "tov": ...}}
-      - stats_jugadores_cache: {str(game_id): [resumen_jugador, ...]}
+    - box_scores_lookup: {(game_id_int, team_id_int): {"fga": ..., "fta": ..., "oreb": ..., "tov": ...}}
+    - stats_jugadores_cache: {str(game_id): [resumen_jugador, ...]}
     """
     box_scores_cache = cargar_json_si_existe(ARCHIVO_CACHE_BOX_SCORES, {})
     stats_jugadores_cache = cargar_json_si_existe(ARCHIVO_STATS_JUGADORES, {})
@@ -133,7 +133,6 @@ def obtener_y_cachear_datos_partidos(game_ids_finalizados, tamano_lote=50, pausa
         print(f"Descargando /stats nuevos: lote {idx}/{total_lotes} ({len(lote_ids)} juegos)...", flush=True)
         stats_lote = pedir_con_paginacion("/stats", {"game_ids[]": lote_ids}, pausa=pausa)
 
-        # Inicializar entradas del lote para que queden cacheadas incluso si un juego no tuviera filas
         for gid in lote_ids:
             gid_str = str(gid)
             if gid_str not in box_scores_cache:
@@ -161,11 +160,9 @@ def obtener_y_cachear_datos_partidos(game_ids_finalizados, tamano_lote=50, pausa
 
             stats_jugadores_cache.setdefault(gid_str, []).append(resumir_jugador_stat(s))
 
-        # Guardar de forma incremental tras cada lote
         guardar_json(ARCHIVO_CACHE_BOX_SCORES, box_scores_cache)
         guardar_json(ARCHIVO_STATS_JUGADORES, stats_jugadores_cache)
 
-    # Asegurar que existan ambos archivos aunque no haya habido faltantes
     guardar_json(ARCHIVO_CACHE_BOX_SCORES, box_scores_cache)
     guardar_json(ARCHIVO_STATS_JUGADORES, stats_jugadores_cache)
 
@@ -185,7 +182,6 @@ def obtener_y_cachear_datos_partidos(game_ids_finalizados, tamano_lote=50, pausa
 def estimar_posesiones_lado(fga, fta, oreb, tov, pts, opp_pts):
     """Estima posesiones de un lado ajustando el factor de tiros libres y rebotes de equipo."""
     if fga is not None and fta is not None and oreb is not None and tov is not None:
-        # El 0.4 en FTA y el 1.07 en OREB compensan los rebotes de equipo que no vienen en /stats
         return max(1.0, float(fga) + 0.4 * float(fta) - 1.12 * float(oreb) + float(tov))
 
     total_pts = float(pts) + (float(opp_pts) if opp_pts is not None else float(pts))
@@ -193,7 +189,7 @@ def estimar_posesiones_lado(fga, fta, oreb, tov, pts, opp_pts):
 
 
 def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
-    """Calcula métricas de temporada y últimos N partidos para un equipo."""
+    """Calcula métricas de temporada (incluyendo cuartos, mitades y O/U exactos) y últimos N partidos."""
     eq_id = equipo["id"]
     juegos_eq = [
         p for p in partidos_finalizados
@@ -207,8 +203,12 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
     pos_total = 0.0
     victorias = 0
     derrotas = 0
-    cuartos_favor = {"q1": [], "q2": [], "q3": [], "q4": []}
-    cuartos_contra = {"q1": [], "q2": [], "q3": [], "q4": []}
+
+    cuartos_favor = {"q1": [], "q2": [], "q3": [], "q4": [], "h1": [], "h2": []}
+    cuartos_contra = {"q1": [], "q2": [], "q3": [], "q4": [], "h1": [], "h2": []}
+    cuartos_wins = {"q1": 0, "q2": 0, "q3": 0, "q4": 0, "h1": 0, "h2": 0}
+    cuartos_total = {"q1": 0, "q2": 0, "q3": 0, "q4": 0, "h1": 0, "h2": 0}
+    totales_partidos = []
 
     for p in juegos_eq:
         es_local = (p.get("home_team") or {}).get("id") == eq_id
@@ -229,6 +229,7 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
 
         pts_favor_total += pf
         pts_contra_total += pc
+        totales_partidos.append(pf + pc)
 
         rival_id = (rival or {}).get("id")
         bs_equipo = box_scores.get((p.get("id"), eq_id), {})
@@ -268,6 +269,36 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
                 cuartos_favor[q].append(val_p)
             if isinstance(val_r, (int, float)):
                 cuartos_contra[q].append(val_r)
+            if isinstance(val_p, (int, float)) and isinstance(val_r, (int, float)):
+                cuartos_total[q] += 1
+                if val_p > val_r:
+                    cuartos_wins[q] += 1
+
+        if all(
+            isinstance(fila_cuartos[k]["a_favor"], (int, float))
+            and isinstance(fila_cuartos[k]["en_contra"], (int, float))
+            for k in ("q1", "q2")
+        ):
+            h1_p = fila_cuartos["q1"]["a_favor"] + fila_cuartos["q2"]["a_favor"]
+            h1_r = fila_cuartos["q1"]["en_contra"] + fila_cuartos["q2"]["en_contra"]
+            cuartos_favor["h1"].append(h1_p)
+            cuartos_contra["h1"].append(h1_r)
+            cuartos_total["h1"] += 1
+            if h1_p > h1_r:
+                cuartos_wins["h1"] += 1
+
+        if all(
+            isinstance(fila_cuartos[k]["a_favor"], (int, float))
+            and isinstance(fila_cuartos[k]["en_contra"], (int, float))
+            for k in ("q3", "q4")
+        ):
+            h2_p = fila_cuartos["q3"]["a_favor"] + fila_cuartos["q4"]["a_favor"]
+            h2_r = fila_cuartos["q3"]["en_contra"] + fila_cuartos["q4"]["en_contra"]
+            cuartos_favor["h2"].append(h2_p)
+            cuartos_contra["h2"].append(h2_r)
+            cuartos_total["h2"] += 1
+            if h2_p > h2_r:
+                cuartos_wins["h2"] += 1
 
         historial_detallado.append({
             "game_id": p.get("id"),
@@ -316,13 +347,20 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
     )
 
     promedios_cuartos = {}
-    for q in ("q1", "q2", "q3", "q4"):
+    for q in ("q1", "q2", "q3", "q4", "h1", "h2"):
         af_lista = cuartos_favor[q]
         ec_lista = cuartos_contra[q]
+        tot_q = cuartos_total[q]
         promedios_cuartos[q] = {
             "pts_favor_prom": round(sum(af_lista) / len(af_lista), 1) if af_lista else None,
             "pts_contra_prom": round(sum(ec_lista) / len(ec_lista), 1) if ec_lista else None,
+            "diff_prom": round((sum(af_lista) - sum(ec_lista)) / len(af_lista), 1) if af_lista else None,
+            "win_pct": round((cuartos_wins[q] / tot_q) * 100, 1) if tot_q > 0 else None,
         }
+
+    linea_base = ((pts_favor_total + pts_contra_total) / jugados) if jugados > 0 else 0.0
+    overs_szn = sum(1 for t in totales_partidos if t > linea_base)
+    unders_szn = sum(1 for t in totales_partidos if t < linea_base)
 
     return {
         "temporada": {
@@ -340,6 +378,7 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
                 "pace": pace_temp,
             },
             "promedios_por_cuarto": promedios_cuartos,
+            "ou_season": {"overs": overs_szn, "unders": unders_szn},
         },
         "ultimos_20_resumen": {
             "partidos_incluidos": len(ultimos_20),
