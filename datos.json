@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-30T12:34:25.589014",
+  "actualizado_en": "2026-12-30T18:59:40.264982",
   "temporada": 2026,
   "total_equipos": 30,
   "total_partidos_temporada_cargados": 1231,
@@ -31,20 +31,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 27.5,
-            "pts_contra_prom": 27.1
+            "pts_contra_prom": 27.1,
+            "diff_prom": 0.5,
+            "win_pct": 54.3
           },
           "q2": {
             "pts_favor_prom": 30.6,
-            "pts_contra_prom": 25.1
+            "pts_contra_prom": 25.1,
+            "diff_prom": 5.5,
+            "win_pct": 71.4
           },
           "q3": {
             "pts_favor_prom": 29.3,
-            "pts_contra_prom": 25.9
+            "pts_contra_prom": 25.9,
+            "diff_prom": 3.4,
+            "win_pct": 60.0
           },
           "q4": {
             "pts_favor_prom": 27.4,
-            "pts_contra_prom": 26.4
+            "pts_contra_prom": 26.4,
+            "diff_prom": 0.9,
+            "win_pct": 48.6
+          },
+          "h1": {
+            "pts_favor_prom": 58.2,
+            "pts_contra_prom": 52.2,
+            "diff_prom": 6.0,
+            "win_pct": 71.4
+          },
+          "h2": {
+            "pts_favor_prom": 56.7,
+            "pts_contra_prom": 52.3,
+            "diff_prom": 4.4,
+            "win_pct": 68.6
           }
+        },
+        "ou_season": {
+          "overs": 20,
+          "unders": 15
         }
       },
       "ultimos_20_resumen": {
@@ -1902,20 +1926,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 29.6,
-            "pts_contra_prom": 25.0
+            "pts_contra_prom": 25.0,
+            "diff_prom": 4.7,
+            "win_pct": 62.5
           },
           "q2": {
             "pts_favor_prom": 29.1,
-            "pts_contra_prom": 24.9
+            "pts_contra_prom": 24.9,
+            "diff_prom": 4.2,
+            "win_pct": 65.6
           },
           "q3": {
             "pts_favor_prom": 29.2,
-            "pts_contra_prom": 27.8
+            "pts_contra_prom": 27.8,
+            "diff_prom": 1.5,
+            "win_pct": 53.1
           },
           "q4": {
             "pts_favor_prom": 26.1,
-            "pts_contra_prom": 26.1
+            "pts_contra_prom": 26.1,
+            "diff_prom": -0.0,
+            "win_pct": 43.8
+          },
+          "h1": {
+            "pts_favor_prom": 58.7,
+            "pts_contra_prom": 49.9,
+            "diff_prom": 8.8,
+            "win_pct": 71.9
+          },
+          "h2": {
+            "pts_favor_prom": 55.3,
+            "pts_contra_prom": 53.8,
+            "diff_prom": 1.4,
+            "win_pct": 59.4
           }
+        },
+        "ou_season": {
+          "overs": 17,
+          "unders": 15
         }
       },
       "ultimos_20_resumen": {
@@ -3773,20 +3821,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 29.9,
-            "pts_contra_prom": 27.2
+            "pts_contra_prom": 27.2,
+            "diff_prom": 2.8,
+            "win_pct": 59.4
           },
           "q2": {
             "pts_favor_prom": 29.8,
-            "pts_contra_prom": 24.3
+            "pts_contra_prom": 24.3,
+            "diff_prom": 5.5,
+            "win_pct": 71.9
           },
           "q3": {
             "pts_favor_prom": 29.8,
-            "pts_contra_prom": 29.1
+            "pts_contra_prom": 29.1,
+            "diff_prom": 0.7,
+            "win_pct": 62.5
           },
           "q4": {
             "pts_favor_prom": 28.0,
-            "pts_contra_prom": 29.4
+            "pts_contra_prom": 29.4,
+            "diff_prom": -1.4,
+            "win_pct": 46.9
+          },
+          "h1": {
+            "pts_favor_prom": 59.8,
+            "pts_contra_prom": 51.5,
+            "diff_prom": 8.2,
+            "win_pct": 71.9
+          },
+          "h2": {
+            "pts_favor_prom": 57.8,
+            "pts_contra_prom": 58.5,
+            "diff_prom": -0.7,
+            "win_pct": 43.8
           }
+        },
+        "ou_season": {
+          "overs": 14,
+          "unders": 18
         }
       },
       "ultimos_20_resumen": {
@@ -5644,20 +5716,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 28.4,
-            "pts_contra_prom": 27.5
+            "pts_contra_prom": 27.5,
+            "diff_prom": 1.0,
+            "win_pct": 52.9
           },
           "q2": {
             "pts_favor_prom": 28.5,
-            "pts_contra_prom": 26.8
+            "pts_contra_prom": 26.8,
+            "diff_prom": 1.7,
+            "win_pct": 58.8
           },
           "q3": {
             "pts_favor_prom": 30.4,
-            "pts_contra_prom": 26.3
+            "pts_contra_prom": 26.3,
+            "diff_prom": 4.0,
+            "win_pct": 70.6
           },
           "q4": {
             "pts_favor_prom": 27.2,
-            "pts_contra_prom": 27.3
+            "pts_contra_prom": 27.3,
+            "diff_prom": -0.1,
+            "win_pct": 44.1
+          },
+          "h1": {
+            "pts_favor_prom": 57.0,
+            "pts_contra_prom": 54.3,
+            "diff_prom": 2.7,
+            "win_pct": 64.7
+          },
+          "h2": {
+            "pts_favor_prom": 57.6,
+            "pts_contra_prom": 53.6,
+            "diff_prom": 4.0,
+            "win_pct": 61.8
           }
+        },
+        "ou_season": {
+          "overs": 15,
+          "unders": 19
         }
       },
       "ultimos_20_resumen": {
@@ -7515,20 +7611,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 28.2,
-            "pts_contra_prom": 27.9
+            "pts_contra_prom": 27.9,
+            "diff_prom": 0.3,
+            "win_pct": 42.9
           },
           "q2": {
             "pts_favor_prom": 29.2,
-            "pts_contra_prom": 27.3
+            "pts_contra_prom": 27.3,
+            "diff_prom": 1.9,
+            "win_pct": 62.9
           },
           "q3": {
             "pts_favor_prom": 29.1,
-            "pts_contra_prom": 27.6
+            "pts_contra_prom": 27.6,
+            "diff_prom": 1.5,
+            "win_pct": 57.1
           },
           "q4": {
             "pts_favor_prom": 28.0,
-            "pts_contra_prom": 25.9
+            "pts_contra_prom": 25.9,
+            "diff_prom": 2.1,
+            "win_pct": 57.1
+          },
+          "h1": {
+            "pts_favor_prom": 57.4,
+            "pts_contra_prom": 55.1,
+            "diff_prom": 2.3,
+            "win_pct": 65.7
+          },
+          "h2": {
+            "pts_favor_prom": 57.1,
+            "pts_contra_prom": 53.5,
+            "diff_prom": 3.7,
+            "win_pct": 65.7
           }
+        },
+        "ou_season": {
+          "overs": 18,
+          "unders": 17
         }
       },
       "ultimos_20_resumen": {
@@ -9386,20 +9506,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 32.0,
-            "pts_contra_prom": 28.0
+            "pts_contra_prom": 28.0,
+            "diff_prom": 4.0,
+            "win_pct": 57.6
           },
           "q2": {
             "pts_favor_prom": 28.7,
-            "pts_contra_prom": 28.9
+            "pts_contra_prom": 28.9,
+            "diff_prom": -0.2,
+            "win_pct": 51.5
           },
           "q3": {
             "pts_favor_prom": 28.7,
-            "pts_contra_prom": 26.9
+            "pts_contra_prom": 26.9,
+            "diff_prom": 1.8,
+            "win_pct": 42.4
           },
           "q4": {
             "pts_favor_prom": 27.3,
-            "pts_contra_prom": 28.5
+            "pts_contra_prom": 28.5,
+            "diff_prom": -1.2,
+            "win_pct": 42.4
+          },
+          "h1": {
+            "pts_favor_prom": 60.8,
+            "pts_contra_prom": 56.9,
+            "diff_prom": 3.8,
+            "win_pct": 63.6
+          },
+          "h2": {
+            "pts_favor_prom": 56.0,
+            "pts_contra_prom": 55.4,
+            "diff_prom": 0.6,
+            "win_pct": 54.5
           }
+        },
+        "ou_season": {
+          "overs": 20,
+          "unders": 13
         }
       },
       "ultimos_20_resumen": {
@@ -11257,20 +11401,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 28.4,
-            "pts_contra_prom": 27.8
+            "pts_contra_prom": 27.8,
+            "diff_prom": 0.6,
+            "win_pct": 46.9
           },
           "q2": {
             "pts_favor_prom": 27.5,
-            "pts_contra_prom": 26.6
+            "pts_contra_prom": 26.6,
+            "diff_prom": 0.9,
+            "win_pct": 50.0
           },
           "q3": {
             "pts_favor_prom": 28.7,
-            "pts_contra_prom": 27.1
+            "pts_contra_prom": 27.1,
+            "diff_prom": 1.7,
+            "win_pct": 53.1
           },
           "q4": {
             "pts_favor_prom": 25.8,
-            "pts_contra_prom": 25.8
+            "pts_contra_prom": 25.8,
+            "diff_prom": -0.0,
+            "win_pct": 53.1
+          },
+          "h1": {
+            "pts_favor_prom": 55.9,
+            "pts_contra_prom": 54.4,
+            "diff_prom": 1.5,
+            "win_pct": 53.1
+          },
+          "h2": {
+            "pts_favor_prom": 54.5,
+            "pts_contra_prom": 52.9,
+            "diff_prom": 1.6,
+            "win_pct": 62.5
           }
+        },
+        "ou_season": {
+          "overs": 15,
+          "unders": 17
         }
       },
       "ultimos_20_resumen": {
@@ -13128,20 +13296,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 28.9,
-            "pts_contra_prom": 28.3
+            "pts_contra_prom": 28.3,
+            "diff_prom": 0.6,
+            "win_pct": 57.6
           },
           "q2": {
             "pts_favor_prom": 27.3,
-            "pts_contra_prom": 26.6
+            "pts_contra_prom": 26.6,
+            "diff_prom": 0.8,
+            "win_pct": 39.4
           },
           "q3": {
             "pts_favor_prom": 30.0,
-            "pts_contra_prom": 28.8
+            "pts_contra_prom": 28.8,
+            "diff_prom": 1.2,
+            "win_pct": 48.5
           },
           "q4": {
             "pts_favor_prom": 27.2,
-            "pts_contra_prom": 26.5
+            "pts_contra_prom": 26.5,
+            "diff_prom": 0.7,
+            "win_pct": 48.5
+          },
+          "h1": {
+            "pts_favor_prom": 56.3,
+            "pts_contra_prom": 54.9,
+            "diff_prom": 1.4,
+            "win_pct": 45.5
+          },
+          "h2": {
+            "pts_favor_prom": 57.2,
+            "pts_contra_prom": 55.4,
+            "diff_prom": 1.9,
+            "win_pct": 51.5
           }
+        },
+        "ou_season": {
+          "overs": 20,
+          "unders": 13
         }
       },
       "ultimos_20_resumen": {
@@ -14999,20 +15191,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 29.1,
-            "pts_contra_prom": 27.5
+            "pts_contra_prom": 27.5,
+            "diff_prom": 1.6,
+            "win_pct": 45.2
           },
           "q2": {
             "pts_favor_prom": 27.1,
-            "pts_contra_prom": 28.9
+            "pts_contra_prom": 28.9,
+            "diff_prom": -1.8,
+            "win_pct": 48.4
           },
           "q3": {
             "pts_favor_prom": 29.5,
-            "pts_contra_prom": 29.1
+            "pts_contra_prom": 29.1,
+            "diff_prom": 0.4,
+            "win_pct": 51.6
           },
           "q4": {
             "pts_favor_prom": 28.7,
-            "pts_contra_prom": 25.8
+            "pts_contra_prom": 25.8,
+            "diff_prom": 2.9,
+            "win_pct": 64.5
+          },
+          "h1": {
+            "pts_favor_prom": 56.2,
+            "pts_contra_prom": 56.4,
+            "diff_prom": -0.2,
+            "win_pct": 45.2
+          },
+          "h2": {
+            "pts_favor_prom": 58.2,
+            "pts_contra_prom": 54.9,
+            "diff_prom": 3.3,
+            "win_pct": 67.7
           }
+        },
+        "ou_season": {
+          "overs": 15,
+          "unders": 16
         }
       },
       "ultimos_20_resumen": {
@@ -16870,20 +17086,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 27.4,
-            "pts_contra_prom": 26.7
+            "pts_contra_prom": 26.7,
+            "diff_prom": 0.7,
+            "win_pct": 48.5
           },
           "q2": {
             "pts_favor_prom": 29.5,
-            "pts_contra_prom": 30.2
+            "pts_contra_prom": 30.2,
+            "diff_prom": -0.8,
+            "win_pct": 48.5
           },
           "q3": {
             "pts_favor_prom": 27.8,
-            "pts_contra_prom": 28.7
+            "pts_contra_prom": 28.7,
+            "diff_prom": -0.9,
+            "win_pct": 45.5
           },
           "q4": {
             "pts_favor_prom": 27.5,
-            "pts_contra_prom": 24.6
+            "pts_contra_prom": 24.6,
+            "diff_prom": 2.9,
+            "win_pct": 63.6
+          },
+          "h1": {
+            "pts_favor_prom": 56.8,
+            "pts_contra_prom": 56.9,
+            "diff_prom": -0.1,
+            "win_pct": 39.4
+          },
+          "h2": {
+            "pts_favor_prom": 55.3,
+            "pts_contra_prom": 53.3,
+            "diff_prom": 2.0,
+            "win_pct": 54.5
           }
+        },
+        "ou_season": {
+          "overs": 20,
+          "unders": 13
         }
       },
       "ultimos_20_resumen": {
@@ -18741,20 +18981,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 27.0,
-            "pts_contra_prom": 28.0
+            "pts_contra_prom": 28.0,
+            "diff_prom": -0.9,
+            "win_pct": 43.8
           },
           "q2": {
             "pts_favor_prom": 27.6,
-            "pts_contra_prom": 26.0
+            "pts_contra_prom": 26.0,
+            "diff_prom": 1.6,
+            "win_pct": 56.2
           },
           "q3": {
             "pts_favor_prom": 26.5,
-            "pts_contra_prom": 27.7
+            "pts_contra_prom": 27.7,
+            "diff_prom": -1.2,
+            "win_pct": 34.4
           },
           "q4": {
             "pts_favor_prom": 27.2,
-            "pts_contra_prom": 24.7
+            "pts_contra_prom": 24.7,
+            "diff_prom": 2.5,
+            "win_pct": 59.4
+          },
+          "h1": {
+            "pts_favor_prom": 54.6,
+            "pts_contra_prom": 54.0,
+            "diff_prom": 0.6,
+            "win_pct": 46.9
+          },
+          "h2": {
+            "pts_favor_prom": 53.7,
+            "pts_contra_prom": 52.4,
+            "diff_prom": 1.3,
+            "win_pct": 53.1
           }
+        },
+        "ou_season": {
+          "overs": 15,
+          "unders": 17
         }
       },
       "ultimos_20_resumen": {
@@ -20612,20 +20876,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 29.6,
-            "pts_contra_prom": 27.6
+            "pts_contra_prom": 27.6,
+            "diff_prom": 2.0,
+            "win_pct": 54.8
           },
           "q2": {
             "pts_favor_prom": 27.7,
-            "pts_contra_prom": 28.8
+            "pts_contra_prom": 28.8,
+            "diff_prom": -1.0,
+            "win_pct": 41.9
           },
           "q3": {
             "pts_favor_prom": 30.1,
-            "pts_contra_prom": 28.8
+            "pts_contra_prom": 28.8,
+            "diff_prom": 1.3,
+            "win_pct": 48.4
           },
           "q4": {
             "pts_favor_prom": 27.4,
-            "pts_contra_prom": 28.2
+            "pts_contra_prom": 28.2,
+            "diff_prom": -0.9,
+            "win_pct": 38.7
+          },
+          "h1": {
+            "pts_favor_prom": 57.3,
+            "pts_contra_prom": 56.4,
+            "diff_prom": 0.9,
+            "win_pct": 51.6
+          },
+          "h2": {
+            "pts_favor_prom": 57.5,
+            "pts_contra_prom": 57.0,
+            "diff_prom": 0.4,
+            "win_pct": 51.6
           }
+        },
+        "ou_season": {
+          "overs": 12,
+          "unders": 19
         }
       },
       "ultimos_20_resumen": {
@@ -22483,20 +22771,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 26.6,
-            "pts_contra_prom": 30.9
+            "pts_contra_prom": 30.9,
+            "diff_prom": -4.3,
+            "win_pct": 31.2
           },
           "q2": {
             "pts_favor_prom": 31.2,
-            "pts_contra_prom": 27.6
+            "pts_contra_prom": 27.6,
+            "diff_prom": 3.6,
+            "win_pct": 65.6
           },
           "q3": {
             "pts_favor_prom": 28.7,
-            "pts_contra_prom": 27.7
+            "pts_contra_prom": 27.7,
+            "diff_prom": 1.0,
+            "win_pct": 53.1
           },
           "q4": {
             "pts_favor_prom": 26.7,
-            "pts_contra_prom": 25.4
+            "pts_contra_prom": 25.4,
+            "diff_prom": 1.3,
+            "win_pct": 46.9
+          },
+          "h1": {
+            "pts_favor_prom": 57.8,
+            "pts_contra_prom": 58.5,
+            "diff_prom": -0.8,
+            "win_pct": 43.8
+          },
+          "h2": {
+            "pts_favor_prom": 55.4,
+            "pts_contra_prom": 53.1,
+            "diff_prom": 2.3,
+            "win_pct": 62.5
           }
+        },
+        "ou_season": {
+          "overs": 17,
+          "unders": 15
         }
       },
       "ultimos_20_resumen": {
@@ -24354,20 +24666,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 26.9,
-            "pts_contra_prom": 26.2
+            "pts_contra_prom": 26.2,
+            "diff_prom": 0.7,
+            "win_pct": 53.1
           },
           "q2": {
             "pts_favor_prom": 27.4,
-            "pts_contra_prom": 28.4
+            "pts_contra_prom": 28.4,
+            "diff_prom": -1.0,
+            "win_pct": 46.9
           },
           "q3": {
             "pts_favor_prom": 26.7,
-            "pts_contra_prom": 27.0
+            "pts_contra_prom": 27.0,
+            "diff_prom": -0.3,
+            "win_pct": 43.8
           },
           "q4": {
             "pts_favor_prom": 27.0,
-            "pts_contra_prom": 25.6
+            "pts_contra_prom": 25.6,
+            "diff_prom": 1.4,
+            "win_pct": 46.9
+          },
+          "h1": {
+            "pts_favor_prom": 54.3,
+            "pts_contra_prom": 54.6,
+            "diff_prom": -0.3,
+            "win_pct": 40.6
+          },
+          "h2": {
+            "pts_favor_prom": 53.7,
+            "pts_contra_prom": 52.6,
+            "diff_prom": 1.1,
+            "win_pct": 50.0
           }
+        },
+        "ou_season": {
+          "overs": 15,
+          "unders": 17
         }
       },
       "ultimos_20_resumen": {
@@ -26225,20 +26561,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 27.6,
-            "pts_contra_prom": 29.2
+            "pts_contra_prom": 29.2,
+            "diff_prom": -1.5,
+            "win_pct": 36.4
           },
           "q2": {
             "pts_favor_prom": 27.8,
-            "pts_contra_prom": 28.9
+            "pts_contra_prom": 28.9,
+            "diff_prom": -1.1,
+            "win_pct": 42.4
           },
           "q3": {
             "pts_favor_prom": 29.8,
-            "pts_contra_prom": 28.5
+            "pts_contra_prom": 28.5,
+            "diff_prom": 1.3,
+            "win_pct": 51.5
           },
           "q4": {
             "pts_favor_prom": 28.4,
-            "pts_contra_prom": 26.7
+            "pts_contra_prom": 26.7,
+            "diff_prom": 1.8,
+            "win_pct": 63.6
+          },
+          "h1": {
+            "pts_favor_prom": 55.5,
+            "pts_contra_prom": 58.1,
+            "diff_prom": -2.6,
+            "win_pct": 42.4
+          },
+          "h2": {
+            "pts_favor_prom": 58.3,
+            "pts_contra_prom": 55.2,
+            "diff_prom": 3.1,
+            "win_pct": 54.5
           }
+        },
+        "ou_season": {
+          "overs": 15,
+          "unders": 17
         }
       },
       "ultimos_20_resumen": {
@@ -28096,20 +28456,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 27.7,
-            "pts_contra_prom": 29.4
+            "pts_contra_prom": 29.4,
+            "diff_prom": -1.6,
+            "win_pct": 39.4
           },
           "q2": {
             "pts_favor_prom": 29.9,
-            "pts_contra_prom": 28.2
+            "pts_contra_prom": 28.2,
+            "diff_prom": 1.7,
+            "win_pct": 54.5
           },
           "q3": {
             "pts_favor_prom": 28.0,
-            "pts_contra_prom": 27.8
+            "pts_contra_prom": 27.8,
+            "diff_prom": 0.2,
+            "win_pct": 51.5
           },
           "q4": {
             "pts_favor_prom": 25.9,
-            "pts_contra_prom": 26.0
+            "pts_contra_prom": 26.0,
+            "diff_prom": -0.2,
+            "win_pct": 39.4
+          },
+          "h1": {
+            "pts_favor_prom": 57.7,
+            "pts_contra_prom": 57.6,
+            "diff_prom": 0.1,
+            "win_pct": 54.5
+          },
+          "h2": {
+            "pts_favor_prom": 53.9,
+            "pts_contra_prom": 53.8,
+            "diff_prom": 0.1,
+            "win_pct": 42.4
           }
+        },
+        "ou_season": {
+          "overs": 15,
+          "unders": 18
         }
       },
       "ultimos_20_resumen": {
@@ -29967,20 +30351,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 31.4,
-            "pts_contra_prom": 28.2
+            "pts_contra_prom": 28.2,
+            "diff_prom": 3.2,
+            "win_pct": 66.7
           },
           "q2": {
             "pts_favor_prom": 28.9,
-            "pts_contra_prom": 30.1
+            "pts_contra_prom": 30.1,
+            "diff_prom": -1.2,
+            "win_pct": 39.4
           },
           "q3": {
             "pts_favor_prom": 28.2,
-            "pts_contra_prom": 28.9
+            "pts_contra_prom": 28.9,
+            "diff_prom": -0.8,
+            "win_pct": 54.5
           },
           "q4": {
             "pts_favor_prom": 28.2,
-            "pts_contra_prom": 30.1
+            "pts_contra_prom": 30.1,
+            "diff_prom": -1.8,
+            "win_pct": 33.3
+          },
+          "h1": {
+            "pts_favor_prom": 60.3,
+            "pts_contra_prom": 58.2,
+            "diff_prom": 2.1,
+            "win_pct": 51.5
+          },
+          "h2": {
+            "pts_favor_prom": 56.4,
+            "pts_contra_prom": 59.0,
+            "diff_prom": -2.6,
+            "win_pct": 42.4
           }
+        },
+        "ou_season": {
+          "overs": 17,
+          "unders": 16
         }
       },
       "ultimos_20_resumen": {
@@ -31838,20 +32246,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 26.0,
-            "pts_contra_prom": 28.8
+            "pts_contra_prom": 28.8,
+            "diff_prom": -2.8,
+            "win_pct": 39.4
           },
           "q2": {
             "pts_favor_prom": 27.5,
-            "pts_contra_prom": 27.1
+            "pts_contra_prom": 27.1,
+            "diff_prom": 0.4,
+            "win_pct": 39.4
           },
           "q3": {
             "pts_favor_prom": 29.9,
-            "pts_contra_prom": 31.0
+            "pts_contra_prom": 31.0,
+            "diff_prom": -1.0,
+            "win_pct": 48.5
           },
           "q4": {
             "pts_favor_prom": 28.7,
-            "pts_contra_prom": 26.2
+            "pts_contra_prom": 26.2,
+            "diff_prom": 2.5,
+            "win_pct": 63.6
+          },
+          "h1": {
+            "pts_favor_prom": 53.5,
+            "pts_contra_prom": 55.9,
+            "diff_prom": -2.4,
+            "win_pct": 36.4
+          },
+          "h2": {
+            "pts_favor_prom": 58.6,
+            "pts_contra_prom": 57.2,
+            "diff_prom": 1.5,
+            "win_pct": 48.5
           }
+        },
+        "ou_season": {
+          "overs": 14,
+          "unders": 19
         }
       },
       "ultimos_20_resumen": {
@@ -33709,20 +34141,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 28.0,
-            "pts_contra_prom": 27.3
+            "pts_contra_prom": 27.3,
+            "diff_prom": 0.7,
+            "win_pct": 56.2
           },
           "q2": {
             "pts_favor_prom": 27.1,
-            "pts_contra_prom": 27.8
+            "pts_contra_prom": 27.8,
+            "diff_prom": -0.8,
+            "win_pct": 50.0
           },
           "q3": {
             "pts_favor_prom": 28.1,
-            "pts_contra_prom": 29.1
+            "pts_contra_prom": 29.1,
+            "diff_prom": -1.0,
+            "win_pct": 40.6
           },
           "q4": {
             "pts_favor_prom": 26.7,
-            "pts_contra_prom": 26.5
+            "pts_contra_prom": 26.5,
+            "diff_prom": 0.2,
+            "win_pct": 46.9
+          },
+          "h1": {
+            "pts_favor_prom": 55.1,
+            "pts_contra_prom": 55.2,
+            "diff_prom": -0.1,
+            "win_pct": 46.9
+          },
+          "h2": {
+            "pts_favor_prom": 54.8,
+            "pts_contra_prom": 55.6,
+            "diff_prom": -0.8,
+            "win_pct": 40.6
           }
+        },
+        "ou_season": {
+          "overs": 18,
+          "unders": 14
         }
       },
       "ultimos_20_resumen": {
@@ -35580,20 +36036,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 29.2,
-            "pts_contra_prom": 27.7
+            "pts_contra_prom": 27.7,
+            "diff_prom": 1.5,
+            "win_pct": 54.5
           },
           "q2": {
             "pts_favor_prom": 28.5,
-            "pts_contra_prom": 29.2
+            "pts_contra_prom": 29.2,
+            "diff_prom": -0.7,
+            "win_pct": 39.4
           },
           "q3": {
             "pts_favor_prom": 29.8,
-            "pts_contra_prom": 29.1
+            "pts_contra_prom": 29.1,
+            "diff_prom": 0.7,
+            "win_pct": 45.5
           },
           "q4": {
             "pts_favor_prom": 27.8,
-            "pts_contra_prom": 30.6
+            "pts_contra_prom": 30.6,
+            "diff_prom": -2.8,
+            "win_pct": 42.4
+          },
+          "h1": {
+            "pts_favor_prom": 57.7,
+            "pts_contra_prom": 56.9,
+            "diff_prom": 0.8,
+            "win_pct": 60.6
+          },
+          "h2": {
+            "pts_favor_prom": 57.6,
+            "pts_contra_prom": 59.7,
+            "diff_prom": -2.1,
+            "win_pct": 48.5
           }
+        },
+        "ou_season": {
+          "overs": 15,
+          "unders": 18
         }
       },
       "ultimos_20_resumen": {
@@ -37451,20 +37931,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 27.7,
-            "pts_contra_prom": 28.2
+            "pts_contra_prom": 28.2,
+            "diff_prom": -0.5,
+            "win_pct": 46.9
           },
           "q2": {
             "pts_favor_prom": 28.6,
-            "pts_contra_prom": 28.3
+            "pts_contra_prom": 28.3,
+            "diff_prom": 0.2,
+            "win_pct": 46.9
           },
           "q3": {
             "pts_favor_prom": 29.4,
-            "pts_contra_prom": 29.9
+            "pts_contra_prom": 29.9,
+            "diff_prom": -0.5,
+            "win_pct": 46.9
           },
           "q4": {
             "pts_favor_prom": 25.8,
-            "pts_contra_prom": 26.8
+            "pts_contra_prom": 26.8,
+            "diff_prom": -1.0,
+            "win_pct": 43.8
+          },
+          "h1": {
+            "pts_favor_prom": 56.2,
+            "pts_contra_prom": 56.5,
+            "diff_prom": -0.3,
+            "win_pct": 53.1
+          },
+          "h2": {
+            "pts_favor_prom": 55.2,
+            "pts_contra_prom": 56.7,
+            "diff_prom": -1.5,
+            "win_pct": 40.6
           }
+        },
+        "ou_season": {
+          "overs": 17,
+          "unders": 15
         }
       },
       "ultimos_20_resumen": {
@@ -39322,20 +39826,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 26.7,
-            "pts_contra_prom": 27.9
+            "pts_contra_prom": 27.9,
+            "diff_prom": -1.2,
+            "win_pct": 50.0
           },
           "q2": {
             "pts_favor_prom": 28.0,
-            "pts_contra_prom": 27.5
+            "pts_contra_prom": 27.5,
+            "diff_prom": 0.5,
+            "win_pct": 53.1
           },
           "q3": {
             "pts_favor_prom": 27.5,
-            "pts_contra_prom": 25.2
+            "pts_contra_prom": 25.2,
+            "diff_prom": 2.3,
+            "win_pct": 53.1
           },
           "q4": {
             "pts_favor_prom": 23.3,
-            "pts_contra_prom": 27.0
+            "pts_contra_prom": 27.0,
+            "diff_prom": -3.7,
+            "win_pct": 34.4
+          },
+          "h1": {
+            "pts_favor_prom": 54.7,
+            "pts_contra_prom": 55.3,
+            "diff_prom": -0.7,
+            "win_pct": 59.4
+          },
+          "h2": {
+            "pts_favor_prom": 50.8,
+            "pts_contra_prom": 52.2,
+            "diff_prom": -1.3,
+            "win_pct": 37.5
           }
+        },
+        "ou_season": {
+          "overs": 16,
+          "unders": 16
         }
       },
       "ultimos_20_resumen": {
@@ -41193,20 +41721,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 27.7,
-            "pts_contra_prom": 29.9
+            "pts_contra_prom": 29.9,
+            "diff_prom": -2.2,
+            "win_pct": 40.6
           },
           "q2": {
             "pts_favor_prom": 29.8,
-            "pts_contra_prom": 29.6
+            "pts_contra_prom": 29.6,
+            "diff_prom": 0.2,
+            "win_pct": 46.9
           },
           "q3": {
             "pts_favor_prom": 26.6,
-            "pts_contra_prom": 30.2
+            "pts_contra_prom": 30.2,
+            "diff_prom": -3.6,
+            "win_pct": 34.4
           },
           "q4": {
             "pts_favor_prom": 30.5,
-            "pts_contra_prom": 28.0
+            "pts_contra_prom": 28.0,
+            "diff_prom": 2.4,
+            "win_pct": 56.2
+          },
+          "h1": {
+            "pts_favor_prom": 57.4,
+            "pts_contra_prom": 59.5,
+            "diff_prom": -2.1,
+            "win_pct": 40.6
+          },
+          "h2": {
+            "pts_favor_prom": 57.1,
+            "pts_contra_prom": 58.2,
+            "diff_prom": -1.1,
+            "win_pct": 50.0
           }
+        },
+        "ou_season": {
+          "overs": 16,
+          "unders": 16
         }
       },
       "ultimos_20_resumen": {
@@ -43064,20 +43616,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 27.7,
-            "pts_contra_prom": 27.9
+            "pts_contra_prom": 27.9,
+            "diff_prom": -0.2,
+            "win_pct": 48.5
           },
           "q2": {
             "pts_favor_prom": 28.6,
-            "pts_contra_prom": 30.0
+            "pts_contra_prom": 30.0,
+            "diff_prom": -1.4,
+            "win_pct": 39.4
           },
           "q3": {
             "pts_favor_prom": 26.2,
-            "pts_contra_prom": 29.0
+            "pts_contra_prom": 29.0,
+            "diff_prom": -2.8,
+            "win_pct": 42.4
           },
           "q4": {
             "pts_favor_prom": 26.9,
-            "pts_contra_prom": 27.2
+            "pts_contra_prom": 27.2,
+            "diff_prom": -0.3,
+            "win_pct": 39.4
+          },
+          "h1": {
+            "pts_favor_prom": 56.3,
+            "pts_contra_prom": 57.9,
+            "diff_prom": -1.6,
+            "win_pct": 48.5
+          },
+          "h2": {
+            "pts_favor_prom": 53.2,
+            "pts_contra_prom": 56.2,
+            "diff_prom": -3.1,
+            "win_pct": 39.4
           }
+        },
+        "ou_season": {
+          "overs": 14,
+          "unders": 19
         }
       },
       "ultimos_20_resumen": {
@@ -44935,20 +45511,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 27.8,
-            "pts_contra_prom": 28.8
+            "pts_contra_prom": 28.8,
+            "diff_prom": -1.0,
+            "win_pct": 42.4
           },
           "q2": {
             "pts_favor_prom": 26.7,
-            "pts_contra_prom": 31.0
+            "pts_contra_prom": 31.0,
+            "diff_prom": -4.3,
+            "win_pct": 27.3
           },
           "q3": {
             "pts_favor_prom": 27.5,
-            "pts_contra_prom": 29.6
+            "pts_contra_prom": 29.6,
+            "diff_prom": -2.1,
+            "win_pct": 33.3
           },
           "q4": {
             "pts_favor_prom": 29.2,
-            "pts_contra_prom": 27.0
+            "pts_contra_prom": 27.0,
+            "diff_prom": 2.2,
+            "win_pct": 60.6
+          },
+          "h1": {
+            "pts_favor_prom": 54.6,
+            "pts_contra_prom": 59.8,
+            "diff_prom": -5.3,
+            "win_pct": 27.3
+          },
+          "h2": {
+            "pts_favor_prom": 56.7,
+            "pts_contra_prom": 56.6,
+            "diff_prom": 0.1,
+            "win_pct": 45.5
           }
+        },
+        "ou_season": {
+          "overs": 16,
+          "unders": 17
         }
       },
       "ultimos_20_resumen": {
@@ -46806,20 +47406,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 28.5,
-            "pts_contra_prom": 29.1
+            "pts_contra_prom": 29.1,
+            "diff_prom": -0.6,
+            "win_pct": 45.5
           },
           "q2": {
             "pts_favor_prom": 26.2,
-            "pts_contra_prom": 30.2
+            "pts_contra_prom": 30.2,
+            "diff_prom": -4.0,
+            "win_pct": 27.3
           },
           "q3": {
             "pts_favor_prom": 27.6,
-            "pts_contra_prom": 27.8
+            "pts_contra_prom": 27.8,
+            "diff_prom": -0.2,
+            "win_pct": 45.5
           },
           "q4": {
             "pts_favor_prom": 26.3,
-            "pts_contra_prom": 27.5
+            "pts_contra_prom": 27.5,
+            "diff_prom": -1.1,
+            "win_pct": 39.4
+          },
+          "h1": {
+            "pts_favor_prom": 54.7,
+            "pts_contra_prom": 59.3,
+            "diff_prom": -4.6,
+            "win_pct": 30.3
+          },
+          "h2": {
+            "pts_favor_prom": 53.9,
+            "pts_contra_prom": 55.3,
+            "diff_prom": -1.4,
+            "win_pct": 51.5
           }
+        },
+        "ou_season": {
+          "overs": 17,
+          "unders": 16
         }
       },
       "ultimos_20_resumen": {
@@ -48677,20 +49301,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 28.1,
-            "pts_contra_prom": 28.9
+            "pts_contra_prom": 28.9,
+            "diff_prom": -0.7,
+            "win_pct": 35.3
           },
           "q2": {
             "pts_favor_prom": 27.4,
-            "pts_contra_prom": 28.2
+            "pts_contra_prom": 28.2,
+            "diff_prom": -0.8,
+            "win_pct": 47.1
           },
           "q3": {
             "pts_favor_prom": 28.0,
-            "pts_contra_prom": 28.4
+            "pts_contra_prom": 28.4,
+            "diff_prom": -0.4,
+            "win_pct": 47.1
           },
           "q4": {
             "pts_favor_prom": 26.6,
-            "pts_contra_prom": 30.9
+            "pts_contra_prom": 30.9,
+            "diff_prom": -4.3,
+            "win_pct": 20.6
+          },
+          "h1": {
+            "pts_favor_prom": 55.6,
+            "pts_contra_prom": 57.1,
+            "diff_prom": -1.5,
+            "win_pct": 35.3
+          },
+          "h2": {
+            "pts_favor_prom": 54.6,
+            "pts_contra_prom": 59.3,
+            "diff_prom": -4.7,
+            "win_pct": 20.6
           }
+        },
+        "ou_season": {
+          "overs": 17,
+          "unders": 17
         }
       },
       "ultimos_20_resumen": {
@@ -50548,20 +51196,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 27.4,
-            "pts_contra_prom": 27.8
+            "pts_contra_prom": 27.8,
+            "diff_prom": -0.5,
+            "win_pct": 40.6
           },
           "q2": {
             "pts_favor_prom": 27.7,
-            "pts_contra_prom": 27.0
+            "pts_contra_prom": 27.0,
+            "diff_prom": 0.6,
+            "win_pct": 40.6
           },
           "q3": {
             "pts_favor_prom": 27.1,
-            "pts_contra_prom": 31.0
+            "pts_contra_prom": 31.0,
+            "diff_prom": -3.9,
+            "win_pct": 25.0
           },
           "q4": {
             "pts_favor_prom": 26.0,
-            "pts_contra_prom": 29.7
+            "pts_contra_prom": 29.7,
+            "diff_prom": -3.7,
+            "win_pct": 34.4
+          },
+          "h1": {
+            "pts_favor_prom": 55.0,
+            "pts_contra_prom": 54.9,
+            "diff_prom": 0.2,
+            "win_pct": 40.6
+          },
+          "h2": {
+            "pts_favor_prom": 53.1,
+            "pts_contra_prom": 60.6,
+            "diff_prom": -7.6,
+            "win_pct": 25.0
           }
+        },
+        "ou_season": {
+          "overs": 15,
+          "unders": 17
         }
       },
       "ultimos_20_resumen": {
@@ -52419,20 +53091,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 25.5,
-            "pts_contra_prom": 27.1
+            "pts_contra_prom": 27.1,
+            "diff_prom": -1.6,
+            "win_pct": 41.2
           },
           "q2": {
             "pts_favor_prom": 24.8,
-            "pts_contra_prom": 30.6
+            "pts_contra_prom": 30.6,
+            "diff_prom": -5.8,
+            "win_pct": 26.5
           },
           "q3": {
             "pts_favor_prom": 30.5,
-            "pts_contra_prom": 32.5
+            "pts_contra_prom": 32.5,
+            "diff_prom": -2.0,
+            "win_pct": 35.3
           },
           "q4": {
             "pts_favor_prom": 27.8,
-            "pts_contra_prom": 29.4
+            "pts_contra_prom": 29.4,
+            "diff_prom": -1.6,
+            "win_pct": 35.3
+          },
+          "h1": {
+            "pts_favor_prom": 50.3,
+            "pts_contra_prom": 57.7,
+            "diff_prom": -7.4,
+            "win_pct": 23.5
+          },
+          "h2": {
+            "pts_favor_prom": 58.3,
+            "pts_contra_prom": 61.9,
+            "diff_prom": -3.6,
+            "win_pct": 32.4
           }
+        },
+        "ou_season": {
+          "overs": 16,
+          "unders": 18
         }
       },
       "ultimos_20_resumen": {
@@ -54290,20 +54986,44 @@
         "promedios_por_cuarto": {
           "q1": {
             "pts_favor_prom": 25.4,
-            "pts_contra_prom": 30.5
+            "pts_contra_prom": 30.5,
+            "diff_prom": -5.1,
+            "win_pct": 25.8
           },
           "q2": {
             "pts_favor_prom": 27.3,
-            "pts_contra_prom": 32.2
+            "pts_contra_prom": 32.2,
+            "diff_prom": -4.9,
+            "win_pct": 19.4
           },
           "q3": {
             "pts_favor_prom": 26.4,
-            "pts_contra_prom": 29.4
+            "pts_contra_prom": 29.4,
+            "diff_prom": -3.0,
+            "win_pct": 29.0
           },
           "q4": {
             "pts_favor_prom": 27.3,
-            "pts_contra_prom": 27.0
+            "pts_contra_prom": 27.0,
+            "diff_prom": 0.3,
+            "win_pct": 48.4
+          },
+          "h1": {
+            "pts_favor_prom": 52.7,
+            "pts_contra_prom": 62.7,
+            "diff_prom": -10.0,
+            "win_pct": 12.9
+          },
+          "h2": {
+            "pts_favor_prom": 53.7,
+            "pts_contra_prom": 56.4,
+            "diff_prom": -2.7,
+            "win_pct": 35.5
           }
+        },
+        "ou_season": {
+          "overs": 17,
+          "unders": 14
         }
       },
       "ultimos_20_resumen": {
