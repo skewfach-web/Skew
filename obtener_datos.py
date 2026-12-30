@@ -251,7 +251,7 @@ def calcular_estadisticas_equipo(equipo, partidos_finalizados, box_scores):
             pf,
         )
 
-        pos_est = max(1.0, ((pos_eq + pos_riv) / 2.0) - ajuste_reb)
+        pos_est = (pos_eq + pos_riv) / 2.0
         pos_total += pos_est
         ortg_juego = round((pf / pos_est) * 100, 1)
         drtg_juego = round((pc / pos_est) * 100, 1)
