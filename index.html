@@ -291,7 +291,7 @@
 
     .lock-overlay.hidden { display: none; }
     .lock-overlay h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
-    .lock-overlay p { font-size: 0.88rem; color: var(--muted); max-width: 440px; margin-bottom: 14px; }
+    .lock-overlay p { font-size: 0.88rem; color: var(--muted); max-width: 460px; margin-bottom: 14px; }
     .lock-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
     .core-tabs {
@@ -387,7 +387,7 @@
       overflow-x: auto;
     }
 
-    table { width: 100%; border-collapse: collapse; min-width: 800px; }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; }
 
     th, td {
       padding: 12px 14px;
@@ -700,16 +700,16 @@
       </table>
     </div>
 
-    <!-- NIVEL 1: CORE+ (Pestañas compactas) -->
+    <!-- NIVEL 1: CORE+ (3 Pestañas compactas) -->
     <div class="section-title">
       <h2>Core Analytics Lab <span class="tier-badge">Core+</span></h2>
-      <span>4-Window Trends &amp; Full Quarter/Half Splits — included in Core, Pro &amp; Sharp</span>
+      <span>4-Window Trends, Quarter/Half Splits &amp; Streaks/Pace Consistency — included in Core, Pro &amp; Sharp</span>
     </div>
 
     <div class="locked-wrap" id="coreQuarterWrap">
       <div class="lock-overlay" id="coreLockOverlay">
         <h3>🔒 Core Member Feature</h3>
-        <p>Unlock 4-Window NetRtg Trends (L5/L10/L20/Season) and full Q1–Q4 + 1H/2H scoring, margin &amp; win% splits. Available on <strong>Core ($5)</strong>, <strong>Pro ($15)</strong>, and <strong>Sharp ($50)</strong>.</p>
+        <p>Unlock 4-Window Trends (NetRtg &amp; PTS/G), full Q1–Q4 + 1H/2H splits, and Streaks &amp; Pace Consistency. Available on <strong>Core ($5)</strong>, <strong>Pro ($15)</strong>, and <strong>Sharp ($50)</strong>.</p>
         <div class="lock-actions">
           <button type="button" class="btn-auth" id="lockLoginBtn">Member Login</button>
           <a href="./vip.html" class="btn-vip">Unlock Core Access</a>
@@ -721,7 +721,13 @@
           <div class="tab-group">
             <button type="button" class="core-tab-btn active" data-core-tab="trendPanel">1. 4-Window Trend (L5 / L10 / L20 / Season)</button>
             <button type="button" class="core-tab-btn" data-core-tab="quarterPanel">2. Quarter &amp; Half Splits (Q1–Q4 / 1H / 2H)</button>
+            <button type="button" class="core-tab-btn" data-core-tab="streakPanel">3. Streaks &amp; Pace Consistency</button>
           </div>
+          <select id="trendViewSelect" class="q-metric-select">
+            <option value="all">View: All (NetRtg + PTS/G)</option>
+            <option value="net">View: Net Rating Only</option>
+            <option value="pts">View: Avg Points Scored</option>
+          </select>
           <select id="quarterViewSelect" class="q-metric-select" style="display: none;">
             <option value="all">View: All (PTS · Diff · Win%)</option>
             <option value="pts">View: Avg Points Scored</option>
@@ -736,11 +742,13 @@
             <thead>
               <tr>
                 <th>Team</th>
-                <th>Season Net</th>
-                <th>L20 Net</th>
-                <th>L10 Net</th>
-                <th>L5 Net</th>
-                <th>Δ L5 vs Season</th>
+                <th>Season</th>
+                <th>L20</th>
+                <th>L10</th>
+                <th>L5</th>
+                <th>Δ L5 vs Szn</th>
+                <th>Δ L10 vs Szn</th>
+                <th>Δ L20 vs Szn</th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -763,6 +771,25 @@
               </tr>
             </thead>
             <tbody id="quarterRows"></tbody>
+          </table>
+        </div>
+
+        <!-- Pestaña 3: Rachas O/U y Consistencia de Ritmo -->
+        <div class="table-wrap core-panel" id="streakPanel">
+          <table>
+            <thead>
+              <tr>
+                <th>Team</th>
+                <th>Streak</th>
+                <th>O/U Trend (L20)</th>
+                <th>Avg Game Total</th>
+                <th>L20 PTS / OPP</th>
+                <th>Season Pace</th>
+                <th>L20 Pace (Δ)</th>
+                <th>Tempo Style</th>
+              </tr>
+            </thead>
+            <tbody id="streakRows"></tbody>
           </table>
         </div>
       </div>
@@ -938,29 +965,55 @@
     }
 
     const renderTrendWindows = () => {
+      const mode = document.getElementById('trendViewSelect')?.value || 'all';
       const avgNet = (games) => {
         if (!games.length) return 0;
         return games.reduce((acc, g) => acc + Number(g.avanzadas_estimadas?.net_rtg ?? 0), 0) / games.length;
+      };
+      const avgPts = (games) => {
+        if (!games.length) return 0;
+        return games.reduce((acc, g) => acc + Number(g.puntos_a_favor ?? 0), 0) / games.length;
+      };
+      const fmtWin = (net, pts) => {
+        if (mode === 'net') return `<span class="${net >= 0 ? 'pos' : 'neg'}">${fmtSigned(net)}</span>`;
+        if (mode === 'pts') return `<span>${pts.toFixed(1)}</span>`;
+        return `
+          <div class="${net >= 0 ? 'pos' : 'neg'}">${fmtSigned(net)}</div>
+          <div class="muted" style="font-size:0.75rem;">${pts.toFixed(1)} PTS</div>
+        `;
+      };
+      const fmtDelta = (dNet, dPts) => {
+        if (mode === 'net') return `<span class="${dNet >= 0 ? 'pos' : 'neg'}">${fmtSigned(dNet)}</span>`;
+        if (mode === 'pts') return `<span class="${dPts >= 0 ? 'pos' : 'neg'}">${fmtSigned(dPts)}</span>`;
+        return `
+          <div class="${dNet >= 0 ? 'pos' : 'neg'}">${fmtSigned(dNet)}</div>
+          <div class="muted" style="font-size:0.75rem;">${fmtSigned(dPts)} PTS</div>
+        `;
       };
 
       const rows = allTeams.map(t => {
         const games = t.ultimos_20_partidos || [];
         const sNet = Number(t.temporada?.avanzadas?.net_rtg ?? 0);
-        const l20 = avgNet(games);
-        const l10 = avgNet(games.slice(0, 10));
-        const l5 = avgNet(games.slice(0, 5));
-        const delta = l5 - sNet;
+        const sPts = Number(t.temporada?.pts_favor_prom ?? 0);
+        const l20 = avgNet(games), p20 = avgPts(games);
+        const l10 = avgNet(games.slice(0, 10)), p10 = avgPts(games.slice(0, 10));
+        const l5 = avgNet(games.slice(0, 5)), p5 = avgPts(games.slice(0, 5));
 
-        const winPct = Number(t.temporada?.pct_victorias ?? 0.5);
+        const d5 = l5 - sNet, dp5 = p5 - sPts;
+        const d10 = l10 - sNet, dp10 = p10 - sPts;
+        const d20 = l20 - sNet, dp20 = p20 - sPts;
+
+        let winPct = Number(t.temporada?.pct_victorias ?? 0.5);
+        if (winPct > 1) winPct = winPct / 100;
         const expectedWinPct = 0.5 + (sNet * 0.032);
         let tag = `<span class="tag-pill tag-neutral">Steady</span>`;
-        if (delta >= 4.0) tag = `<span class="tag-pill tag-hot">Heating Up</span>`;
-        else if (delta <= -4.0) tag = `<span class="tag-pill tag-cold">Cooling Off</span>`;
+        if (d5 >= 4.0) tag = `<span class="tag-pill tag-hot">Heating Up</span>`;
+        else if (d5 <= -4.0) tag = `<span class="tag-pill tag-cold">Cooling Off</span>`;
         else if (winPct - expectedWinPct >= 0.08) tag = `<span class="tag-pill tag-over">Overperforming</span>`;
         else if (expectedWinPct - winPct >= 0.08) tag = `<span class="tag-pill tag-under">Underperforming</span>`;
 
-        return { t, sNet, l20, l10, l5, delta, tag };
-      }).sort((a, b) => b.delta - a.delta);
+        return { t, sNet, sPts, l20, p20, l10, p10, l5, p5, d5, dp5, d10, dp10, d20, dp20, tag };
+      }).sort((a, b) => b.d5 - a.d5);
 
       document.getElementById('trendRows').innerHTML = rows.map(r => `
         <tr>
@@ -970,11 +1023,13 @@
               <span>${r.t.nombre}</span>
             </div>
           </td>
-          <td class="${r.sNet >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.sNet)}</td>
-          <td class="${r.l20 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.l20)}</td>
-          <td class="${r.l10 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.l10)}</td>
-          <td class="${r.l5 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.l5)}</td>
-          <td class="${r.delta >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.delta)}</td>
+          <td>${fmtWin(r.sNet, r.sPts)}</td>
+          <td>${fmtWin(r.l20, r.p20)}</td>
+          <td>${fmtWin(r.l10, r.p10)}</td>
+          <td>${fmtWin(r.l5, r.p5)}</td>
+          <td>${fmtDelta(r.d5, r.dp5)}</td>
+          <td>${fmtDelta(r.d10, r.dp10)}</td>
+          <td>${fmtDelta(r.d20, r.dp20)}</td>
           <td>${r.tag}</td>
         </tr>
       `).join('');
@@ -1051,6 +1106,60 @@
       `).join('');
     };
 
+    const renderStreaksAndPace = () => {
+      if (!allTeams.length) return;
+      const leagueAvgPace = allTeams.reduce((a, t) => a + Number(t.temporada?.avanzadas?.pace ?? 0), 0) / allTeams.length;
+
+      const rows = allTeams.map(t => {
+        const games = t.ultimos_20_partidos || [];
+        const sPtsF = Number(t.temporada?.pts_favor_prom ?? 0);
+        const sPtsC = Number(t.temporada?.pts_contra_prom ?? 0);
+        const baselineTotal = sPtsF + sPtsC;
+
+        const streak = getStreakText(t);
+        let overs = 0, unders = 0, totalSum = 0, pfSum = 0, pcSum = 0;
+        games.forEach(g => {
+          const pf = Number(g.puntos_a_favor ?? 0);
+          const pc = Number(g.puntos_en_contra ?? 0);
+          const tot = pf + pc;
+          totalSum += tot; pfSum += pf; pcSum += pc;
+          if (tot > baselineTotal) overs++;
+          else if (tot < baselineTotal) unders++;
+        });
+        const n = games.length || 1;
+        const avgTotal = totalSum / n;
+        const avgPF = pfSum / n;
+        const avgPC = pcSum / n;
+        const sPace = Number(t.temporada?.avanzadas?.pace ?? 0);
+        const l20Pace = Number(t.ultimos_20_resumen?.pace ?? sPace);
+        const paceDiff = l20Pace - sPace;
+
+        let tempoTag = `<span class="tag-pill tag-neutral">Neutral</span>`;
+        if (sPace - leagueAvgPace >= 1.8) tempoTag = `<span class="tag-pill tag-hot">Fast Tempo</span>`;
+        else if (leagueAvgPace - sPace >= 1.8) tempoTag = `<span class="tag-pill tag-under">Slow Tempo</span>`;
+
+        return { t, streak, overs, unders, avgTotal, avgPF, avgPC, sPace, l20Pace, paceDiff, tempoTag };
+      }).sort((a, b) => b.l20Pace - a.l20Pace);
+
+      document.getElementById('streakRows').innerHTML = rows.map(r => `
+        <tr>
+          <td>
+            <div class="team-cell">
+              <span class="abbr">${r.t.abreviatura}</span>
+              <span>${r.t.nombre}</span>
+            </div>
+          </td>
+          <td class="${r.streak.startsWith('W') ? 'pos' : 'neg'}">${r.streak}</td>
+          <td>${r.overs}O - ${r.unders}U</td>
+          <td><strong>${r.avgTotal.toFixed(1)}</strong></td>
+          <td class="muted">${r.avgPF.toFixed(1)} / ${r.avgPC.toFixed(1)}</td>
+          <td>${r.sPace.toFixed(1)}</td>
+          <td>${r.l20Pace.toFixed(1)} <span class="${r.paceDiff >= 0 ? 'pos' : 'neg'}" style="font-size:0.78rem;">(${fmtSigned(r.paceDiff)})</span></td>
+          <td>${r.tempoTag}</td>
+        </tr>
+      `).join('');
+    };
+
     document.querySelectorAll('.core-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.core-tab-btn').forEach(b => b.classList.remove('active'));
@@ -1058,10 +1167,12 @@
         btn.classList.add('active');
         const target = btn.dataset.coreTab;
         document.getElementById(target).classList.add('active');
+        document.getElementById('trendViewSelect').style.display = target === 'trendPanel' ? 'inline-block' : 'none';
         document.getElementById('quarterViewSelect').style.display = target === 'quarterPanel' ? 'inline-block' : 'none';
       });
     });
 
+    document.getElementById('trendViewSelect').addEventListener('change', renderTrendWindows);
     document.getElementById('quarterViewSelect').addEventListener('change', renderQuarterSplits);
 
     const getStreakText = (team) => {
@@ -1433,6 +1544,7 @@
         populateMatchupSelects();
         renderTrendWindows();
         renderQuarterSplits();
+        renderStreaksAndPace();
         renderTable();
       } catch (err) {
         document.getElementById("content").innerHTML = `
