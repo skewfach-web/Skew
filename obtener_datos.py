@@ -186,7 +186,7 @@ def estimar_posesiones_lado(fga, fta, oreb, tov, pts, opp_pts):
     """Estima posesiones de un lado ajustando el factor de tiros libres y rebotes de equipo."""
     if fga is not None and fta is not None and oreb is not None and tov is not None:
         # El 0.4 en FTA y el 1.07 en OREB compensan los rebotes de equipo que no vienen en /stats
-        return max(1.0, float(fga) + 0.4 * float(fta) - 1.15 * float(oreb) + float(tov))
+        return max(1.0, float(fga) + 0.4 * float(fta) - 1.10 * float(oreb) + float(tov))
 
     total_pts = float(pts) + (float(opp_pts) if opp_pts is not None else float(pts))
     return max(82.0, min(112.0, total_pts * 0.428))
