@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Skew — NBA Advanced Analytics &amp; Matchup Lab</title>
-      <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2QPXFCG20C"></script>
-    <script>
-     window.dataLayer = window.dataLayer || [];
-     function gtag(){dataLayer.push(arguments);}
-     gtag('js', new Date());
-     gtag('config', 'G-2QPXFCG20C');
-   </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2QPXFCG20C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2QPXFCG20C');
+  </script>
   <style>
     :root {
       --bg: #090c12;
@@ -37,10 +37,7 @@
       padding: 24px 16px 56px;
     }
 
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1240px; margin: 0 auto; }
 
     header {
       display: flex;
@@ -67,24 +64,62 @@
       margin-bottom: 6px;
     }
 
-    .brand h1 {
-      font-size: 2.05rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-
+    .brand h1 { font-size: 2.05rem; font-weight: 800; letter-spacing: -0.03em; }
     .brand h1 span { color: var(--accent); }
+    .brand p { color: var(--muted); font-size: 0.94rem; }
 
-    .brand p {
-      color: var(--muted);
-      font-size: 0.94rem;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .meta {
-      text-align: right;
-      font-size: 0.84rem;
+    .btn-vip {
+      text-decoration: none;
+      background: #3b82f6;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-auth {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-auth:hover { border-color: var(--accent); color: var(--accent); }
+
+    .plan-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+    }
+
+    .plan-pill.free {
+      background: rgba(138, 153, 181, 0.14);
+      border-color: var(--border);
       color: var(--muted);
     }
+
+    .meta { text-align: right; font-size: 0.84rem; color: var(--muted); }
 
     .section-title {
       display: flex;
@@ -95,15 +130,20 @@
       margin: 24px 0 12px;
     }
 
-    .section-title h2 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
+    .section-title h2 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+    .section-title span { font-size: 0.82rem; color: var(--muted); }
 
-    .section-title span {
-      font-size: 0.82rem;
-      color: var(--muted);
+    .tier-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent);
+      margin-left: 8px;
     }
 
     /* Matchup / Head-to-Head Panel */
@@ -123,12 +163,8 @@
     }
 
     @media (max-width: 720px) {
-      .matchup-bar {
-        grid-template-columns: 1fr;
-      }
-      .meta {
-        text-align: left;
-      }
+      .matchup-bar { grid-template-columns: 1fr; }
+      .meta { text-align: left; }
     }
 
     select.team-select {
@@ -156,10 +192,7 @@
       cursor: pointer;
     }
 
-    .swap-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .swap-btn:hover { border-color: var(--accent); color: var(--accent); }
 
     .matchup-grid {
       display: grid;
@@ -168,9 +201,7 @@
     }
 
     @media (max-width: 820px) {
-      .matchup-grid {
-        grid-template-columns: 1fr;
-      }
+      .matchup-grid { grid-template-columns: 1fr; }
     }
 
     .team-panel {
@@ -189,16 +220,8 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .team-panel-name {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .team-panel-rec {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
+    .team-panel-name { font-size: 1.05rem; font-weight: 700; }
+    .team-panel-rec { font-size: 0.88rem; font-weight: 700; color: var(--accent); }
 
     .metric-row {
       display: flex;
@@ -239,6 +262,40 @@
       color: var(--muted);
     }
 
+    /* Locked VIP Wrapper */
+    .locked-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .locked-content.is-locked {
+      filter: blur(6px);
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.45;
+    }
+
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: rgba(9, 12, 18, 0.58);
+      z-index: 5;
+    }
+
+    .lock-overlay.hidden { display: none; }
+
+    .lock-overlay h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+    .lock-overlay p { font-size: 0.88rem; color: var(--muted); max-width: 440px; margin-bottom: 14px; }
+
+    .lock-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
     /* Controls & Table */
     .controls {
       display: flex;
@@ -258,18 +315,9 @@
       font-size: 0.9rem;
     }
 
-    .controls input {
-      flex: 1;
-      min-width: 220px;
-      outline: none;
-    }
-
+    .controls input { flex: 1; min-width: 220px; outline: none; }
     .controls input:focus { border-color: var(--accent); }
-
-    .controls button {
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
+    .controls button { cursor: pointer; transition: all 0.15s ease; }
 
     .controls button.active {
       background: var(--accent-strong);
@@ -285,11 +333,7 @@
       overflow-x: auto;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 800px;
-    }
+    table { width: 100%; border-collapse: collapse; min-width: 800px; }
 
     th, td {
       padding: 12px 14px;
@@ -299,9 +343,7 @@
     }
 
     th:first-child, td:first-child,
-    th:nth-child(2), td:nth-child(2) {
-      text-align: left;
-    }
+    th:nth-child(2), td:nth-child(2) { text-align: left; }
 
     th {
       color: var(--muted);
@@ -315,21 +357,11 @@
     }
 
     th:hover { color: var(--text); }
-
-    tbody tr {
-      cursor: pointer;
-      transition: background 0.12s;
-    }
-
+    tbody tr { cursor: pointer; transition: background 0.12s; }
     tbody tr:hover { background: var(--surface-2); }
     tbody tr:last-child td { border-bottom: none; }
 
-    .team-cell {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-    }
+    .team-cell { display: flex; align-items: center; gap: 10px; font-weight: 600; }
 
     .abbr {
       display: inline-block;
@@ -373,6 +405,10 @@
       padding: 20px;
     }
 
+    .login-modal {
+      max-width: 420px;
+    }
+
     .modal-header {
       display: flex;
       justify-content: space-between;
@@ -395,6 +431,39 @@
 
     .close-btn:hover { border-color: var(--accent); }
 
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    .form-group input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .form-group input:focus { border-color: var(--accent); }
+
+    .submit-auth {
+      width: 100%;
+      background: #3b82f6;
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .auth-msg {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: #fca5a5;
+      display: none;
+    }
+
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
@@ -409,18 +478,8 @@
       padding: 10px 12px;
     }
 
-    .stat-box .label {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .stat-box .value {
-      font-size: 1.2rem;
-      font-weight: 800;
-      margin-top: 2px;
-    }
+    .stat-box .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-box .value { font-size: 1.2rem; font-weight: 800; margin-top: 2px; }
 
     .badge-w { color: var(--green); font-weight: 800; }
     .badge-l { color: var(--red); font-weight: 800; }
@@ -432,6 +491,7 @@
       padding: 16px;
       border-radius: 12px;
     }
+
     .glossary-section {
       margin-top: 32px;
       background: var(--surface);
@@ -440,17 +500,8 @@
       padding: 20px;
     }
 
-    .glossary-section h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .glossary-section p.intro {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
+    .glossary-section h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+    .glossary-section p.intro { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
 
     .glossary-grid {
       display: grid;
@@ -474,11 +525,7 @@
       letter-spacing: 0.04em;
     }
 
-    .glossary-card p {
-      font-size: 0.84rem;
-      color: var(--text);
-      line-height: 1.4;
-    }
+    .glossary-card p { font-size: 0.84rem; color: var(--text); line-height: 1.4; }
 
     .methodology-note {
       margin-top: 16px;
@@ -487,6 +534,7 @@
       font-size: 0.8rem;
       color: var(--muted);
     }
+
     .signals-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -510,18 +558,8 @@
       margin-bottom: 4px;
     }
 
-    .signal-card .s-team {
-      font-size: 1rem;
-      font-weight: 800;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .signal-card .s-val {
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
+    .signal-card .s-team { font-size: 1rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+    .signal-card .s-val { font-size: 0.85rem; font-weight: 700; }
 
     .badge-steady {
       background: rgba(34, 197, 94, 0.14);
@@ -553,8 +591,11 @@
         <h1><span>Skew</span> Basketball</h1>
         <p>Team efficiency ratings, pace splits, head-to-head matchups &amp; rolling last-20-game logs</p>
       </div>
-      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-        <a href="./vip.html" style="text-decoration: none; background: #3b82f6; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700;">VIP Plans</a>
+      <div class="header-actions">
+        <span id="planPill" class="plan-pill free" style="display: none;"></span>
+        <button type="button" id="loginOpenBtn" class="btn-auth">Login</button>
+        <button type="button" id="logoutBtn" class="btn-auth" style="display: none;">Logout</button>
+        <a href="./vip.html" class="btn-vip">VIP Plans</a>
         <div class="meta" id="metaInfo">Loading season feed...</div>
       </div>
     </header>
@@ -573,6 +614,40 @@
       <div class="matchup-grid" id="matchupGrid"></div>
     </section>
 
+    <!-- NIVEL 1: CORE (Incluido en Core, Pro y Sharp) -->
+    <div class="section-title">
+      <h2>Quarter-by-Quarter Splits (Q1–Q4 + 1H / 2H) <span class="tier-badge">Core+</span></h2>
+      <span>L20 average scoring margin by quarter — included in Core, Pro &amp; Sharp</span>
+    </div>
+
+    <div class="locked-wrap" id="coreQuarterWrap">
+      <div class="lock-overlay" id="coreLockOverlay">
+        <h3>🔒 Core Member Feature</h3>
+        <p>Unlock Q1–Q4 and 1st Half / 2nd Half net scoring splits for all 30 teams. Available on <strong>Core ($5)</strong>, <strong>Pro ($15)</strong>, and <strong>Sharp ($50)</strong>.</p>
+        <div class="lock-actions">
+          <button type="button" class="btn-auth" id="lockLoginBtn">Member Login</button>
+          <a href="./vip.html" class="btn-vip">Unlock Core Access</a>
+        </div>
+      </div>
+      <div class="table-wrap locked-content is-locked" id="coreQuarterContent">
+        <table>
+          <thead>
+            <tr>
+              <th>Team</th>
+              <th>Q1 Diff</th>
+              <th>Q2 Diff</th>
+              <th>1H Diff</th>
+              <th>Q3 Diff</th>
+              <th>Q4 Diff</th>
+              <th>2H Diff</th>
+              <th>Q1 Win%</th>
+            </tr>
+          </thead>
+          <tbody id="quarterRows"></tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="section-title">
       <h2>League Efficiency Standings</h2>
       <span>Click any column header to sort · Click any team row for last-20-game breakdown</span>
@@ -586,7 +661,7 @@
     </div>
 
     <div class="signals-grid" id="signalsGrid"></div>
-    
+
     <div id="content" class="table-wrap">
       <table>
         <thead>
@@ -638,6 +713,7 @@
     </section>
   </div>
 
+  <!-- Team Games Modal -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal" role="dialog" aria-modal="true">
       <div class="modal-header">
@@ -670,7 +746,38 @@
     </div>
   </div>
 
+  <!-- Login Modal -->
+  <div class="modal-backdrop" id="loginBackdrop">
+    <div class="modal login-modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2>Member Login</h2>
+        <button type="button" class="close-btn" id="closeLogin">Close</button>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="submit-auth" id="loginSubmitBtn">Sign In</button>
+        <div class="auth-msg" id="authMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    const SUPABASE_URL = 'https://nepabavmxvxsbmbcsudu.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_a5pQE0HGBRaxBGbVhVN_4g_wCzmM09g';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // Jerarquía acumulativa: Sharp incluye Pro y Core; Pro incluye Core
+    const PLAN_RANK = { free: 0, core: 1, pro: 2, sharp: 3 };
+    let currentUserPlan = 'free';
+
     let allTeams = [];
     let currentConf = "ALL";
     let sortKey = "net_rtg";
@@ -694,6 +801,104 @@
     const fmtSigned = (n) => {
       const val = Number(n ?? 0);
       return (val > 0 ? "+" : "") + val.toFixed(1);
+    };
+
+    const hasAccess = (requiredPlan) => {
+      return (PLAN_RANK[currentUserPlan] ?? 0) >= (PLAN_RANK[requiredPlan] ?? 99);
+    };
+
+    const applyAccessUI = (userEmail = null) => {
+      const loginBtn = document.getElementById('loginOpenBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const planPill = document.getElementById('planPill');
+
+      if (userEmail) {
+        loginBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline-block';
+        planPill.style.display = 'inline-flex';
+        planPill.textContent = `${currentUserPlan.toUpperCase()} · ${userEmail}`;
+        planPill.className = currentUserPlan === 'free' ? 'plan-pill free' : 'plan-pill';
+      } else {
+        loginBtn.style.display = 'inline-block';
+        logoutBtn.style.display = 'none';
+        planPill.style.display = 'none';
+      }
+
+      // Desbloqueo Nivel Core (Core, Pro y Sharp)
+      const coreUnlocked = hasAccess('core');
+      document.getElementById('coreLockOverlay').classList.toggle('hidden', coreUnlocked);
+      document.getElementById('coreQuarterContent').classList.toggle('is-locked', !coreUnlocked);
+    };
+
+    async function syncSession() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (!session?.user) {
+        currentUserPlan = 'free';
+        applyAccessUI(null);
+        return;
+      }
+
+      const { data: profile } = await supabaseClient
+        .from('vip_users')
+        .select('plan, status')
+        .eq('id', session.user.id)
+        .maybeSingle();
+
+      if (profile && profile.status === 'active' && PLAN_RANK[profile.plan] !== undefined) {
+        currentUserPlan = profile.plan;
+      } else {
+        currentUserPlan = 'free';
+      }
+      applyAccessUI(session.user.email);
+    }
+
+    const renderQuarterSplits = () => {
+      const rows = allTeams.map(t => {
+        const games = t.ultimos_20_partidos || [];
+        let n = 0, q1 = 0, q2 = 0, q3 = 0, q4 = 0, q1Wins = 0;
+        games.forEach(g => {
+          const q = g.cuartos || {};
+          if (q.q1?.a_favor != null && q.q1?.en_contra != null) {
+            const d1 = q.q1.a_favor - q.q1.en_contra;
+            const d2 = (q.q2?.a_favor ?? 0) - (q.q2?.en_contra ?? 0);
+            const d3 = (q.q3?.a_favor ?? 0) - (q.q3?.en_contra ?? 0);
+            const d4 = (q.q4?.a_favor ?? 0) - (q.q4?.en_contra ?? 0);
+            q1 += d1; q2 += d2; q3 += d3; q4 += d4;
+            if (d1 > 0) q1Wins++;
+            n++;
+          }
+        });
+        if (!n) return { t, n: 0, q1: 0, q2: 0, h1: 0, q3: 0, q4: 0, h2: 0, q1Pct: 0 };
+        return {
+          t,
+          n,
+          q1: q1 / n,
+          q2: q2 / n,
+          h1: (q1 + q2) / n,
+          q3: q3 / n,
+          q4: q4 / n,
+          h2: (q3 + q4) / n,
+          q1Pct: (q1Wins / n) * 100
+        };
+      }).sort((a, b) => b.h1 - a.h1);
+
+      document.getElementById('quarterRows').innerHTML = rows.map(r => `
+        <tr>
+          <td>
+            <div class="team-cell">
+              <span class="abbr">${r.t.abreviatura}</span>
+              <span>${r.t.nombre}</span>
+            </div>
+          </td>
+          <td class="${r.q1 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.q1)}</td>
+          <td class="${r.q2 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.q2)}</td>
+          <td class="${r.h1 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.h1)}</td>
+          <td class="${r.q3 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.q3)}</td>
+          <td class="${r.q4 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.q4)}</td>
+          <td class="${r.h2 >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.h2)}</td>
+          <td>${r.q1Pct.toFixed(0)}%</td>
+        </tr>
+      `).join('');
     };
 
     const getStreakText = (team) => {
@@ -720,9 +925,10 @@
         });
         return { record: `${w}-${l}`, net: netSum / list.length, gp: list.length };
       };
-      const home = games.filter(g => g.condicion === "local");
-      const away = games.filter(g => g.condicion !== "local");
-      return { home: calc(home), away: calc(away) };
+      return {
+        home: calc(games.filter(g => g.condicion === "local")),
+        away: calc(games.filter(g => g.condicion !== "local"))
+      };
     };
 
     const getMarginVolatility = (team) => {
@@ -733,11 +939,7 @@
       const variance = diffs.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / diffs.length;
       const stdDev = Math.sqrt(variance);
       const isVolatile = stdDev >= 13.5;
-      return {
-        stdDev,
-        label: isVolatile ? "High Variance" : stdDev >= 10.5 ? "Moderate" : "Steady",
-        isVolatile
-      };
+      return { stdDev, label: isVolatile ? "High Variance" : stdDev >= 10.5 ? "Moderate" : "Steady", isVolatile };
     };
 
     const renderSignals = () => {
@@ -751,7 +953,6 @@
         const diffB = (b.ultimos_20_resumen?.net_rtg ?? 0) - (b.temporada?.avanzadas?.net_rtg ?? 0);
         return diffB - diffA;
       })[0];
-
       const surgeDiff = (surging.ultimos_20_resumen?.net_rtg ?? 0) - (surging.temporada?.avanzadas?.net_rtg ?? 0);
 
       document.getElementById("signalsGrid").innerHTML = `
@@ -782,10 +983,8 @@
       const sortedByName = [...allTeams].sort((a, b) => (a.nombre || "").localeCompare(b.nombre || ""));
       const selA = document.getElementById("teamASelect");
       const selB = document.getElementById("teamBSelect");
-
       selA.innerHTML = sortedByName.map(t => `<option value="${t.id}">${t.nombre} (${t.abreviatura})</option>`).join("");
       selB.innerHTML = sortedByName.map(t => `<option value="${t.id}">${t.nombre} (${t.abreviatura})</option>`).join("");
-
       if (sortedByName.length >= 2) {
         selA.value = sortedByName[0].id;
         selB.value = sortedByName[1].id;
@@ -799,11 +998,10 @@
       if (!common.length) {
         return `No direct meetings found in the logged last-20-game window for ${teamA.abreviatura} vs ${teamB.abreviatura}.`;
       }
-      const summary = common.map(g => {
+      return `Logged meetings in L20 sample: ` + common.map(g => {
         const mark = g.condicion === "local" ? "vs" : "@";
-        return `${g.fecha}: ${g.abreviatura || teamA.abreviatura} ${mark} ${teamB.abreviatura} (${g.resultado} ${g.puntos_a_favor}-${g.puntos_en_contra})`;
+        return `${g.fecha}: ${teamA.abreviatura} ${mark} ${teamB.abreviatura} (${g.resultado} ${g.puntos_a_favor}-${g.puntos_en_contra})`;
       }).join(" · ");
-      return `Logged meetings in L20 sample: ${summary}`;
     };
 
     const renderTeamSideHtml = (team) => {
@@ -811,8 +1009,6 @@
       const adv = s.avanzadas || {};
       const l20 = team.ultimos_20_resumen || {};
       const streak = getStreakText(team);
-      const netVal = adv.net_rtg ?? 0;
-      const l20NetVal = l20.net_rtg ?? 0;
       const splits = getHomeAwaySplits(team);
       const vol = getMarginVolatility(team);
       const volBadge = vol.isVolatile
@@ -825,11 +1021,11 @@
             <div class="team-panel-name">${team.nombre} <span class="muted">(${team.abreviatura})</span></div>
             <div class="team-panel-rec">${s.ganados ?? 0}-${s.perdidos ?? 0}</div>
           </div>
-          <div class="metric-row"><span class="k">Season NetRtg</span><span class="v ${netVal >= 0 ? "pos" : "neg"}">${fmtSigned(netVal)}</span></div>
+          <div class="metric-row"><span class="k">Season NetRtg</span><span class="v ${(adv.net_rtg ?? 0) >= 0 ? "pos" : "neg"}">${fmtSigned(adv.net_rtg)}</span></div>
           <div class="metric-row"><span class="k">ORtg / DRtg</span><span class="v">${(adv.ortg ?? 0).toFixed(1)} / ${(adv.drtg ?? 0).toFixed(1)}</span></div>
           <div class="metric-row"><span class="k">Pace</span><span class="v">${(adv.pace ?? 0).toFixed(1)}</span></div>
           <div class="metric-row"><span class="k">L20 Record &amp; Streak</span><span class="v">${l20.record || "-"} (${streak})</span></div>
-          <div class="metric-row"><span class="k">L20 NetRtg</span><span class="v ${l20NetVal >= 0 ? "pos" : "neg"}">${fmtSigned(l20NetVal)}</span></div>
+          <div class="metric-row"><span class="k">L20 NetRtg</span><span class="v ${(l20.net_rtg ?? 0) >= 0 ? "pos" : "neg"}">${fmtSigned(l20.net_rtg)}</span></div>
           <div class="metric-row"><span class="k">L20 Home Split</span><span class="v ${splits.home.net >= 0 ? "pos" : "neg"}">${splits.home.record} (${fmtSigned(splits.home.net)})</span></div>
           <div class="metric-row"><span class="k">L20 Road Split</span><span class="v ${splits.away.net >= 0 ? "pos" : "neg"}">${splits.away.record} (${fmtSigned(splits.away.net)})</span></div>
           <div class="metric-row"><span class="k">Margin Volatility</span><span class="v">${volBadge}</span></div>
@@ -848,12 +1044,10 @@
       const advB = teamB.temporada?.avanzadas || {};
       const l20A = teamA.ultimos_20_resumen || {};
       const l20B = teamB.ultimos_20_resumen || {};
-
       const netDiff = (advA.net_rtg ?? 0) - (advB.net_rtg ?? 0);
       const l20NetDiff = (l20A.net_rtg ?? 0) - (l20B.net_rtg ?? 0);
       const avgPace = (((advA.pace ?? 0) + (advB.pace ?? 0)) / 2).toFixed(1);
       const paceDiff = Math.abs((advA.pace ?? 0) - (advB.pace ?? 0)).toFixed(1);
-
       const leaderText =
         netDiff > 0.2 ? `${teamA.abreviatura} (+${netDiff.toFixed(1)} NetRtg)` :
         netDiff < -0.2 ? `${teamB.abreviatura} (+${Math.abs(netDiff).toFixed(1)} NetRtg)` :
@@ -945,7 +1139,6 @@
 
       document.getElementById("modalTitle").textContent = `${team.nombre} (${team.abreviatura})`;
       document.getElementById("modalSubtitle").textContent = `${team.conferencia} · ${team.division} — Last ${games.length} Games`;
-
       document.getElementById("modalSummary").innerHTML = `
         <div class="stat-box"><div class="label">L20 Record</div><div class="value">${l20.record || "-"}</div></div>
         <div class="stat-box"><div class="label">L20 ORtg</div><div class="value">${(l20.ortg ?? 0).toFixed(1)}</div></div>
@@ -960,13 +1153,10 @@
       document.getElementById("modalGames").innerHTML = games.map(g => {
         const adv = g.avanzadas_estimadas || {};
         const q = g.cuartos || {};
-        const qText = ["q1", "q2", "q3", "q4"]
-          .map(k => q[k]?.a_favor ?? "-")
-          .join(" / ");
+        const qText = ["q1", "q2", "q3", "q4"].map(k => q[k]?.a_favor ?? "-").join(" / ");
         const vs = g.condicion === "local" ? "vs" : "@";
         const resClass = g.resultado === "W" ? "badge-w" : "badge-l";
         const diffClass = (g.diferencial ?? 0) >= 0 ? "pos" : "neg";
-
         return `
           <tr>
             <td class="muted">${g.fecha || "-"}</td>
@@ -986,6 +1176,7 @@
       document.getElementById("modalBackdrop").classList.add("open");
     };
 
+    // Eventos UI
     document.getElementById("teamASelect").addEventListener("change", renderMatchup);
     document.getElementById("teamBSelect").addEventListener("change", renderMatchup);
     document.getElementById("swapTeamsBtn").addEventListener("click", () => {
@@ -1000,15 +1191,52 @@
     document.getElementById("closeModal").addEventListener("click", () => {
       document.getElementById("modalBackdrop").classList.remove("open");
     });
-
     document.getElementById("modalBackdrop").addEventListener("click", (e) => {
-      if (e.target.id === "modalBackdrop") {
-        document.getElementById("modalBackdrop").classList.remove("open");
+      if (e.target.id === "modalBackdrop") document.getElementById("modalBackdrop").classList.remove("open");
+    });
+
+    const openLogin = () => {
+      document.getElementById("authMsg").style.display = "none";
+      document.getElementById("loginBackdrop").classList.add("open");
+    };
+    document.getElementById("loginOpenBtn").addEventListener("click", openLogin);
+    document.getElementById("lockLoginBtn").addEventListener("click", openLogin);
+    document.getElementById("closeLogin").addEventListener("click", () => {
+      document.getElementById("loginBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("loginSubmitBtn");
+      const msg = document.getElementById("authMsg");
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+      msg.style.display = "none";
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+      btn.disabled = false;
+      btn.textContent = "Sign In";
+
+      if (error) {
+        msg.textContent = error.message;
+        msg.style.display = "block";
+        return;
       }
+
+      document.getElementById("loginBackdrop").classList.remove("open");
+      await syncSession();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await supabaseClient.auth.signOut();
+      currentUserPlan = 'free';
+      applyAccessUI(null);
     });
 
     document.getElementById("searchInput").addEventListener("input", renderTable);
-
     document.querySelectorAll(".controls button").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".controls button").forEach(b => b.classList.remove("active"));
@@ -1041,6 +1269,7 @@
         `;
         renderSignals();
         populateMatchupSelects();
+        renderQuarterSplits();
         renderTable();
       } catch (err) {
         document.getElementById("content").innerHTML = `
@@ -1052,6 +1281,7 @@
       }
     }
 
+    syncSession();
     loadData();
   </script>
 </body>
