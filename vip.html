@@ -15,7 +15,7 @@
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --green: #10b981;
-      --amber: #f59e0b;
+      --red: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -331,16 +331,26 @@
     }
 
     .submit-btn:hover { opacity: 0.92; }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .status-msg {
       display: none;
       margin-top: 14px;
       padding: 12px;
       border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .status-msg.ok {
       background: rgba(16,185,129,0.12);
       border: 1px solid var(--green);
       color: #a7f3d0;
-      font-size: 13px;
+    }
+
+    .status-msg.err {
+      background: rgba(239,68,68,0.12);
+      border: 1px solid var(--red);
+      color: #fecaca;
     }
 
     .note {
@@ -419,10 +429,15 @@
 
         <ul class="step-list">
           <li class="step-item">
-            <strong>1. Send USDT or USDC</strong>
-            Choose your tier amount ($5, $15, or $50) and send via <b>TRC20 / BEP20 / Solana</b> to our wallet below:
+            <strong>1. Send USDT</strong>
+            Choose your tier amount ($5, $15, or $50), select your network, and send <b>USDT</b> to the matching wallet below:
+            <select id="walletNetworkSelect" style="margin-top: 8px;">
+              <option value="USDT (TRC20)">USDT — TRC20 (Tron)</option>
+              <option value="USDT (BEP20)">USDT — BEP20 (BNB Smart Chain)</option>
+              <option value="USDT (Solana)">USDT — Solana</option>
+            </select>
             <div class="wallet-box">
-              <span class="wallet-addr" id="walletAddress">YOUR_USDT_OR_USDC_WALLET_ADDRESS_HERE</span>
+              <span class="wallet-addr" id="walletAddress"></span>
               <button type="button" class="copy-btn" id="copyWalletBtn">Copy</button>
             </div>
           </li>
@@ -460,8 +475,8 @@
             <label for="network">Network Used</label>
             <select id="network" required>
               <option value="USDT (TRC20)">USDT (TRC20)</option>
-              <option value="USDT / USDC (BEP20)">USDT / USDC (BEP20)</option>
-              <option value="USDC (Solana)">USDC (Solana)</option>
+              <option value="USDT (BEP20)">USDT (BEP20)</option>
+              <option value="USDT (Solana)">USDT (Solana)</option>
             </select>
           </div>
 
@@ -470,8 +485,8 @@
             <input type="text" id="txHash" placeholder="Paste your TxID here" required />
           </div>
 
-          <button type="submit" class="submit-btn">Submit Verification Request</button>
-          <p class="note">Next step: We'll connect this form directly to Supabase so users can create their password and track their approval status automatically.</p>
+          <button type="submit" class="submit-btn" id="submitBtn">Submit Verification Request</button>
+          <p class="note">Your request is saved securely in our database for manual on-chain verification.</p>
         </form>
 
         <div class="status-msg" id="statusMsg"></div>
@@ -479,7 +494,33 @@
     </section>
   </div>
 
+  <!-- Conexión a Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    const SUPABASE_URL = 'https://nepabavmxvxsbmbcsudu.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_a5pQE0HGBRaxBGbVhVN_4g_wCzmM09g';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const WALLETS = {
+      'USDT (TRC20)': 'TSNAU7daUbh7NLRAcSWNwuMyCxCBoZohYX',
+      'USDT (BEP20)': '0x53966c3678b7a7c5e7fd6bc5750556164a953f4b',
+      'USDT (Solana)': 'DR3cHvdqcUnngYsHorsnJ393etjwiJ878Fz3RtadTms7'
+    };
+
+    const walletNetworkSelect = document.getElementById('walletNetworkSelect');
+    const formNetworkSelect = document.getElementById('network');
+    const walletAddrEl = document.getElementById('walletAddress');
+
+    function actualizarWallet(red) {
+      walletAddrEl.textContent = WALLETS[red] || '';
+      walletNetworkSelect.value = red;
+      formNetworkSelect.value = red;
+    }
+
+    walletNetworkSelect.addEventListener('change', (e) => actualizarWallet(e.target.value));
+    formNetworkSelect.addEventListener('change', (e) => actualizarWallet(e.target.value));
+    actualizarWallet('USDT (TRC20)');
+
     const planSelect = document.getElementById('selectedPlan');
     document.querySelectorAll('.select-plan-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -489,23 +530,48 @@
     });
 
     const copyBtn = document.getElementById('copyWalletBtn');
-    const walletAddr = document.getElementById('walletAddress');
     copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText(walletAddr.textContent.trim()).then(() => {
+      navigator.clipboard.writeText(walletAddrEl.textContent.trim()).then(() => {
         copyBtn.textContent = 'Copied!';
         setTimeout(() => copyBtn.textContent = 'Copy', 1800);
       });
     });
 
     const form = document.getElementById('vipRequestForm');
+    const submitBtn = document.getElementById('submitBtn');
     const statusMsg = document.getElementById('statusMsg');
-    form.addEventListener('submit', (e) => {
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusMsg.style.display = 'none';
+      statusMsg.className = 'status-msg';
+
       const email = document.getElementById('userEmail').value.trim();
       const plan = planSelect.value;
+      const network = formNetworkSelect.value;
+      const tx_hash = document.getElementById('txHash').value.trim();
+
+      const { error } = await supabaseClient
+        .from('vip_requests')
+        .insert([{ email, plan, network, tx_hash }]);
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Verification Request';
+
+      if (error) {
+        statusMsg.classList.add('err');
+        statusMsg.style.display = 'block';
+        statusMsg.textContent = 'Error saving request: ' + error.message;
+        return;
+      }
+
+      statusMsg.classList.add('ok');
       statusMsg.style.display = 'block';
-      statusMsg.textContent = `Request logged for ${email} (${plan}). Manual verification is pending — once Supabase is connected, this will save directly to your database.`;
+      statusMsg.textContent = `Request received for ${email} (${plan}). We will verify your TxID and activate your account shortly.`;
       form.reset();
+      actualizarWallet('USDT (TRC20)');
     });
   </script>
 </body>
