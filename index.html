@@ -709,7 +709,7 @@
     <div class="locked-wrap" id="coreQuarterWrap">
       <div class="lock-overlay" id="coreLockOverlay">
         <h3>🔒 Core Member Feature</h3>
-        <p>Unlock 4-Window Trends (NetRtg &amp; PTS/G), full Q1–Q4 + 1H/2H splits, and Streaks &amp; Pace Consistency. Available on <strong>Core ($5)</strong>, <strong>Pro ($15)</strong>, and <strong>Sharp ($50)</strong>.</p>
+        <p>Unlock 4-Window Trends (NetRtg &amp; PTS/G), full Q1–Q4 + 1H/2H splits (L5/L10/L20/Season), and Streaks &amp; Pace Consistency. Available on <strong>Core ($5)</strong>, <strong>Pro ($15)</strong>, and <strong>Sharp ($50)</strong>.</p>
         <div class="lock-actions">
           <button type="button" class="btn-auth" id="lockLoginBtn">Member Login</button>
           <a href="./vip.html" class="btn-vip">Unlock Core Access</a>
@@ -728,11 +728,25 @@
             <option value="net">View: Net Rating Only</option>
             <option value="pts">View: Avg Points Scored</option>
           </select>
-          <select id="quarterViewSelect" class="q-metric-select" style="display: none;">
-            <option value="all">View: All (PTS · Diff · Win%)</option>
-            <option value="pts">View: Avg Points Scored</option>
-            <option value="diff">View: Avg Point Margin (Diff)</option>
-            <option value="win">View: Win Percentage (%)</option>
+          <div id="quarterControls" style="display: none; gap: 8px; flex-wrap: wrap;">
+            <select id="quarterWindowSelect" class="q-metric-select">
+              <option value="20" selected>Window: L20</option>
+              <option value="10">Window: L10</option>
+              <option value="5">Window: L5</option>
+              <option value="season">Window: Season (Exact)</option>
+            </select>
+            <select id="quarterViewSelect" class="q-metric-select">
+              <option value="all">View: All (PTS · Diff · Win%)</option>
+              <option value="pts">View: Avg Points Scored</option>
+              <option value="diff">View: Avg Point Margin (Diff)</option>
+              <option value="win">View: Win Percentage (%)</option>
+            </select>
+          </div>
+          <select id="streakWindowSelect" class="q-metric-select" style="display: none;">
+            <option value="20" selected>Window: L20</option>
+            <option value="10">Window: L10</option>
+            <option value="5">Window: L5</option>
+            <option value="season">Window: Season (Exact)</option>
           </select>
         </div>
 
@@ -781,11 +795,11 @@
               <tr>
                 <th>Team</th>
                 <th>Streak</th>
-                <th>O/U Trend (L20)</th>
+                <th id="streakOuHeader">O/U Trend (L20)</th>
                 <th>Avg Game Total</th>
-                <th>L20 PTS / OPP</th>
+                <th id="streakPtsHeader">L20 PTS / OPP</th>
                 <th>Season Pace</th>
-                <th>L20 Pace (Δ)</th>
+                <th id="streakPaceHeader">L20 Pace (Δ)</th>
                 <th>Tempo Style</th>
               </tr>
             </thead>
@@ -916,6 +930,13 @@
       return (val > 0 ? "+" : "") + val.toFixed(1);
     };
 
+    const getWindowGames = (team, winVal) => {
+      const games = team.ultimos_20_partidos || [];
+      if (winVal === '5') return games.slice(0, 5);
+      if (winVal === '10') return games.slice(0, 10);
+      return games;
+    };
+
     const hasAccess = (requiredPlan) => {
       return (PLAN_RANK[currentUserPlan] ?? 0) >= (PLAN_RANK[requiredPlan] ?? 99);
     };
@@ -1037,20 +1058,43 @@
 
     const renderQuarterSplits = () => {
       const mode = document.getElementById('quarterViewSelect')?.value || 'all';
+      const winVal = document.getElementById('quarterWindowSelect')?.value || '20';
+
       const fmtCell = (obj) => {
-        if (mode === 'pts') return `${obj.pts.toFixed(1)}`;
-        if (mode === 'diff') return `<span class="${obj.diff >= 0 ? 'pos' : 'neg'}">${fmtSigned(obj.diff)}</span>`;
-        if (mode === 'win') return `${obj.win.toFixed(0)}%`;
+        const pts = Number(obj?.pts ?? 0);
+        const diff = Number(obj?.diff ?? 0);
+        const win = Number(obj?.win ?? 0);
+        if (mode === 'pts') return `${pts.toFixed(1)}`;
+        if (mode === 'diff') return `<span class="${diff >= 0 ? 'pos' : 'neg'}">${fmtSigned(diff)}</span>`;
+        if (mode === 'win') return `${win.toFixed(0)}%`;
         return `
-          <div style="font-weight:700;">${obj.pts.toFixed(1)} <span class="muted" style="font-weight:400;font-size:0.75rem;">PTS</span></div>
+          <div style="font-weight:700;">${pts.toFixed(1)} <span class="muted" style="font-weight:400;font-size:0.75rem;">PTS</span></div>
           <div style="font-size:0.78rem;">
-            <span class="${obj.diff >= 0 ? 'pos' : 'neg'}">${fmtSigned(obj.diff)}</span> · ${obj.win.toFixed(0)}% W
+            <span class="${diff >= 0 ? 'pos' : 'neg'}">${fmtSigned(diff)}</span> · ${win.toFixed(0)}% W
           </div>
         `;
       };
 
       const rows = allTeams.map(t => {
-        const games = t.ultimos_20_partidos || [];
+        if (winVal === 'season' && t.temporada?.promedios_por_cuarto?.h1) {
+          const pc = t.temporada.promedios_por_cuarto;
+          const mapSzn = (k) => ({
+            pts: pc[k]?.pts_favor_prom ?? 0,
+            diff: pc[k]?.diff_prom ?? ((pc[k]?.pts_favor_prom ?? 0) - (pc[k]?.pts_contra_prom ?? 0)),
+            win: pc[k]?.win_pct ?? 0
+          });
+          return {
+            t,
+            q1: mapSzn('q1'),
+            q2: mapSzn('q2'),
+            h1: mapSzn('h1'),
+            q3: mapSzn('q3'),
+            q4: mapSzn('q4'),
+            h2: mapSzn('h2')
+          };
+        }
+
+        const games = getWindowGames(t, winVal);
         let n = 0;
         const acc = {
           q1: { pts: 0, diff: 0, w: 0 },
@@ -1108,38 +1152,53 @@
 
     const renderStreaksAndPace = () => {
       if (!allTeams.length) return;
+      const winVal = document.getElementById('streakWindowSelect')?.value || '20';
+      const isSeason = winVal === 'season';
+      const winLabel = isSeason ? 'Season' : `L${winVal}`;
+
+      document.getElementById('streakOuHeader').textContent = `O/U Trend (${winLabel})`;
+      document.getElementById('streakPtsHeader').textContent = `${winLabel} PTS / OPP`;
+      document.getElementById('streakPaceHeader').textContent = `${winLabel} Pace (Δ)`;
+
       const leagueAvgPace = allTeams.reduce((a, t) => a + Number(t.temporada?.avanzadas?.pace ?? 0), 0) / allTeams.length;
 
       const rows = allTeams.map(t => {
-        const games = t.ultimos_20_partidos || [];
+        const games = getWindowGames(t, winVal);
         const sPtsF = Number(t.temporada?.pts_favor_prom ?? 0);
         const sPtsC = Number(t.temporada?.pts_contra_prom ?? 0);
         const baselineTotal = sPtsF + sPtsC;
-
         const streak = getStreakText(t);
-        let overs = 0, unders = 0, totalSum = 0, pfSum = 0, pcSum = 0;
+
+        let overs = 0, unders = 0, totalSum = 0, pfSum = 0, pcSum = 0, paceSum = 0;
         games.forEach(g => {
           const pf = Number(g.puntos_a_favor ?? 0);
           const pc = Number(g.puntos_en_contra ?? 0);
           const tot = pf + pc;
           totalSum += tot; pfSum += pf; pcSum += pc;
+          paceSum += Number(g.avanzadas_estimadas?.pace ?? t.temporada?.avanzadas?.pace ?? 0);
           if (tot > baselineTotal) overs++;
           else if (tot < baselineTotal) unders++;
         });
+
         const n = games.length || 1;
-        const avgTotal = totalSum / n;
-        const avgPF = pfSum / n;
-        const avgPC = pcSum / n;
+        if (isSeason && t.temporada?.ou_season) {
+          overs = t.temporada.ou_season.overs ?? overs;
+          unders = t.temporada.ou_season.unders ?? unders;
+        }
+
+        const avgTotal = isSeason ? baselineTotal : (totalSum / n);
+        const avgPF = isSeason ? sPtsF : (pfSum / n);
+        const avgPC = isSeason ? sPtsC : (pcSum / n);
         const sPace = Number(t.temporada?.avanzadas?.pace ?? 0);
-        const l20Pace = Number(t.ultimos_20_resumen?.pace ?? sPace);
-        const paceDiff = l20Pace - sPace;
+        const winPace = isSeason ? sPace : (winVal === '20' ? Number(t.ultimos_20_resumen?.pace ?? (paceSum / n)) : (paceSum / n));
+        const paceDiff = winPace - sPace;
 
         let tempoTag = `<span class="tag-pill tag-neutral">Neutral</span>`;
-        if (sPace - leagueAvgPace >= 1.8) tempoTag = `<span class="tag-pill tag-hot">Fast Tempo</span>`;
-        else if (leagueAvgPace - sPace >= 1.8) tempoTag = `<span class="tag-pill tag-under">Slow Tempo</span>`;
+        if (winPace - leagueAvgPace >= 1.8) tempoTag = `<span class="tag-pill tag-hot">Fast Tempo</span>`;
+        else if (leagueAvgPace - winPace >= 1.8) tempoTag = `<span class="tag-pill tag-under">Slow Tempo</span>`;
 
-        return { t, streak, overs, unders, avgTotal, avgPF, avgPC, sPace, l20Pace, paceDiff, tempoTag };
-      }).sort((a, b) => b.l20Pace - a.l20Pace);
+        return { t, streak, overs, unders, avgTotal, avgPF, avgPC, sPace, winPace, paceDiff, tempoTag };
+      }).sort((a, b) => b.winPace - a.winPace);
 
       document.getElementById('streakRows').innerHTML = rows.map(r => `
         <tr>
@@ -1154,7 +1213,7 @@
           <td><strong>${r.avgTotal.toFixed(1)}</strong></td>
           <td class="muted">${r.avgPF.toFixed(1)} / ${r.avgPC.toFixed(1)}</td>
           <td>${r.sPace.toFixed(1)}</td>
-          <td>${r.l20Pace.toFixed(1)} <span class="${r.paceDiff >= 0 ? 'pos' : 'neg'}" style="font-size:0.78rem;">(${fmtSigned(r.paceDiff)})</span></td>
+          <td>${r.winPace.toFixed(1)} <span class="${r.paceDiff >= 0 ? 'pos' : 'neg'}" style="font-size:0.78rem;">(${fmtSigned(r.paceDiff)})</span></td>
           <td>${r.tempoTag}</td>
         </tr>
       `).join('');
@@ -1168,12 +1227,15 @@
         const target = btn.dataset.coreTab;
         document.getElementById(target).classList.add('active');
         document.getElementById('trendViewSelect').style.display = target === 'trendPanel' ? 'inline-block' : 'none';
-        document.getElementById('quarterViewSelect').style.display = target === 'quarterPanel' ? 'inline-block' : 'none';
+        document.getElementById('quarterControls').style.display = target === 'quarterPanel' ? 'flex' : 'none';
+        document.getElementById('streakWindowSelect').style.display = target === 'streakPanel' ? 'inline-block' : 'none';
       });
     });
 
     document.getElementById('trendViewSelect').addEventListener('change', renderTrendWindows);
     document.getElementById('quarterViewSelect').addEventListener('change', renderQuarterSplits);
+    document.getElementById('quarterWindowSelect').addEventListener('change', renderQuarterSplits);
+    document.getElementById('streakWindowSelect').addEventListener('change', renderStreaksAndPace);
 
     const getStreakText = (team) => {
       const games = team.ultimos_20_partidos || [];
