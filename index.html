@@ -385,9 +385,15 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow-x: auto;
+      overflow-y: auto;
+      max-height: 460px; /* Muestra ~10-12 filas con scroll interno */
     }
 
-    table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    .modal .table-wrap {
+      max-height: 55vh;
+    }
+
+    table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 820px; }
 
     th, td {
       padding: 12px 14px;
@@ -400,6 +406,10 @@
     th:nth-child(2), td:nth-child(2) { text-align: left; }
 
     th {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: var(--surface); /* Fondo sólido para que el texto no se transparente */
       color: var(--muted);
       font-weight: 700;
       font-size: 0.76rem;
@@ -408,11 +418,26 @@
       cursor: pointer;
       user-select: none;
       white-space: nowrap;
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    /* Primera columna fija al mover a los lados */
+    tbody td:first-child,
+    thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--surface);
+    }
+
+    thead th:first-child {
+      z-index: 4; /* Por encima de las demás columnas y filas */
     }
 
     th:hover { color: var(--text); }
     tbody tr { cursor: pointer; transition: background 0.12s; }
     tbody tr:hover { background: var(--surface-2); }
+    tbody tr:hover td:first-child { background: var(--surface-2); }
     tbody tr:last-child td { border-bottom: none; }
 
     .team-cell { display: flex; align-items: center; gap: 10px; font-weight: 600; }
