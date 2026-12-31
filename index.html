@@ -146,6 +146,12 @@
       margin-left: 8px;
     }
 
+    .tier-badge.pro {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+    }
+
     /* Matchup / Head-to-Head Panel */
     .matchup-card {
       background: var(--surface);
@@ -350,7 +356,85 @@
     .tag-under { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
     .tag-neutral { background: rgba(138, 153, 181, 0.14); color: var(--muted); }
 
-    /* Controls & Table */
+    /* Pro Matchup Projector */
+    .proj-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto auto;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .proj-controls { grid-template-columns: 1fr; }
+    }
+
+    .proj-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .proj-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .proj-card.highlight {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.06);
+    }
+
+    .proj-card .p-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .proj-card .p-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .proj-card .p-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .proj-halves-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .proj-halves-grid { grid-template-columns: 1fr; }
+    }
+
+    .proj-half-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .proj-half-box h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    /* Controls & Sticky Table */
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -386,7 +470,7 @@
       border-radius: 14px;
       overflow-x: auto;
       overflow-y: auto;
-      max-height: 460px; /* Muestra ~10-12 filas con scroll interno */
+      max-height: 460px;
     }
 
     .modal .table-wrap {
@@ -409,7 +493,7 @@
       position: sticky;
       top: 0;
       z-index: 3;
-      background: var(--surface); /* Fondo sólido para que el texto no se transparente */
+      background: var(--surface);
       color: var(--muted);
       font-weight: 700;
       font-size: 0.76rem;
@@ -421,7 +505,6 @@
       box-shadow: 0 1px 0 var(--border);
     }
 
-    /* Primera columna fija al mover a los lados */
     tbody td:first-child,
     thead th:first-child {
       position: sticky;
@@ -431,7 +514,7 @@
     }
 
     thead th:first-child {
-      z-index: 4; /* Por encima de las demás columnas y filas */
+      z-index: 4;
     }
 
     th:hover { color: var(--text); }
@@ -658,89 +741,6 @@
 
     .trend-up { color: #4ade80; font-weight: 700; }
     .trend-down { color: #f87171; font-weight: 700; }
-
-    .tier-badge.pro {
-      background: rgba(245, 158, 11, 0.16);
-      border-color: rgba(245, 158, 11, 0.45);
-      color: #fbbf24;
-    }
-
-    .proj-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto auto;
-      gap: 10px;
-      margin-bottom: 14px;
-      align-items: center;
-    }
-
-    @media (max-width: 820px) {
-      .proj-controls { grid-template-columns: 1fr; }
-    }
-
-    .proj-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .proj-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-    }
-
-    .proj-card.highlight {
-      border-color: rgba(245, 158, 11, 0.45);
-      background: rgba(245, 158, 11, 0.06);
-    }
-
-    .proj-card .p-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .proj-card .p-value {
-      font-size: 1.45rem;
-      font-weight: 800;
-    }
-
-    .proj-card .p-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .proj-halves-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 640px) {
-      .proj-halves-grid { grid-template-columns: 1fr; }
-    }
-
-    .proj-half-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-
-    .proj-half-box h4 {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
   </style>
 </head>
 <body>
@@ -937,7 +937,6 @@
         <div class="core-tabs">
           <div class="tab-group">
             <button type="button" class="core-tab-btn active" data-pro-tab="projPanel">1. Matchup Projector</button>
-            <!-- Aquí agregaremos luego las pestañas 2, 3 y 4 de Pro -->
           </div>
         </div>
 
@@ -1114,11 +1113,11 @@
       const coreUnlocked = hasAccess('core');
       document.getElementById('coreLockOverlay').classList.toggle('hidden', coreUnlocked);
       document.getElementById('coreQuarterContent').classList.toggle('is-locked', !coreUnlocked);
-    }
 
-    const proUnlocked = hasAccess('pro');
+      const proUnlocked = hasAccess('pro');
       document.getElementById('proLockOverlay').classList.toggle('hidden', proUnlocked);
       document.getElementById('proLabContent').classList.toggle('is-locked', !proUnlocked);
+    };
 
     async function syncSession() {
       const { data: { session } } = await supabaseClient.auth.getSession();
@@ -1376,9 +1375,149 @@
       `).join('');
     };
 
-    document.querySelectorAll('.core-tab-btn').forEach(btn => {
+    // PRO #1: Matchup Projector
+    const getTeamModelStats = (team, winVal) => {
+      if (winVal === 'season') {
+        const adv = team.temporada?.avanzadas || {};
+        return {
+          ortg: Number(adv.ortg ?? 112),
+          drtg: Number(adv.drtg ?? 112),
+          pace: Number(adv.pace ?? 99)
+        };
+      }
+      const games = getWindowGames(team, winVal);
+      if (!games.length) return getTeamModelStats(team, 'season');
+      const avg = (fn) => games.reduce((a, g) => a + Number(fn(g) ?? 0), 0) / games.length;
+      return {
+        ortg: avg(g => g.avanzadas_estimadas?.ortg),
+        drtg: avg(g => g.avanzadas_estimadas?.drtg),
+        pace: avg(g => g.avanzadas_estimadas?.pace)
+      };
+    };
+
+    const getHalfAvg = (team, halfKey, winVal) => {
+      if (winVal === 'season' && team.temporada?.promedios_por_cuarto?.[halfKey]) {
+        const h = team.temporada.promedios_por_cuarto[halfKey];
+        return { pf: Number(h.pts_favor_prom ?? 56), pc: Number(h.pts_contra_prom ?? 56) };
+      }
+      const games = getWindowGames(team, winVal);
+      let pf = 0, pc = 0, n = 0;
+      const ks = halfKey === 'h1' ? ['q1', 'q2'] : ['q3', 'q4'];
+      games.forEach(g => {
+        const q = g.cuartos || {};
+        if (q[ks[0]]?.a_favor != null && q[ks[1]]?.a_favor != null) {
+          pf += Number(q[ks[0]].a_favor) + Number(q[ks[1]].a_favor);
+          pc += Number(q[ks[0]].en_contra) + Number(q[ks[1]].en_contra);
+          n++;
+        }
+      });
+      return n ? { pf: pf / n, pc: pc / n } : { pf: 56, pc: 56 };
+    };
+
+    const populateProjectorSelects = () => {
+      const sorted = [...allTeams].sort((a, b) => (a.nombre || "").localeCompare(b.nombre || ""));
+      const selH = document.getElementById("projHomeSelect");
+      const selA = document.getElementById("projAwaySelect");
+      if (!selH || !selA) return;
+      selH.innerHTML = sorted.map(t => `<option value="${t.id}">🏠 ${t.nombre} (${t.abreviatura})</option>`).join("");
+      selA.innerHTML = sorted.map(t => `<option value="${t.id}">✈️ ${t.nombre} (${t.abreviatura})</option>`).join("");
+      if (sorted.length >= 2) {
+        selH.value = sorted[0].id;
+        selA.value = sorted[1].id;
+      }
+      renderMatchupProjector();
+    };
+
+    const renderMatchupProjector = () => {
+      const homeId = document.getElementById("projHomeSelect")?.value;
+      const awayId = document.getElementById("projAwaySelect")?.value;
+      const winVal = document.getElementById("projWindowSelect")?.value || "season";
+      const hca = Number(document.getElementById("projHcaSelect")?.value ?? 2.5);
+
+      const home = allTeams.find(t => String(t.id) === String(homeId));
+      const away = allTeams.find(t => String(t.id) === String(awayId));
+      if (!home || !away || !allTeams.length) return;
+
+      const leagueAvgOrtg = allTeams.reduce((a, t) => a + Number(t.temporada?.avanzadas?.ortg ?? 112), 0) / allTeams.length;
+      const stH = getTeamModelStats(home, winVal);
+      const stA = getTeamModelStats(away, winVal);
+
+      const projPace = (stH.pace + stA.pace) / 2;
+      const homeExpOrtg = (stH.ortg + stA.drtg) - leagueAvgOrtg;
+      const awayExpOrtg = (stA.ortg + stH.drtg) - leagueAvgOrtg;
+
+      const rawHomePts = (homeExpOrtg * projPace) / 100;
+      const rawAwayPts = (awayExpOrtg * projPace) / 100;
+
+      const projHomePts = rawHomePts + (hca / 2);
+      const projAwayPts = rawAwayPts - (hca / 2);
+      const projTotal = projHomePts + projAwayPts;
+      const homeSpread = projAwayPts - projHomePts;
+
+      const spreadLabel = homeSpread < -0.1
+        ? `${home.abreviatura} ${homeSpread.toFixed(1)}`
+        : homeSpread > 0.1
+        ? `${away.abreviatura} -${homeSpread.toFixed(1)}`
+        : `PK (Even)`;
+
+      const h1H = getHalfAvg(home, 'h1', winVal);
+      const h1A = getHalfAvg(away, 'h1', winVal);
+      const h2H = getHalfAvg(home, 'h2', winVal);
+      const h2A = getHalfAvg(away, 'h2', winVal);
+
+      const h1HomePts = ((h1H.pf + h1A.pc) / 2) + (hca * 0.25);
+      const h1AwayPts = ((h1A.pf + h1H.pc) / 2) - (hca * 0.25);
+      const h2HomePts = ((h2H.pf + h2A.pc) / 2) + (hca * 0.25);
+      const h2AwayPts = ((h2A.pf + h2H.pc) / 2) - (hca * 0.25);
+
+      document.getElementById("projResults").innerHTML = `
+        <div class="proj-summary-grid">
+          <div class="proj-card">
+            <div class="p-label">Projected Score</div>
+            <div class="p-value">${projHomePts.toFixed(1)} – ${projAwayPts.toFixed(1)}</div>
+            <div class="p-sub">${home.abreviatura} (Home) vs ${away.abreviatura} (Away)</div>
+          </div>
+          <div class="proj-card highlight">
+            <div class="p-label">Fair Spread</div>
+            <div class="p-value">${spreadLabel}</div>
+            <div class="p-sub">Includes ${hca >= 0 ? '+' : ''}${hca.toFixed(1)} home-court edge</div>
+          </div>
+          <div class="proj-card">
+            <div class="p-label">Projected Total (O/U)</div>
+            <div class="p-value">${projTotal.toFixed(1)}</div>
+            <div class="p-sub">Est. Pace: ${projPace.toFixed(1)} poss</div>
+          </div>
+          <div class="proj-card">
+            <div class="p-label">Exp. Efficiency</div>
+            <div class="p-value" style="font-size:1.15rem;">${homeExpOrtg.toFixed(1)} / ${awayExpOrtg.toFixed(1)}</div>
+            <div class="p-sub">${home.abreviatura} ORtg vs ${away.abreviatura} ORtg</div>
+          </div>
+        </div>
+
+        <div class="proj-halves-grid">
+          <div class="proj-half-box">
+            <h4>1st Half Projection (1H)</h4>
+            <div class="metric-row"><span class="k">Projected 1H Score</span><span class="v">${home.abreviatura} ${h1HomePts.toFixed(1)} – ${away.abreviatura} ${h1AwayPts.toFixed(1)}</span></div>
+            <div class="metric-row"><span class="k">1H Fair Total</span><span class="v">${(h1HomePts + h1AwayPts).toFixed(1)}</span></div>
+            <div class="metric-row"><span class="k">1H Edge (${home.abreviatura})</span><span class="v ${(h1HomePts - h1AwayPts) >= 0 ? 'pos' : 'neg'}">${fmtSigned(h1HomePts - h1AwayPts)}</span></div>
+          </div>
+          <div class="proj-half-box">
+            <h4>2nd Half Projection (2H)</h4>
+            <div class="metric-row"><span class="k">Projected 2H Score</span><span class="v">${home.abreviatura} ${h2HomePts.toFixed(1)} – ${away.abreviatura} ${h2AwayPts.toFixed(1)}</span></div>
+            <div class="metric-row"><span class="k">2H Fair Total</span><span class="v">${(h2HomePts + h2AwayPts).toFixed(1)}</span></div>
+            <div class="metric-row"><span class="k">2H Edge (${home.abreviatura})</span><span class="v ${(h2HomePts - h2AwayPts) >= 0 ? 'pos' : 'neg'}">${fmtSigned(h2HomePts - h2AwayPts)}</span></div>
+          </div>
+        </div>
+      `;
+    };
+
+    ["projHomeSelect", "projAwaySelect", "projWindowSelect", "projHcaSelect"].forEach(id => {
+      document.getElementById(id)?.addEventListener("change", renderMatchupProjector);
+    });
+
+    document.querySelectorAll('.core-tab-btn[data-core-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.core-tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.core-tab-btn[data-core-tab]').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.core-panel').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
         const target = btn.dataset.coreTab;
@@ -1762,149 +1901,10 @@
         `;
         renderSignals();
         populateMatchupSelects();
+        populateProjectorSelects();
         renderTrendWindows();
         renderQuarterSplits();
         renderStreaksAndPace();
-        const getTeamModelStats = (team, winVal) => {
-      if (winVal === 'season') {
-        const adv = team.temporada?.avanzadas || {};
-        return {
-          ortg: Number(adv.ortg ?? 112),
-          drtg: Number(adv.drtg ?? 112),
-          pace: Number(adv.pace ?? 99)
-        };
-      }
-      const games = getWindowGames(team, winVal);
-      if (!games.length) return getTeamModelStats(team, 'season');
-      const avg = (fn) => games.reduce((a, g) => a + Number(fn(g) ?? 0), 0) / games.length;
-      return {
-        ortg: avg(g => g.avanzadas_estimadas?.ortg),
-        drtg: avg(g => g.avanzadas_estimadas?.drtg),
-        pace: avg(g => g.avanzadas_estimadas?.pace)
-      };
-    };
-
-    const getHalfAvg = (team, halfKey, winVal) => {
-      if (winVal === 'season' && team.temporada?.promedios_por_cuarto?.[halfKey]) {
-        const h = team.temporada.promedios_por_cuarto[halfKey];
-        return { pf: Number(h.pts_favor_prom ?? 56), pc: Number(h.pts_contra_prom ?? 56) };
-      }
-      const games = getWindowGames(team, winVal);
-      let pf = 0, pc = 0, n = 0;
-      const ks = halfKey === 'h1' ? ['q1', 'q2'] : ['q3', 'q4'];
-      games.forEach(g => {
-        const q = g.cuartos || {};
-        if (q[ks[0]]?.a_favor != null && q[ks[1]]?.a_favor != null) {
-          pf += Number(q[ks[0]].a_favor) + Number(q[ks[1]].a_favor);
-          pc += Number(q[ks[0]].en_contra) + Number(q[ks[1]].en_contra);
-          n++;
-        }
-      });
-      return n ? { pf: pf / n, pc: pc / n } : { pf: 56, pc: 56 };
-    };
-
-    const populateProjectorSelects = () => {
-      const sorted = [...allTeams].sort((a, b) => (a.nombre || "").localeCompare(b.nombre || ""));
-      const selH = document.getElementById("projHomeSelect");
-      const selA = document.getElementById("projAwaySelect");
-      if (!selH || !selA) return;
-      selH.innerHTML = sorted.map(t => `<option value="${t.id}">🏠 ${t.nombre} (${t.abreviatura})</option>`).join("");
-      selA.innerHTML = sorted.map(t => `<option value="${t.id}">✈️ ${t.nombre} (${t.abreviatura})</option>`).join("");
-      if (sorted.length >= 2) {
-        selH.value = sorted[0].id;
-        selA.value = sorted[1].id;
-      }
-      renderMatchupProjector();
-    };
-
-    const renderMatchupProjector = () => {
-      const homeId = document.getElementById("projHomeSelect")?.value;
-      const awayId = document.getElementById("projAwaySelect")?.value;
-      const winVal = document.getElementById("projWindowSelect")?.value || "season";
-      const hca = Number(document.getElementById("projHcaSelect")?.value ?? 2.5);
-
-      const home = allTeams.find(t => String(t.id) === String(homeId));
-      const away = allTeams.find(t => String(t.id) === String(awayId));
-      if (!home || !away || !allTeams.length) return;
-
-      const leagueAvgOrtg = allTeams.reduce((a, t) => a + Number(t.temporada?.avanzadas?.ortg ?? 112), 0) / allTeams.length;
-      const stH = getTeamModelStats(home, winVal);
-      const stA = getTeamModelStats(away, winVal);
-
-      const projPace = (stH.pace + stA.pace) / 2;
-      // Eficiencia esperada cruzada (ataque de uno vs defensa del otro)
-      const homeExpOrtg = (stH.ortg + stA.drtg) - leagueAvgOrtg;
-      const awayExpOrtg = (stA.ortg + stH.drtg) - leagueAvgOrtg;
-
-      const rawHomePts = (homeExpOrtg * projPace) / 100;
-      const rawAwayPts = (awayExpOrtg * projPace) / 100;
-
-      const projHomePts = rawHomePts + (hca / 2);
-      const projAwayPts = rawAwayPts - (hca / 2);
-      const projTotal = projHomePts + projAwayPts;
-      const homeSpread = projAwayPts - projHomePts; // Negativo si el local es favorito
-
-      const spreadLabel = homeSpread < -0.1
-        ? `${home.abreviatura} ${homeSpread.toFixed(1)}`
-        : homeSpread > 0.1
-        ? `${away.abreviatura} -${homeSpread.toFixed(1)}`
-        : `PK (Even)`;
-
-      // Desglose 1H / 2H basado en promedios reales de cada equipo
-      const h1H = getHalfAvg(home, 'h1', winVal);
-      const h1A = getHalfAvg(away, 'h1', winVal);
-      const h2H = getHalfAvg(home, 'h2', winVal);
-      const h2A = getHalfAvg(away, 'h2', winVal);
-
-      const h1HomePts = ((h1H.pf + h1A.pc) / 2) + (hca * 0.25);
-      const h1AwayPts = ((h1A.pf + h1H.pc) / 2) - (hca * 0.25);
-      const h2HomePts = ((h2H.pf + h2A.pc) / 2) + (hca * 0.25);
-      const h2AwayPts = ((h2A.pf + h2H.pc) / 2) - (hca * 0.25);
-
-      document.getElementById("projResults").innerHTML = `
-        <div class="proj-summary-grid">
-          <div class="proj-card">
-            <div class="p-label">Projected Score</div>
-            <div class="p-value">${projHomePts.toFixed(1)} – ${projAwayPts.toFixed(1)}</div>
-            <div class="p-sub">${home.abreviatura} (Home) vs ${away.abreviatura} (Away)</div>
-          </div>
-          <div class="proj-card highlight">
-            <div class="p-label">Fair Spread</div>
-            <div class="p-value">${spreadLabel}</div>
-            <div class="p-sub">Includes ${hca >= 0 ? '+' : ''}${hca.toFixed(1)} home-court edge</div>
-          </div>
-          <div class="proj-card">
-            <div class="p-label">Projected Total (O/U)</div>
-            <div class="p-value">${projTotal.toFixed(1)}</div>
-            <div class="p-sub">Est. Pace: ${projPace.toFixed(1)} poss</div>
-          </div>
-          <div class="proj-card">
-            <div class="p-label">Exp. Efficiency</div>
-            <div class="p-value" style="font-size:1.15rem;">${homeExpOrtg.toFixed(1)} / ${awayExpOrtg.toFixed(1)}</div>
-            <div class="p-sub">${home.abreviatura} ORtg vs ${away.abreviatura} ORtg</div>
-          </div>
-        </div>
-
-        <div class="proj-halves-grid">
-          <div class="proj-half-box">
-            <h4>1st Half Projection (1H)</h4>
-            <div class="metric-row"><span class="k">Projected 1H Score</span><span class="v">${home.abreviatura} ${h1HomePts.toFixed(1)} – ${away.abreviatura} ${h1AwayPts.toFixed(1)}</span></div>
-            <div class="metric-row"><span class="k">1H Fair Total</span><span class="v">${(h1HomePts + h1AwayPts).toFixed(1)}</span></div>
-            <div class="metric-row"><span class="k">1H Edge (${home.abreviatura})</span><span class="v ${(h1HomePts - h1AwayPts) >= 0 ? 'pos' : 'neg'}">${fmtSigned(h1HomePts - h1AwayPts)}</span></div>
-          </div>
-          <div class="proj-half-box">
-            <h4>2nd Half Projection (2H)</h4>
-            <div class="metric-row"><span class="k">Projected 2H Score</span><span class="v">${home.abreviatura} ${h2HomePts.toFixed(1)} – ${away.abreviatura} ${h2AwayPts.toFixed(1)}</span></div>
-            <div class="metric-row"><span class="k">2H Fair Total</span><span class="v">${(h2HomePts + h2AwayPts).toFixed(1)}</span></div>
-            <div class="metric-row"><span class="k">2H Edge (${home.abreviatura})</span><span class="v ${(h2HomePts - h2AwayPts) >= 0 ? 'pos' : 'neg'}">${fmtSigned(h2HomePts - h2AwayPts)}</span></div>
-          </div>
-        </div>
-      `;
-    };
-
-    ["projHomeSelect", "projAwaySelect", "projWindowSelect", "projHcaSelect"].forEach(id => {
-      document.getElementById(id)?.addEventListener("change", renderMatchupProjector);
-    });
         renderTable();
       } catch (err) {
         document.getElementById("content").innerHTML = `
@@ -1918,7 +1918,6 @@
 
     syncSession();
     loadData();
-    populateProjectorSelects();
   </script>
 </body>
 </html>
