@@ -960,6 +960,7 @@
           <div class="tab-group">
             <button type="button" class="core-tab-btn active" data-pro-tab="projPanel">1. Matchup Projector</button>
             <button type="button" class="core-tab-btn" data-pro-tab="propsLabPanel">2. Player Props Lab</button>
+            <button type="button" class="core-tab-btn" data-pro-tab="splitsPanel">3. Quality &amp; Situational Splits</button>
           </div>
         </div>
 
@@ -1013,6 +1014,23 @@
                 </tr>
               </thead>
               <tbody id="propsLabRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <!-- Pestaña 3: Quality & Situational Splits -->
+        <div class="pro-panel" id="splitsPanel">
+          <div class="props-controls">
+            <select id="splitsViewSelect" class="q-metric-select">
+              <option value="home_away" selected>Split: Home vs Road (L20)</option>
+              <option value="rest">Split: Back-to-Back vs Rested (L20)</option>
+              <option value="quality">Split: vs .500+ vs &lt;.500 (L20)</option>
+            </select>
+            <span class="muted" style="font-size:0.8rem;">Calculated from each team's last 20 logged games</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead id="splitsHead"></thead>
+              <tbody id="splitsRows"></tbody>
             </table>
           </div>
         </div>
@@ -1713,6 +1731,110 @@
     document.getElementById('propsSearchInput')?.addEventListener('input', renderPlayerPropsLab);
     document.getElementById('propsTeamFilter')?.addEventListener('change', renderPlayerPropsLab);
     document.getElementById('propsWindowSelect')?.addEventListener('change', renderPlayerPropsLab);
+    
+    // PRO #3: Quality & Situational Splits (L20)
+    const calcSplitStats = (games) => {
+      if (!games.length) return { gp: 0, record: '0-0', net: null, pts: null };
+      let w = 0, l = 0, netSum = 0, ptsSum = 0;
+      games.forEach(g => {
+        if (g.resultado === 'W') w++;
+        else if (g.resultado === 'L') l++;
+        netSum += Number(g.avanzadas_estimadas?.net_rtg ?? 0);
+        ptsSum += Number(g.puntos_a_favor ?? 0);
+      });
+      return {
+        gp: games.length,
+        record: `${w}-${l}`,
+        net: netSum / games.length,
+        pts: ptsSum / games.length
+      };
+    };
+
+    const daysBetween = (dateA, dateB) => {
+      if (!dateA || !dateB) return 99;
+      const d1 = new Date(dateA + 'T00:00:00Z');
+      const d2 = new Date(dateB + 'T00:00:00Z');
+      return Math.round(Math.abs(d1 - d2) / (1000 * 60 * 60 * 24));
+    };
+
+    const fmtSplitCell = (s) => {
+      if (!s || !s.gp) return `<span class="muted">0 GP</span>`;
+      return `
+        <div><strong>${s.record}</strong> <span class="${s.net >= 0 ? 'pos' : 'neg'}">(${fmtSigned(s.net)})</span></div>
+        <div class="muted" style="font-size:0.75rem;">${s.pts.toFixed(1)} PTS/G · ${s.gp} GP</div>
+      `;
+    };
+
+    const renderSituationalSplits = () => {
+      const tbody = document.getElementById('splitsRows');
+      const thead = document.getElementById('splitsHead');
+      if (!tbody || !thead || !allTeams.length) return;
+
+      const mode = document.getElementById('splitsViewSelect')?.value || 'home_away';
+
+      // Mapa de id_equipo -> pct_victorias para evaluar calidad del rival (.500+)
+      const teamWinPct = {};
+      allTeams.forEach(t => {
+        let wp = Number(t.temporada?.pct_victorias ?? 0.5);
+        if (wp > 1) wp = wp / 100;
+        teamWinPct[String(t.id)] = wp;
+      });
+
+      if (mode === 'home_away') {
+        thead.innerHTML = `<tr><th>Team</th><th>Home (L20)</th><th>Road (L20)</th><th>Net Δ (Home - Road)</th></tr>`;
+      } else if (mode === 'rest') {
+        thead.innerHTML = `<tr><th>Team</th><th>Back-to-Back (0 Days Rest)</th><th>Rested (1+ Days)</th><th>Net Δ (Rest - B2B)</th></tr>`;
+      } else {
+        thead.innerHTML = `<tr><th>Team</th><th>vs .500+ Teams</th><th>vs &lt;.500 Teams</th><th>Net Δ (Good - Weak)</th></tr>`;
+      }
+
+      const rows = allTeams.map(t => {
+        const games = t.ultimos_20_partidos || [];
+        let gA = [], gB = [];
+
+        if (mode === 'home_away') {
+          gA = games.filter(g => g.condicion === 'local');
+          gB = games.filter(g => g.condicion !== 'local');
+        } else if (mode === 'rest') {
+          games.forEach((g, idx) => {
+            const prev = games[idx + 1]; // Ordenados del más reciente al más antiguo
+            const diffDays = prev ? daysBetween(g.fecha, prev.fecha) : 99;
+            if (diffDays === 1) gA.push(g);
+            else gB.push(g);
+          });
+        } else {
+          games.forEach(g => {
+            const oppPct = teamWinPct[String(g.rival?.id)] ?? 0.5;
+            if (oppPct >= 0.5) gA.push(g);
+            else gB.push(g);
+          });
+        }
+
+        const sA = calcSplitStats(gA);
+        const sB = calcSplitStats(gB);
+        let delta = null;
+        if (sA.net !== null && sB.net !== null) {
+          delta = mode === 'rest' ? (sB.net - sA.net) : (sA.net - sB.net);
+        }
+        return { t, sA, sB, delta };
+      }).sort((a, b) => (b.delta ?? -99) - (a.delta ?? -99));
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>
+            <div class="team-cell">
+              <span class="abbr">${r.t.abreviatura}</span>
+              <span>${r.t.nombre}</span>
+            </div>
+          </td>
+          <td>${fmtSplitCell(r.sA)}</td>
+          <td>${fmtSplitCell(r.sB)}</td>
+          <td class="${r.delta === null ? 'muted' : (r.delta >= 0 ? 'pos' : 'neg')}">${r.delta === null ? '-' : fmtSigned(r.delta)}</td>
+        </tr>
+      `).join('');
+    };
+
+    document.getElementById('splitsViewSelect')?.addEventListener('change', renderSituationalSplits);
 
     document.querySelectorAll('.core-tab-btn[data-core-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2105,7 +2227,7 @@
         renderQuarterSplits();
         renderStreaksAndPace();
         renderTable();
-        loadPlayerStats();
+        loadPlayerStats();renderSituationalSplits();
       } catch (err) {
         document.getElementById("content").innerHTML = `
           <div class="error-box">
