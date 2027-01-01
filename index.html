@@ -25,6 +25,7 @@
       --green: #22c55e;
       --red: #ef4444;
       --amber: #f59e0b;
+      --purple: #a855f7;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -127,7 +128,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 24px 0 12px;
+      margin: 26px 0 12px;
     }
 
     .section-title h2 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
@@ -150,6 +151,12 @@
       background: rgba(245, 158, 11, 0.16);
       border-color: rgba(245, 158, 11, 0.45);
       color: #fbbf24;
+    }
+
+    .tier-badge.sharp {
+      background: rgba(168, 85, 247, 0.16);
+      border-color: rgba(168, 85, 247, 0.45);
+      color: #c084fc;
     }
 
     /* Matchup / Head-to-Head Panel */
@@ -297,7 +304,7 @@
 
     .lock-overlay.hidden { display: none; }
     .lock-overlay h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
-    .lock-overlay p { font-size: 0.88rem; color: var(--muted); max-width: 460px; margin-bottom: 14px; }
+    .lock-overlay p { font-size: 0.88rem; color: var(--muted); max-width: 480px; margin-bottom: 14px; }
     .lock-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
     .core-tabs {
@@ -328,8 +335,8 @@
       color: #fff;
     }
 
-    .core-panel, .pro-panel { display: none; }
-    .core-panel.active, .pro-panel.active { display: block; }
+    .core-panel, .pro-panel, .sharp-panel { display: none; }
+    .core-panel.active, .pro-panel.active, .sharp-panel.active { display: block; }
 
     .q-metric-select {
       background: var(--surface-2);
@@ -389,6 +396,11 @@
       background: rgba(245, 158, 11, 0.06);
     }
 
+    .proj-card.sharp-hl {
+      border-color: rgba(168, 85, 247, 0.45);
+      background: rgba(168, 85, 247, 0.08);
+    }
+
     .proj-card .p-label {
       font-size: 0.72rem;
       text-transform: uppercase;
@@ -398,16 +410,8 @@
       margin-bottom: 4px;
     }
 
-    .proj-card .p-value {
-      font-size: 1.45rem;
-      font-weight: 800;
-    }
-
-    .proj-card .p-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .proj-card .p-value { font-size: 1.45rem; font-weight: 800; }
+    .proj-card .p-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 
     .proj-halves-grid {
       display: grid;
@@ -444,7 +448,7 @@
 
     .props-controls input {
       flex: 1;
-      min-width: 210px;
+      min-width: 190px;
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
@@ -455,6 +459,112 @@
     }
 
     .props-controls input:focus { border-color: var(--accent); }
+
+    /* Sharp Tools Styles */
+    .injury-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .injury-grid { grid-template-columns: 1fr; }
+    }
+
+    .injury-col {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .injury-col h4 {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .inj-player {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .inj-player:hover { background: var(--surface-2); }
+    .inj-player.is-out {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .inj-left { display: flex; align-items: center; gap: 8px; }
+    .inj-left input[type="checkbox"] { accent-color: var(--red); width: 15px; height: 15px; cursor: pointer; }
+
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .slider-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .slider-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .slider-box input[type="range"] { width: 100%; accent-color: var(--purple); }
+
+    .export-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .export-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .export-card h4 { font-size: 0.95rem; color: var(--text); }
+    .export-card p { font-size: 0.82rem; color: var(--muted); }
+
+    .btn-sharp {
+      background: linear-gradient(135deg, #9333ea, #6366f1);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-sharp:hover { opacity: 0.92; }
 
     /* Controls & Sticky Table */
     .controls {
@@ -495,9 +605,7 @@
       max-height: 460px;
     }
 
-    .modal .table-wrap {
-      max-height: 55vh;
-    }
+    .modal .table-wrap { max-height: 55vh; }
 
     table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 820px; }
 
@@ -535,9 +643,7 @@
       background: var(--surface);
     }
 
-    thead th:first-child {
-      z-index: 4;
-    }
+    thead th:first-child { z-index: 4; }
 
     th:hover { color: var(--text); }
     tbody tr { cursor: pointer; transition: background 0.12s; }
@@ -830,7 +936,7 @@
       </table>
     </div>
 
-    <!-- NIVEL 1: CORE+ (3 Pestañas compactas) -->
+    <!-- NIVEL 1: CORE+ -->
     <div class="section-title">
       <h2>Core Analytics Lab <span class="tier-badge">Core+</span></h2>
       <span>4-Window Trends, Quarter/Half Splits &amp; Streaks/Pace Consistency — included in Core, Pro &amp; Sharp</span>
@@ -880,7 +986,6 @@
           </select>
         </div>
 
-        <!-- Pestaña 1: Tendencia 4 ventanas -->
         <div class="table-wrap core-panel active" id="trendPanel">
           <table>
             <thead>
@@ -900,7 +1005,6 @@
           </table>
         </div>
 
-        <!-- Pestaña 2: Mapa de Cuartos y Mitades -->
         <div class="table-wrap core-panel" id="quarterPanel">
           <table>
             <thead>
@@ -918,7 +1022,6 @@
           </table>
         </div>
 
-        <!-- Pestaña 3: Rachas O/U y Consistencia de Ritmo -->
         <div class="table-wrap core-panel" id="streakPanel">
           <table>
             <thead>
@@ -939,16 +1042,16 @@
       </div>
     </div>
 
-    <!-- NIVEL 2: PRO+ (Pestañas compactas) -->
+    <!-- NIVEL 2: PRO+ -->
     <div class="section-title">
       <h2>Pro Analytics Lab <span class="tier-badge pro">Pro+</span></h2>
-      <span>Matchup Projector, Player Props Lab &amp; Situational Splits — included in Pro &amp; Sharp</span>
+      <span>Matchup Projector, Player Props Lab, Quality Splits &amp; Prop Hit-Rate Finder — included in Pro &amp; Sharp</span>
     </div>
 
     <div class="locked-wrap" id="proLabWrap">
       <div class="lock-overlay" id="proLockOverlay">
         <h3>🔒 Pro Member Feature</h3>
-        <p>Unlock the Matchup Projector (Fair Spread, Total &amp; 1H/2H splits), Player Props Lab, Quality Splits, and Prop Hit-Rate Finder. Available on <strong>Pro ($15)</strong> and <strong>Sharp ($50)</strong>.</p>
+        <p>Unlock the Matchup Projector, Player Props Lab, Quality &amp; Situational Splits, and Prop Hit-Rate Finder. Available on <strong>Pro ($15)</strong> and <strong>Sharp ($50)</strong>.</p>
         <div class="lock-actions">
           <button type="button" class="btn-auth" id="proLockLoginBtn">Member Login</button>
           <a href="./vip.html" class="btn-vip">Unlock Pro Access</a>
@@ -965,7 +1068,6 @@
           </div>
         </div>
 
-        <!-- Pestaña 1: Matchup Projector -->
         <div class="matchup-card pro-panel active" id="projPanel">
           <div class="proj-controls">
             <select id="projHomeSelect" class="team-select" aria-label="Home Team"></select>
@@ -984,7 +1086,6 @@
           <div id="projResults"></div>
         </div>
 
-        <!-- Pestaña 2: Player Props Lab -->
         <div class="pro-panel" id="propsLabPanel">
           <div class="props-controls">
             <input type="text" id="propsSearchInput" placeholder="Search player (e.g. Tatum, Jokic, Ausar)..." />
@@ -1018,7 +1119,7 @@
             </table>
           </div>
         </div>
-        <!-- Pestaña 3: Quality & Situational Splits -->
+
         <div class="pro-panel" id="splitsPanel">
           <div class="props-controls">
             <select id="splitsViewSelect" class="q-metric-select">
@@ -1035,7 +1136,7 @@
             </table>
           </div>
         </div>
-        <!-- Pestaña 4 (JOYA PRO): Prop Hit-Rate Finder -->
+
         <div class="pro-panel" id="hitRatePanel">
           <div class="props-controls">
             <input type="text" id="hrSearchInput" placeholder="Search player (e.g. Tatum, Jokic, Curry)..." />
@@ -1073,6 +1174,157 @@
               </thead>
               <tbody id="hitRateRows"></tbody>
             </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NIVEL 3: SHARP (5 PESTAÑAS) -->
+    <div class="section-title">
+      <h2>Sharp Analytics Lab <span class="tier-badge sharp">Sharp</span></h2>
+      <span>Injury Impact Simulator, Monte Carlo &amp; EV, Teammate Boost, Custom Model &amp; CSV Export — exclusive to Sharp ($50)</span>
+    </div>
+
+    <div class="locked-wrap" id="sharpLabWrap">
+      <div class="lock-overlay" id="sharpLockOverlay">
+        <h3>🔒 Sharp Exclusive Suite</h3>
+        <p>Unlock the full institutional toolkit: Injury / Lineup Impact Simulator, 10,000-run Monte Carlo &amp; EV/Kelly Calculator, Teammate Injury Boosts, Custom Model Weight Builder, and CSV Export Lab.</p>
+        <div class="lock-actions">
+          <button type="button" class="btn-auth" id="sharpLockLoginBtn">Member Login</button>
+          <a href="./vip.html" class="btn-vip">Unlock Sharp ($50)</a>
+        </div>
+      </div>
+
+      <div class="locked-content is-locked" id="sharpLabContent">
+        <div class="core-tabs">
+          <div class="tab-group">
+            <button type="button" class="core-tab-btn active" data-sharp-tab="injuryPanel">1. 🔥 Injury Impact Simulator</button>
+            <button type="button" class="core-tab-btn" data-sharp-tab="mcPanel">2. 🎲 Monte Carlo &amp; EV</button>
+            <button type="button" class="core-tab-btn" data-sharp-tab="boostPanel">3. 🚀 Teammate Boost</button>
+            <button type="button" class="core-tab-btn" data-sharp-tab="customModelPanel">4. ⚙️ Custom Model</button>
+            <button type="button" class="core-tab-btn" data-sharp-tab="exportPanel">5. 📥 CSV Export Lab</button>
+          </div>
+        </div>
+
+        <!-- Sharp Pestaña 1: Injury Impact Simulator -->
+        <div class="matchup-card sharp-panel active" id="injuryPanel">
+          <div class="proj-controls">
+            <select id="injHomeSelect" class="team-select" aria-label="Home Team"></select>
+            <select id="injAwaySelect" class="team-select" aria-label="Away Team"></select>
+            <select id="injHcaSelect" class="q-metric-select">
+              <option value="2.5" selected>Standard Home Court</option>
+              <option value="0">Neutral Court</option>
+            </select>
+            <button type="button" class="btn-auth" id="injResetBtn">Clear All OUT</button>
+          </div>
+          <div id="injurySummary"></div>
+          <div class="injury-grid" id="injuryCheckboxes"></div>
+        </div>
+
+        <!-- Sharp Pestaña 2: Monte Carlo & EV Calculator -->
+        <div class="matchup-card sharp-panel" id="mcPanel">
+          <div class="props-controls">
+            <select id="mcMarketSelect" class="q-metric-select">
+              <option value="spread" selected>Market: Home Spread</option>
+              <option value="total_over">Market: Total Over</option>
+              <option value="total_under">Market: Total Under</option>
+            </select>
+            <input type="number" id="mcLineInput" step="0.5" placeholder="Book Line (e.g. -4.5 or 224.5)" value="-3.5" style="max-width: 210px;" />
+            <input type="number" id="mcOddsInput" step="5" placeholder="Odds (e.g. -110)" value="-110" style="max-width: 170px;" />
+            <button type="button" class="btn-sharp" id="mcRunBtn">Run 10,000 Simulations</button>
+          </div>
+          <p class="muted" style="font-size:0.8rem;margin-bottom:14px;">Uses the matchup selected in <strong>1. Injury Impact Simulator</strong> (including any players currently marked <strong>OUT</strong>) and each team's real margin volatility (σ).</p>
+          <div id="mcResults"></div>
+        </div>
+
+        <!-- Sharp Pestaña 3: Teammate Injury Boost (Without X) -->
+        <div class="sharp-panel" id="boostPanel">
+          <div class="props-controls">
+            <select id="boostTeamSelect" class="q-metric-select"></select>
+            <select id="boostPlayerSelect" class="team-select" style="max-width: 300px;"></select>
+            <span class="muted" style="font-size:0.8rem;" id="boostSampleInfo"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Teammate</th>
+                  <th>WITH (PTS / REB / AST / PRA)</th>
+                  <th>WITHOUT (PTS / REB / AST / PRA)</th>
+                  <th>PTS Δ</th>
+                  <th>REB Δ</th>
+                  <th>AST Δ</th>
+                  <th>PRA Δ</th>
+                </tr>
+              </thead>
+              <tbody id="boostRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sharp Pestaña 4: Custom Weight Model Builder -->
+        <div class="matchup-card sharp-panel" id="customModelPanel">
+          <div class="proj-controls" style="grid-template-columns: 1fr 1fr auto;">
+            <select id="cmHomeSelect" class="team-select"></select>
+            <select id="cmAwaySelect" class="team-select"></select>
+            <button type="button" class="btn-auth" id="cmResetBtn">Reset Weights</button>
+          </div>
+          <div class="slider-grid">
+            <div class="slider-box">
+              <label><span>Season Weight</span><span id="wSznVal">40%</span></label>
+              <input type="range" id="wSzn" min="0" max="100" value="40" />
+            </div>
+            <div class="slider-box">
+              <label><span>L20 Weight</span><span id="w20Val">30%</span></label>
+              <input type="range" id="w20" min="0" max="100" value="30" />
+            </div>
+            <div class="slider-box">
+              <label><span>L10 Weight</span><span id="w10Val">20%</span></label>
+              <input type="range" id="w10" min="0" max="100" value="20" />
+            </div>
+            <div class="slider-box">
+              <label><span>L5 Weight</span><span id="w5Val">10%</span></label>
+              <input type="range" id="w5" min="0" max="100" value="10" />
+            </div>
+            <div class="slider-box">
+              <label><span>Home Court (pts)</span><span id="wHcaVal">+2.5</span></label>
+              <input type="range" id="wHca" min="0" max="4" step="0.5" value="2.5" />
+            </div>
+          </div>
+          <div id="customModelResults"></div>
+        </div>
+
+        <!-- Sharp Pestaña 5: Data Export Lab (CSV) -->
+        <div class="matchup-card sharp-panel" id="exportPanel">
+          <div class="export-grid">
+            <div class="export-card">
+              <div>
+                <h4>📊 Team Efficiency &amp; L20</h4>
+                <p>All 30 teams with W-L, ORtg, DRtg, NetRtg, Pace, PTS/G, OPP/G, and L20 summary.</p>
+              </div>
+              <button type="button" class="btn-sharp" id="expTeamsBtn">Download CSV</button>
+            </div>
+            <div class="export-card">
+              <div>
+                <h4>⏱️ Quarter &amp; Half Splits</h4>
+                <p>Season exact averages for Q1, Q2, 1H, Q3, Q4, and 2H (PTS, Diff, and Win%).</p>
+              </div>
+              <button type="button" class="btn-sharp" id="expQuartersBtn">Download CSV</button>
+            </div>
+            <div class="export-card">
+              <div>
+                <h4>🏀 Player Props (All Logged)</h4>
+                <p>Full player averages for GP, MIN, PTS, REB, AST, 3PM, PRA, and +/-.</p>
+              </div>
+              <button type="button" class="btn-sharp" id="expPlayersBtn">Download CSV</button>
+            </div>
+            <div class="export-card">
+              <div>
+                <h4>⚖️ Situational Splits (L20)</h4>
+                <p>Home vs Road records and NetRtg splits across each team's last 20 games.</p>
+              </div>
+              <button type="button" class="btn-sharp" id="expSplitsBtn">Download CSV</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1174,6 +1426,8 @@
     let currentUserPlan = 'free';
 
     let allTeams = [];
+    let allPlayersMap = [];
+    let outPlayerIds = new Set();
     let currentConf = "ALL";
     let sortKey = "net_rtg";
     let sortDesc = true;
@@ -1233,6 +1487,10 @@
       const proUnlocked = hasAccess('pro');
       document.getElementById('proLockOverlay').classList.toggle('hidden', proUnlocked);
       document.getElementById('proLabContent').classList.toggle('is-locked', !proUnlocked);
+
+      const sharpUnlocked = hasAccess('sharp');
+      document.getElementById('sharpLockOverlay').classList.toggle('hidden', sharpUnlocked);
+      document.getElementById('sharpLabContent').classList.toggle('is-locked', !sharpUnlocked);
     };
 
     async function syncSession() {
@@ -1259,29 +1517,17 @@
 
     const renderTrendWindows = () => {
       const mode = document.getElementById('trendViewSelect')?.value || 'all';
-      const avgNet = (games) => {
-        if (!games.length) return 0;
-        return games.reduce((acc, g) => acc + Number(g.avanzadas_estimadas?.net_rtg ?? 0), 0) / games.length;
-      };
-      const avgPts = (games) => {
-        if (!games.length) return 0;
-        return games.reduce((acc, g) => acc + Number(g.puntos_a_favor ?? 0), 0) / games.length;
-      };
+      const avgNet = (games) => !games.length ? 0 : games.reduce((acc, g) => acc + Number(g.avanzadas_estimadas?.net_rtg ?? 0), 0) / games.length;
+      const avgPts = (games) => !games.length ? 0 : games.reduce((acc, g) => acc + Number(g.puntos_a_favor ?? 0), 0) / games.length;
       const fmtWin = (net, pts) => {
         if (mode === 'net') return `<span class="${net >= 0 ? 'pos' : 'neg'}">${fmtSigned(net)}</span>`;
         if (mode === 'pts') return `<span>${pts.toFixed(1)}</span>`;
-        return `
-          <div class="${net >= 0 ? 'pos' : 'neg'}">${fmtSigned(net)}</div>
-          <div class="muted" style="font-size:0.75rem;">${pts.toFixed(1)} PTS</div>
-        `;
+        return `<div class="${net >= 0 ? 'pos' : 'neg'}">${fmtSigned(net)}</div><div class="muted" style="font-size:0.75rem;">${pts.toFixed(1)} PTS</div>`;
       };
       const fmtDelta = (dNet, dPts) => {
         if (mode === 'net') return `<span class="${dNet >= 0 ? 'pos' : 'neg'}">${fmtSigned(dNet)}</span>`;
         if (mode === 'pts') return `<span class="${dPts >= 0 ? 'pos' : 'neg'}">${fmtSigned(dPts)}</span>`;
-        return `
-          <div class="${dNet >= 0 ? 'pos' : 'neg'}">${fmtSigned(dNet)}</div>
-          <div class="muted" style="font-size:0.75rem;">${fmtSigned(dPts)} PTS</div>
-        `;
+        return `<div class="${dNet >= 0 ? 'pos' : 'neg'}">${fmtSigned(dNet)}</div><div class="muted" style="font-size:0.75rem;">${fmtSigned(dPts)} PTS</div>`;
       };
 
       const rows = allTeams.map(t => {
@@ -1291,31 +1537,23 @@
         const l20 = avgNet(games), p20 = avgPts(games);
         const l10 = avgNet(games.slice(0, 10)), p10 = avgPts(games.slice(0, 10));
         const l5 = avgNet(games.slice(0, 5)), p5 = avgPts(games.slice(0, 5));
-
         const d5 = l5 - sNet, dp5 = p5 - sPts;
         const d10 = l10 - sNet, dp10 = p10 - sPts;
         const d20 = l20 - sNet, dp20 = p20 - sPts;
-
         let winPct = Number(t.temporada?.pct_victorias ?? 0.5);
-        if (winPct > 1) winPct = winPct / 100;
+        if (winPct > 1) winPct /= 100;
         const expectedWinPct = 0.5 + (sNet * 0.032);
         let tag = `<span class="tag-pill tag-neutral">Steady</span>`;
         if (d5 >= 4.0) tag = `<span class="tag-pill tag-hot">Heating Up</span>`;
         else if (d5 <= -4.0) tag = `<span class="tag-pill tag-cold">Cooling Off</span>`;
         else if (winPct - expectedWinPct >= 0.08) tag = `<span class="tag-pill tag-over">Overperforming</span>`;
         else if (expectedWinPct - winPct >= 0.08) tag = `<span class="tag-pill tag-under">Underperforming</span>`;
-
         return { t, sNet, sPts, l20, p20, l10, p10, l5, p5, d5, dp5, d10, dp10, d20, dp20, tag };
       }).sort((a, b) => b.d5 - a.d5);
 
       document.getElementById('trendRows').innerHTML = rows.map(r => `
         <tr>
-          <td>
-            <div class="team-cell">
-              <span class="abbr">${r.t.abreviatura}</span>
-              <span>${r.t.nombre}</span>
-            </div>
-          </td>
+          <td><div class="team-cell"><span class="abbr">${r.t.abreviatura}</span><span>${r.t.nombre}</span></div></td>
           <td>${fmtWin(r.sNet, r.sPts)}</td>
           <td>${fmtWin(r.l20, r.p20)}</td>
           <td>${fmtWin(r.l10, r.p10)}</td>
@@ -1331,52 +1569,23 @@
     const renderQuarterSplits = () => {
       const mode = document.getElementById('quarterViewSelect')?.value || 'all';
       const winVal = document.getElementById('quarterWindowSelect')?.value || '20';
-
       const fmtCell = (obj) => {
-        const pts = Number(obj?.pts ?? 0);
-        const diff = Number(obj?.diff ?? 0);
-        const win = Number(obj?.win ?? 0);
+        const pts = Number(obj?.pts ?? 0), diff = Number(obj?.diff ?? 0), win = Number(obj?.win ?? 0);
         if (mode === 'pts') return `${pts.toFixed(1)}`;
         if (mode === 'diff') return `<span class="${diff >= 0 ? 'pos' : 'neg'}">${fmtSigned(diff)}</span>`;
         if (mode === 'win') return `${win.toFixed(0)}%`;
-        return `
-          <div style="font-weight:700;">${pts.toFixed(1)} <span class="muted" style="font-weight:400;font-size:0.75rem;">PTS</span></div>
-          <div style="font-size:0.78rem;">
-            <span class="${diff >= 0 ? 'pos' : 'neg'}">${fmtSigned(diff)}</span> · ${win.toFixed(0)}% W
-          </div>
-        `;
+        return `<div style="font-weight:700;">${pts.toFixed(1)} <span class="muted" style="font-weight:400;font-size:0.75rem;">PTS</span></div><div style="font-size:0.78rem;"><span class="${diff >= 0 ? 'pos' : 'neg'}">${fmtSigned(diff)}</span> · ${win.toFixed(0)}% W</div>`;
       };
 
       const rows = allTeams.map(t => {
         if (winVal === 'season' && t.temporada?.promedios_por_cuarto?.h1) {
           const pc = t.temporada.promedios_por_cuarto;
-          const mapSzn = (k) => ({
-            pts: pc[k]?.pts_favor_prom ?? 0,
-            diff: pc[k]?.diff_prom ?? ((pc[k]?.pts_favor_prom ?? 0) - (pc[k]?.pts_contra_prom ?? 0)),
-            win: pc[k]?.win_pct ?? 0
-          });
-          return {
-            t,
-            q1: mapSzn('q1'),
-            q2: mapSzn('q2'),
-            h1: mapSzn('h1'),
-            q3: mapSzn('q3'),
-            q4: mapSzn('q4'),
-            h2: mapSzn('h2')
-          };
+          const mapSzn = (k) => ({ pts: pc[k]?.pts_favor_prom ?? 0, diff: pc[k]?.diff_prom ?? ((pc[k]?.pts_favor_prom ?? 0) - (pc[k]?.pts_contra_prom ?? 0)), win: pc[k]?.win_pct ?? 0 });
+          return { t, q1: mapSzn('q1'), q2: mapSzn('q2'), h1: mapSzn('h1'), q3: mapSzn('q3'), q4: mapSzn('q4'), h2: mapSzn('h2') };
         }
-
         const games = getWindowGames(t, winVal);
         let n = 0;
-        const acc = {
-          q1: { pts: 0, diff: 0, w: 0 },
-          q2: { pts: 0, diff: 0, w: 0 },
-          h1: { pts: 0, diff: 0, w: 0 },
-          q3: { pts: 0, diff: 0, w: 0 },
-          q4: { pts: 0, diff: 0, w: 0 },
-          h2: { pts: 0, diff: 0, w: 0 }
-        };
-
+        const acc = { q1: { pts: 0, diff: 0, w: 0 }, q2: { pts: 0, diff: 0, w: 0 }, h1: { pts: 0, diff: 0, w: 0 }, q3: { pts: 0, diff: 0, w: 0 }, q4: { pts: 0, diff: 0, w: 0 }, h2: { pts: 0, diff: 0, w: 0 } };
         games.forEach(g => {
           const q = g.cuartos || {};
           if (q.q1?.a_favor != null && q.q1?.en_contra != null) {
@@ -1384,40 +1593,21 @@
             const p2 = Number(q.q2?.a_favor ?? 0), c2 = Number(q.q2?.en_contra ?? 0);
             const p3 = Number(q.q3?.a_favor ?? 0), c3 = Number(q.q3?.en_contra ?? 0);
             const p4 = Number(q.q4?.a_favor ?? 0), c4 = Number(q.q4?.en_contra ?? 0);
-
-            const add = (k, p, c) => {
-              acc[k].pts += p;
-              acc[k].diff += (p - c);
-              if (p > c) acc[k].w++;
-            };
-            add('q1', p1, c1);
-            add('q2', p2, c2);
-            add('h1', p1 + p2, c1 + c2);
-            add('q3', p3, c3);
-            add('q4', p4, c4);
-            add('h2', p3 + p4, c3 + c4);
+            const add = (k, p, c) => { acc[k].pts += p; acc[k].diff += (p - c); if (p > c) acc[k].w++; };
+            add('q1', p1, c1); add('q2', p2, c2); add('h1', p1 + p2, c1 + c2);
+            add('q3', p3, c3); add('q4', p4, c4); add('h2', p3 + p4, c3 + c4);
             n++;
           }
         });
-
         const norm = (k) => n ? { pts: acc[k].pts / n, diff: acc[k].diff / n, win: (acc[k].w / n) * 100 } : { pts: 0, diff: 0, win: 0 };
         return { t, q1: norm('q1'), q2: norm('q2'), h1: norm('h1'), q3: norm('q3'), q4: norm('q4'), h2: norm('h2') };
       }).sort((a, b) => b.h1.diff - a.h1.diff);
 
       document.getElementById('quarterRows').innerHTML = rows.map(r => `
         <tr>
-          <td>
-            <div class="team-cell">
-              <span class="abbr">${r.t.abreviatura}</span>
-              <span>${r.t.nombre}</span>
-            </div>
-          </td>
-          <td>${fmtCell(r.q1)}</td>
-          <td>${fmtCell(r.q2)}</td>
-          <td>${fmtCell(r.h1)}</td>
-          <td>${fmtCell(r.q3)}</td>
-          <td>${fmtCell(r.q4)}</td>
-          <td>${fmtCell(r.h2)}</td>
+          <td><div class="team-cell"><span class="abbr">${r.t.abreviatura}</span><span>${r.t.nombre}</span></div></td>
+          <td>${fmtCell(r.q1)}</td><td>${fmtCell(r.q2)}</td><td>${fmtCell(r.h1)}</td>
+          <td>${fmtCell(r.q3)}</td><td>${fmtCell(r.q4)}</td><td>${fmtCell(r.h2)}</td>
         </tr>
       `).join('');
     };
@@ -1427,11 +1617,9 @@
       const winVal = document.getElementById('streakWindowSelect')?.value || '20';
       const isSeason = winVal === 'season';
       const winLabel = isSeason ? 'Season' : `L${winVal}`;
-
       document.getElementById('streakOuHeader').textContent = `O/U Trend (${winLabel})`;
       document.getElementById('streakPtsHeader').textContent = `${winLabel} PTS / OPP`;
       document.getElementById('streakPaceHeader').textContent = `${winLabel} Pace (Δ)`;
-
       const leagueAvgPace = allTeams.reduce((a, t) => a + Number(t.temporada?.avanzadas?.pace ?? 0), 0) / allTeams.length;
 
       const rows = allTeams.map(t => {
@@ -1440,46 +1628,30 @@
         const sPtsC = Number(t.temporada?.pts_contra_prom ?? 0);
         const baselineTotal = sPtsF + sPtsC;
         const streak = getStreakText(t);
-
         let overs = 0, unders = 0, totalSum = 0, pfSum = 0, pcSum = 0, paceSum = 0;
         games.forEach(g => {
-          const pf = Number(g.puntos_a_favor ?? 0);
-          const pc = Number(g.puntos_en_contra ?? 0);
-          const tot = pf + pc;
+          const pf = Number(g.puntos_a_favor ?? 0), pc = Number(g.puntos_en_contra ?? 0), tot = pf + pc;
           totalSum += tot; pfSum += pf; pcSum += pc;
           paceSum += Number(g.avanzadas_estimadas?.pace ?? t.temporada?.avanzadas?.pace ?? 0);
-          if (tot > baselineTotal) overs++;
-          else if (tot < baselineTotal) unders++;
+          if (tot > baselineTotal) overs++; else if (tot < baselineTotal) unders++;
         });
-
         const n = games.length || 1;
-        if (isSeason && t.temporada?.ou_season) {
-          overs = t.temporada.ou_season.overs ?? overs;
-          unders = t.temporada.ou_season.unders ?? unders;
-        }
-
+        if (isSeason && t.temporada?.ou_season) { overs = t.temporada.ou_season.overs ?? overs; unders = t.temporada.ou_season.unders ?? unders; }
         const avgTotal = isSeason ? baselineTotal : (totalSum / n);
         const avgPF = isSeason ? sPtsF : (pfSum / n);
         const avgPC = isSeason ? sPtsC : (pcSum / n);
         const sPace = Number(t.temporada?.avanzadas?.pace ?? 0);
         const winPace = isSeason ? sPace : (winVal === '20' ? Number(t.ultimos_20_resumen?.pace ?? (paceSum / n)) : (paceSum / n));
         const paceDiff = winPace - sPace;
-
         let tempoTag = `<span class="tag-pill tag-neutral">Neutral</span>`;
         if (winPace - leagueAvgPace >= 1.8) tempoTag = `<span class="tag-pill tag-hot">Fast Tempo</span>`;
         else if (leagueAvgPace - winPace >= 1.8) tempoTag = `<span class="tag-pill tag-under">Slow Tempo</span>`;
-
         return { t, streak, overs, unders, avgTotal, avgPF, avgPC, sPace, winPace, paceDiff, tempoTag };
       }).sort((a, b) => b.winPace - a.winPace);
 
       document.getElementById('streakRows').innerHTML = rows.map(r => `
         <tr>
-          <td>
-            <div class="team-cell">
-              <span class="abbr">${r.t.abreviatura}</span>
-              <span>${r.t.nombre}</span>
-            </div>
-          </td>
+          <td><div class="team-cell"><span class="abbr">${r.t.abreviatura}</span><span>${r.t.nombre}</span></div></td>
           <td class="${r.streak.startsWith('W') ? 'pos' : 'neg'}">${r.streak}</td>
           <td>${r.overs}O - ${r.unders}U</td>
           <td><strong>${r.avgTotal.toFixed(1)}</strong></td>
@@ -1495,20 +1667,12 @@
     const getTeamModelStats = (team, winVal) => {
       if (winVal === 'season') {
         const adv = team.temporada?.avanzadas || {};
-        return {
-          ortg: Number(adv.ortg ?? 112),
-          drtg: Number(adv.drtg ?? 112),
-          pace: Number(adv.pace ?? 99)
-        };
+        return { ortg: Number(adv.ortg ?? 112), drtg: Number(adv.drtg ?? 112), pace: Number(adv.pace ?? 99) };
       }
       const games = getWindowGames(team, winVal);
       if (!games.length) return getTeamModelStats(team, 'season');
       const avg = (fn) => games.reduce((a, g) => a + Number(fn(g) ?? 0), 0) / games.length;
-      return {
-        ortg: avg(g => g.avanzadas_estimadas?.ortg),
-        drtg: avg(g => g.avanzadas_estimadas?.drtg),
-        pace: avg(g => g.avanzadas_estimadas?.pace)
-      };
+      return { ortg: avg(g => g.avanzadas_estimadas?.ortg), drtg: avg(g => g.avanzadas_estimadas?.drtg), pace: avg(g => g.avanzadas_estimadas?.pace) };
     };
 
     const getHalfAvg = (team, halfKey, winVal) => {
@@ -1532,97 +1696,51 @@
 
     const populateProjectorSelects = () => {
       const sorted = [...allTeams].sort((a, b) => (a.nombre || "").localeCompare(b.nombre || ""));
-      const selH = document.getElementById("projHomeSelect");
-      const selA = document.getElementById("projAwaySelect");
-      if (!selH || !selA) return;
-      selH.innerHTML = sorted.map(t => `<option value="${t.id}">🏠 ${t.nombre} (${t.abreviatura})</option>`).join("");
-      selA.innerHTML = sorted.map(t => `<option value="${t.id}">✈️ ${t.nombre} (${t.abreviatura})</option>`).join("");
-      if (sorted.length >= 2) {
-        selH.value = sorted[0].id;
-        selA.value = sorted[1].id;
-      }
+      const optsH = sorted.map(t => `<option value="${t.id}">🏠 ${t.nombre} (${t.abreviatura})</option>`).join("");
+      const optsA = sorted.map(t => `<option value="${t.id}">✈️ ${t.nombre} (${t.abreviatura})</option>`).join("");
+      ["projHomeSelect", "injHomeSelect", "cmHomeSelect"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.innerHTML = optsH; if (sorted.length >= 2) el.value = sorted[0].id; }
+      });
+      ["projAwaySelect", "injAwaySelect", "cmAwaySelect"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.innerHTML = optsA; if (sorted.length >= 2) el.value = sorted[1].id; }
+      });
       renderMatchupProjector();
+      renderCustomModel();
     };
 
     const renderMatchupProjector = () => {
-      const homeId = document.getElementById("projHomeSelect")?.value;
-      const awayId = document.getElementById("projAwaySelect")?.value;
+      const home = allTeams.find(t => String(t.id) === String(document.getElementById("projHomeSelect")?.value));
+      const away = allTeams.find(t => String(t.id) === String(document.getElementById("projAwaySelect")?.value));
+      if (!home || !away || !allTeams.length) return;
       const winVal = document.getElementById("projWindowSelect")?.value || "season";
       const hca = Number(document.getElementById("projHcaSelect")?.value ?? 2.5);
-
-      const home = allTeams.find(t => String(t.id) === String(homeId));
-      const away = allTeams.find(t => String(t.id) === String(awayId));
-      if (!home || !away || !allTeams.length) return;
-
       const leagueAvgOrtg = allTeams.reduce((a, t) => a + Number(t.temporada?.avanzadas?.ortg ?? 112), 0) / allTeams.length;
-      const stH = getTeamModelStats(home, winVal);
-      const stA = getTeamModelStats(away, winVal);
-
+      const stH = getTeamModelStats(home, winVal), stA = getTeamModelStats(away, winVal);
       const projPace = (stH.pace + stA.pace) / 2;
       const homeExpOrtg = (stH.ortg + stA.drtg) - leagueAvgOrtg;
       const awayExpOrtg = (stA.ortg + stH.drtg) - leagueAvgOrtg;
-
-      const rawHomePts = (homeExpOrtg * projPace) / 100;
-      const rawAwayPts = (awayExpOrtg * projPace) / 100;
-
-      const projHomePts = rawHomePts + (hca / 2);
-      const projAwayPts = rawAwayPts - (hca / 2);
+      const projHomePts = ((homeExpOrtg * projPace) / 100) + (hca / 2);
+      const projAwayPts = ((awayExpOrtg * projPace) / 100) - (hca / 2);
       const projTotal = projHomePts + projAwayPts;
       const homeSpread = projAwayPts - projHomePts;
-
-      const spreadLabel = homeSpread < -0.1
-        ? `${home.abreviatura} ${homeSpread.toFixed(1)}`
-        : homeSpread > 0.1
-        ? `${away.abreviatura} -${homeSpread.toFixed(1)}`
-        : `PK (Even)`;
-
-      const h1H = getHalfAvg(home, 'h1', winVal);
-      const h1A = getHalfAvg(away, 'h1', winVal);
-      const h2H = getHalfAvg(home, 'h2', winVal);
-      const h2A = getHalfAvg(away, 'h2', winVal);
-
-      const h1HomePts = ((h1H.pf + h1A.pc) / 2) + (hca * 0.25);
-      const h1AwayPts = ((h1A.pf + h1H.pc) / 2) - (hca * 0.25);
-      const h2HomePts = ((h2H.pf + h2A.pc) / 2) + (hca * 0.25);
-      const h2AwayPts = ((h2A.pf + h2H.pc) / 2) - (hca * 0.25);
+      const spreadLabel = homeSpread < -0.1 ? `${home.abreviatura} ${homeSpread.toFixed(1)}` : homeSpread > 0.1 ? `${away.abreviatura} -${homeSpread.toFixed(1)}` : `PK (Even)`;
+      const h1H = getHalfAvg(home, 'h1', winVal), h1A = getHalfAvg(away, 'h1', winVal);
+      const h2H = getHalfAvg(home, 'h2', winVal), h2A = getHalfAvg(away, 'h2', winVal);
+      const h1HomePts = ((h1H.pf + h1A.pc) / 2) + (hca * 0.25), h1AwayPts = ((h1A.pf + h1H.pc) / 2) - (hca * 0.25);
+      const h2HomePts = ((h2H.pf + h2A.pc) / 2) + (hca * 0.25), h2AwayPts = ((h2A.pf + h2H.pc) / 2) - (hca * 0.25);
 
       document.getElementById("projResults").innerHTML = `
         <div class="proj-summary-grid">
-          <div class="proj-card">
-            <div class="p-label">Projected Score</div>
-            <div class="p-value">${projHomePts.toFixed(1)} – ${projAwayPts.toFixed(1)}</div>
-            <div class="p-sub">${home.abreviatura} (Home) vs ${away.abreviatura} (Away)</div>
-          </div>
-          <div class="proj-card highlight">
-            <div class="p-label">Fair Spread</div>
-            <div class="p-value">${spreadLabel}</div>
-            <div class="p-sub">${hca > 0 ? `Includes +${hca.toFixed(1)} home-court edge` : 'Neutral court (no HCA)'}</div>
-          </div>
-          <div class="proj-card">
-            <div class="p-label">Projected Total (O/U)</div>
-            <div class="p-value">${projTotal.toFixed(1)}</div>
-            <div class="p-sub">Est. Pace: ${projPace.toFixed(1)} poss</div>
-          </div>
-          <div class="proj-card">
-            <div class="p-label">Exp. Efficiency</div>
-            <div class="p-value" style="font-size:1.15rem;">${homeExpOrtg.toFixed(1)} / ${awayExpOrtg.toFixed(1)}</div>
-            <div class="p-sub">${home.abreviatura} ORtg vs ${away.abreviatura} ORtg</div>
-          </div>
+          <div class="proj-card"><div class="p-label">Projected Score</div><div class="p-value">${projHomePts.toFixed(1)} – ${projAwayPts.toFixed(1)}</div><div class="p-sub">${home.abreviatura} (Home) vs ${away.abreviatura} (Away)</div></div>
+          <div class="proj-card highlight"><div class="p-label">Fair Spread</div><div class="p-value">${spreadLabel}</div><div class="p-sub">${hca > 0 ? `Includes +${hca.toFixed(1)} home-court edge` : 'Neutral court (no HCA)'}</div></div>
+          <div class="proj-card"><div class="p-label">Projected Total (O/U)</div><div class="p-value">${projTotal.toFixed(1)}</div><div class="p-sub">Est. Pace: ${projPace.toFixed(1)} poss</div></div>
+          <div class="proj-card"><div class="p-label">Exp. Efficiency</div><div class="p-value" style="font-size:1.15rem;">${homeExpOrtg.toFixed(1)} / ${awayExpOrtg.toFixed(1)}</div><div class="p-sub">${home.abreviatura} ORtg vs ${away.abreviatura} ORtg</div></div>
         </div>
-
         <div class="proj-halves-grid">
-          <div class="proj-half-box">
-            <h4>1st Half Projection (1H)</h4>
-            <div class="metric-row"><span class="k">Projected 1H Score</span><span class="v">${home.abreviatura} ${h1HomePts.toFixed(1)} – ${away.abreviatura} ${h1AwayPts.toFixed(1)}</span></div>
-            <div class="metric-row"><span class="k">1H Fair Total</span><span class="v">${(h1HomePts + h1AwayPts).toFixed(1)}</span></div>
-            <div class="metric-row"><span class="k">1H Edge (${home.abreviatura})</span><span class="v ${(h1HomePts - h1AwayPts) >= 0 ? 'pos' : 'neg'}">${fmtSigned(h1HomePts - h1AwayPts)}</span></div>
-          </div>
-          <div class="proj-half-box">
-            <h4>2nd Half Projection (2H)</h4>
-            <div class="metric-row"><span class="k">Projected 2H Score</span><span class="v">${home.abreviatura} ${h2HomePts.toFixed(1)} – ${away.abreviatura} ${h2AwayPts.toFixed(1)}</span></div>
-            <div class="metric-row"><span class="k">2H Fair Total</span><span class="v">${(h2HomePts + h2AwayPts).toFixed(1)}</span></div>
-            <div class="metric-row"><span class="k">2H Edge (${home.abreviatura})</span><span class="v ${(h2HomePts - h2AwayPts) >= 0 ? 'pos' : 'neg'}">${fmtSigned(h2HomePts - h2AwayPts)}</span></div>
-          </div>
+          <div class="proj-half-box"><h4>1st Half Projection (1H)</h4><div class="metric-row"><span class="k">Projected 1H Score</span><span class="v">${home.abreviatura} ${h1HomePts.toFixed(1)} – ${away.abreviatura} ${h1AwayPts.toFixed(1)}</span></div><div class="metric-row"><span class="k">1H Fair Total</span><span class="v">${(h1HomePts + h1AwayPts).toFixed(1)}</span></div><div class="metric-row"><span class="k">1H Edge (${home.abreviatura})</span><span class="v ${(h1HomePts - h1AwayPts) >= 0 ? 'pos' : 'neg'}">${fmtSigned(h1HomePts - h1AwayPts)}</span></div></div>
+          <div class="proj-half-box"><h4>2nd Half Projection (2H)</h4><div class="metric-row"><span class="k">Projected 2H Score</span><span class="v">${home.abreviatura} ${h2HomePts.toFixed(1)} – ${away.abreviatura} ${h2AwayPts.toFixed(1)}</span></div><div class="metric-row"><span class="k">2H Fair Total</span><span class="v">${(h2HomePts + h2AwayPts).toFixed(1)}</span></div><div class="metric-row"><span class="k">2H Edge (${home.abreviatura})</span><span class="v ${(h2HomePts - h2AwayPts) >= 0 ? 'pos' : 'neg'}">${fmtSigned(h2HomePts - h2AwayPts)}</span></div></div>
         </div>
       `;
     };
@@ -1631,7 +1749,7 @@
       document.getElementById(id)?.addEventListener("change", renderMatchupProjector);
     });
 
-    // Pestañas del bloque Pro+
+    // Pestañas Pro y Sharp
     document.querySelectorAll('.core-tab-btn[data-pro-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.core-tab-btn[data-pro-tab]').forEach(b => b.classList.remove('active'));
@@ -1641,14 +1759,20 @@
       });
     });
 
-    // PRO #2: Player Props Lab (leyendo stats_jugadores_2026.json)
-    let allPlayersMap = [];
+    document.querySelectorAll('.core-tab-btn[data-sharp-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.core-tab-btn[data-sharp-tab]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.sharp-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.sharpTab).classList.add('active');
+        if (btn.dataset.sharpTab === 'mcPanel') runMonteCarlo();
+      });
+    });
 
     const parseMinutes = (minStr) => {
       if (!minStr || typeof minStr !== 'string') return 0;
       const parts = minStr.split(':');
-      if (parts.length !== 2) return Number(minStr) || 0;
-      return Number(parts[0]) + (Number(parts[1]) / 60);
+      return parts.length !== 2 ? (Number(minStr) || 0) : Number(parts[0]) + (Number(parts[1]) / 60);
     };
 
     async function loadPlayerStats() {
@@ -1656,15 +1780,8 @@
         const res = await fetch('./stats_jugadores_2026.json', { cache: 'no-store' });
         if (!res.ok) return;
         const raw = await res.json();
-
         const gameDateMap = {};
-        allTeams.forEach(t => {
-          (t.ultimos_20_partidos || []).forEach(g => {
-            if (g.id != null && g.fecha) {
-              gameDateMap[String(g.id)] = g.fecha;
-            }
-          });
-        });
+        allTeams.forEach(t => (t.ultimos_20_partidos || []).forEach(g => { if (g.id != null && g.fecha) gameDateMap[String(g.id)] = g.fecha; }));
 
         const byPlayer = {};
         Object.entries(raw).forEach(([gameId, players]) => {
@@ -1675,54 +1792,38 @@
             if (mins <= 0) return;
             const pid = String(p.player_id);
             if (!byPlayer[pid]) {
-              byPlayer[pid] = {
-                player_id: pid,
-                nombre: p.nombre || 'Unknown',
-                posicion: p.posicion || '',
-                team: p.abreviatura_equipo || '',
-                games: []
-              };
+              byPlayer[pid] = { player_id: pid, nombre: p.nombre || 'Unknown', posicion: p.posicion || '', team: p.abreviatura_equipo || '', games: [], gameIdSet: new Set() };
             }
-            const pts = Number(p.pts ?? 0);
-            const reb = Number(p.reb ?? 0);
-            const ast = Number(p.ast ?? 0);
-            byPlayer[pid].games.push({
-              gameId: String(gameId),
-              fecha: gDate,
-              min: mins,
-              pts,
-              reb,
-              ast,
-              fg3m: Number(p.fg3m ?? 0),
-              pra: pts + reb + ast,
-              pm: Number(p.plus_minus ?? 0)
-            });
+            const pts = Number(p.pts ?? 0), reb = Number(p.reb ?? 0), ast = Number(p.ast ?? 0);
+            byPlayer[pid].games.push({ gameId: String(gameId), fecha: gDate, min: mins, pts, reb, ast, fg3m: Number(p.fg3m ?? 0), pra: pts + reb + ast, pm: Number(p.plus_minus ?? 0) });
+            byPlayer[pid].gameIdSet.add(String(gameId));
           });
         });
 
         allPlayersMap = Object.values(byPlayer).map(pl => {
-          pl.games.sort((a, b) => {
-            if (a.fecha && b.fecha) return b.fecha.localeCompare(a.fecha);
-            return Number(b.gameId) - Number(a.gameId);
-          });
+          pl.games.sort((a, b) => (a.fecha && b.fecha) ? b.fecha.localeCompare(a.fecha) : Number(b.gameId) - Number(a.gameId));
+          pl.avgMin = pl.games.reduce((a, g) => a + g.min, 0) / (pl.games.length || 1);
+          pl.avgPts = pl.games.reduce((a, g) => a + g.pts, 0) / (pl.games.length || 1);
+          pl.avgReb = pl.games.reduce((a, g) => a + g.reb, 0) / (pl.games.length || 1);
+          pl.avgAst = pl.games.reduce((a, g) => a + g.ast, 0) / (pl.games.length || 1);
+          pl.avgPra = pl.games.reduce((a, g) => a + g.pra, 0) / (pl.games.length || 1);
+          pl.avgPm = pl.games.reduce((a, g) => a + g.pm, 0) / (pl.games.length || 1);
           return pl;
         });
 
-        const teamFilter = document.getElementById('propsTeamFilter');
-        if (teamFilter) {
-          const teams = [...new Set(allPlayersMap.map(p => p.team).filter(Boolean))].sort();
-          teamFilter.innerHTML = `<option value="ALL">All Teams</option>` +
-            teams.map(tm => `<option value="${tm}">${tm}</option>`).join('');
+        const teams = [...new Set(allPlayersMap.map(p => p.team).filter(Boolean))].sort();
+        const teamOpts = `<option value="ALL">All Teams</option>` + teams.map(tm => `<option value="${tm}">${tm}</option>`).join('');
+        ['propsTeamFilter', 'hrTeamFilter'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = teamOpts; });
+
+        const boostTeamEl = document.getElementById('boostTeamSelect');
+        if (boostTeamEl) {
+          boostTeamEl.innerHTML = teams.map(tm => `<option value="${tm}">${tm}</option>`).join('');
+          populateBoostPlayers();
         }
-        const hrTeamFilter = document.getElementById('hrTeamFilter');
-        if (hrTeamFilter) {
-          const teams = [...new Set(allPlayersMap.map(p => p.team).filter(Boolean))].sort();
-          hrTeamFilter.innerHTML = `<option value="ALL">All Teams</option>` +
-            teams.map(tm => `<option value="${tm}">${tm}</option>`).join('');
-        }
-        renderHitRateFinder();
 
         renderPlayerPropsLab();
+        renderHitRateFinder();
+        renderInjurySimulator();
       } catch (err) {
         console.error('Error loading stats_jugadores_2026.json:', err);
       }
@@ -1734,31 +1835,15 @@
       const query = (document.getElementById('propsSearchInput')?.value || '').trim().toLowerCase();
       const teamSel = document.getElementById('propsTeamFilter')?.value || 'ALL';
       const winVal = document.getElementById('propsWindowSelect')?.value || 'season';
-
       const rows = allPlayersMap
-        .filter(p => {
-          const okTeam = teamSel === 'ALL' || p.team === teamSel;
-          const okName = !query || p.nombre.toLowerCase().includes(query) || p.team.toLowerCase().includes(query);
-          return okTeam && okName;
-        })
+        .filter(p => (teamSel === 'ALL' || p.team === teamSel) && (!query || p.nombre.toLowerCase().includes(query) || p.team.toLowerCase().includes(query)))
         .map(p => {
           const gList = winVal === 'season' ? p.games : p.games.slice(0, Number(winVal));
           const n = gList.length || 1;
           const avg = (fn) => gList.reduce((acc, g) => acc + fn(g), 0) / n;
-          return {
-            p,
-            gp: gList.length,
-            min: avg(g => g.min),
-            pts: avg(g => g.pts),
-            reb: avg(g => g.reb),
-            ast: avg(g => g.ast),
-            fg3m: avg(g => g.fg3m),
-            pra: avg(g => g.pra),
-            pm: avg(g => g.pm)
-          };
+          return { p, gp: gList.length, min: avg(g => g.min), pts: avg(g => g.pts), reb: avg(g => g.reb), ast: avg(g => g.ast), fg3m: avg(g => g.fg3m), pra: avg(g => g.pra), pm: avg(g => g.pm) };
         })
-        .sort((a, b) => b.pts - a.pts)
-        .slice(0, 120);
+        .sort((a, b) => b.pts - a.pts).slice(0, 120);
 
       tbody.innerHTML = rows.map(r => `
         <tr>
@@ -1775,119 +1860,62 @@
         </tr>
       `).join('');
     };
-
     document.getElementById('propsSearchInput')?.addEventListener('input', renderPlayerPropsLab);
     document.getElementById('propsTeamFilter')?.addEventListener('change', renderPlayerPropsLab);
     document.getElementById('propsWindowSelect')?.addEventListener('change', renderPlayerPropsLab);
-    
-    // PRO #3: Quality & Situational Splits (L20)
+
+    // PRO #3: Quality & Situational Splits
     const calcSplitStats = (games) => {
       if (!games.length) return { gp: 0, record: '0-0', net: null, pts: null };
       let w = 0, l = 0, netSum = 0, ptsSum = 0;
       games.forEach(g => {
-        if (g.resultado === 'W') w++;
-        else if (g.resultado === 'L') l++;
+        if (g.resultado === 'W') w++; else if (g.resultado === 'L') l++;
         netSum += Number(g.avanzadas_estimadas?.net_rtg ?? 0);
         ptsSum += Number(g.puntos_a_favor ?? 0);
       });
-      return {
-        gp: games.length,
-        record: `${w}-${l}`,
-        net: netSum / games.length,
-        pts: ptsSum / games.length
-      };
+      return { gp: games.length, record: `${w}-${l}`, net: netSum / games.length, pts: ptsSum / games.length };
     };
-
     const daysBetween = (dateA, dateB) => {
       if (!dateA || !dateB) return 99;
-      const d1 = new Date(dateA + 'T00:00:00Z');
-      const d2 = new Date(dateB + 'T00:00:00Z');
-      return Math.round(Math.abs(d1 - d2) / (1000 * 60 * 60 * 24));
+      return Math.round(Math.abs(new Date(dateA + 'T00:00:00Z') - new Date(dateB + 'T00:00:00Z')) / 86400000);
     };
-
-    const fmtSplitCell = (s) => {
-      if (!s || !s.gp) return `<span class="muted">0 GP</span>`;
-      return `
-        <div><strong>${s.record}</strong> <span class="${s.net >= 0 ? 'pos' : 'neg'}">(${fmtSigned(s.net)})</span></div>
-        <div class="muted" style="font-size:0.75rem;">${s.pts.toFixed(1)} PTS/G · ${s.gp} GP</div>
-      `;
-    };
+    const fmtSplitCell = (s) => (!s || !s.gp) ? `<span class="muted">0 GP</span>` : `<div><strong>${s.record}</strong> <span class="${s.net >= 0 ? 'pos' : 'neg'}">(${fmtSigned(s.net)})</span></div><div class="muted" style="font-size:0.75rem;">${s.pts.toFixed(1)} PTS/G · ${s.gp} GP</div>`;
 
     const renderSituationalSplits = () => {
-      const tbody = document.getElementById('splitsRows');
-      const thead = document.getElementById('splitsHead');
+      const tbody = document.getElementById('splitsRows'), thead = document.getElementById('splitsHead');
       if (!tbody || !thead || !allTeams.length) return;
-
       const mode = document.getElementById('splitsViewSelect')?.value || 'home_away';
-
-      // Mapa de id_equipo -> pct_victorias para evaluar calidad del rival (.500+)
       const teamWinPct = {};
-      allTeams.forEach(t => {
-        let wp = Number(t.temporada?.pct_victorias ?? 0.5);
-        if (wp > 1) wp = wp / 100;
-        teamWinPct[String(t.id)] = wp;
-      });
-
-      if (mode === 'home_away') {
-        thead.innerHTML = `<tr><th>Team</th><th>Home (L20)</th><th>Road (L20)</th><th>Net Δ (Home - Road)</th></tr>`;
-      } else if (mode === 'rest') {
-        thead.innerHTML = `<tr><th>Team</th><th>Back-to-Back (0 Days Rest)</th><th>Rested (1+ Days)</th><th>Net Δ (Rest - B2B)</th></tr>`;
-      } else {
-        thead.innerHTML = `<tr><th>Team</th><th>vs .500+ Teams</th><th>vs &lt;.500 Teams</th><th>Net Δ (Good - Weak)</th></tr>`;
-      }
+      allTeams.forEach(t => { let wp = Number(t.temporada?.pct_victorias ?? 0.5); if (wp > 1) wp /= 100; teamWinPct[String(t.id)] = wp; });
+      if (mode === 'home_away') thead.innerHTML = `<tr><th>Team</th><th>Home (L20)</th><th>Road (L20)</th><th>Net Δ (Home - Road)</th></tr>`;
+      else if (mode === 'rest') thead.innerHTML = `<tr><th>Team</th><th>Back-to-Back (0 Days Rest)</th><th>Rested (1+ Days)</th><th>Net Δ (Rest - B2B)</th></tr>`;
+      else thead.innerHTML = `<tr><th>Team</th><th>vs .500+ Teams</th><th>vs &lt;.500 Teams</th><th>Net Δ (Good - Weak)</th></tr>`;
 
       const rows = allTeams.map(t => {
         const games = t.ultimos_20_partidos || [];
         let gA = [], gB = [];
-
-        if (mode === 'home_away') {
-          gA = games.filter(g => g.condicion === 'local');
-          gB = games.filter(g => g.condicion !== 'local');
-        } else if (mode === 'rest') {
-          games.forEach((g, idx) => {
-            const prev = games[idx + 1]; // Ordenados del más reciente al más antiguo
-            const diffDays = prev ? daysBetween(g.fecha, prev.fecha) : 99;
-            if (diffDays === 1) gA.push(g);
-            else gB.push(g);
-          });
-        } else {
-          games.forEach(g => {
-            const oppPct = teamWinPct[String(g.rival?.id)] ?? 0.5;
-            if (oppPct >= 0.5) gA.push(g);
-            else gB.push(g);
-          });
-        }
-
-        const sA = calcSplitStats(gA);
-        const sB = calcSplitStats(gB);
-        let delta = null;
-        if (sA.net !== null && sB.net !== null) {
-          delta = mode === 'rest' ? (sB.net - sA.net) : (sA.net - sB.net);
-        }
+        if (mode === 'home_away') { gA = games.filter(g => g.condicion === 'local'); gB = games.filter(g => g.condicion !== 'local'); }
+        else if (mode === 'rest') { games.forEach((g, idx) => { const prev = games[idx + 1]; if (prev && daysBetween(g.fecha, prev.fecha) === 1) gA.push(g); else gB.push(g); }); }
+        else { games.forEach(g => { if ((teamWinPct[String(g.rival?.id)] ?? 0.5) >= 0.5) gA.push(g); else gB.push(g); }); }
+        const sA = calcSplitStats(gA), sB = calcSplitStats(gB);
+        const delta = (sA.net !== null && sB.net !== null) ? (mode === 'rest' ? sB.net - sA.net : sA.net - sB.net) : null;
         return { t, sA, sB, delta };
       }).sort((a, b) => (b.delta ?? -99) - (a.delta ?? -99));
 
       tbody.innerHTML = rows.map(r => `
         <tr>
-          <td>
-            <div class="team-cell">
-              <span class="abbr">${r.t.abreviatura}</span>
-              <span>${r.t.nombre}</span>
-            </div>
-          </td>
-          <td>${fmtSplitCell(r.sA)}</td>
-          <td>${fmtSplitCell(r.sB)}</td>
+          <td><div class="team-cell"><span class="abbr">${r.t.abreviatura}</span><span>${r.t.nombre}</span></div></td>
+          <td>${fmtSplitCell(r.sA)}</td><td>${fmtSplitCell(r.sB)}</td>
           <td class="${r.delta === null ? 'muted' : (r.delta >= 0 ? 'pos' : 'neg')}">${r.delta === null ? '-' : fmtSigned(r.delta)}</td>
         </tr>
       `).join('');
     };
-
     document.getElementById('splitsViewSelect')?.addEventListener('change', renderSituationalSplits);
-    // PRO #4 (JOYA): Prop Hit-Rate Finder
+
+    // PRO #4: Prop Hit-Rate Finder
     const renderHitRateFinder = () => {
       const tbody = document.getElementById('hitRateRows');
       if (!tbody || !allPlayersMap.length) return;
-
       const query = (document.getElementById('hrSearchInput')?.value || '').trim().toLowerCase();
       const teamSel = document.getElementById('hrTeamFilter')?.value || 'ALL';
       const statKey = document.getElementById('hrStatSelect')?.value || 'pts';
@@ -1897,11 +1925,7 @@
       const manualLine = hasManualLine ? Number(manualLineRaw) : null;
 
       const rows = allPlayersMap
-        .filter(p => {
-          const okTeam = teamSel === 'ALL' || p.team === teamSel;
-          const okName = !query || p.nombre.toLowerCase().includes(query) || p.team.toLowerCase().includes(query);
-          return okTeam && okName && p.games.length >= 3;
-        })
+        .filter(p => (teamSel === 'ALL' || p.team === teamSel) && (!query || p.nombre.toLowerCase().includes(query) || p.team.toLowerCase().includes(query)) && p.games.length >= 3)
         .map(p => {
           const gList = winVal === 'season' ? p.games : p.games.slice(0, Number(winVal));
           const sznAvg = p.games.reduce((a, g) => a + Number(g[statKey] ?? 0), 0) / (p.games.length || 1);
@@ -1910,16 +1934,13 @@
           const hits = gList.filter(g => Number(g[statKey] ?? 0) > line).length;
           const hitRate = (hits / (gList.length || 1)) * 100;
           const edge = winAvg - line;
-
           const l5Html = p.games.slice(0, 5).map(g => {
             const over = Number(g[statKey] ?? 0) > line;
             return `<span class="tag-pill ${over ? 'tag-hot' : 'tag-cold'}" style="padding:1px 5px;margin:0 1px;">${over ? 'O' : 'U'}</span>`;
           }).join('');
-
           return { p, line, winAvg, edge, hits, total: gList.length, hitRate, l5Html };
         })
-        .sort((a, b) => (b.hitRate - a.hitRate) || (b.edge - a.edge))
-        .slice(0, 120);
+        .sort((a, b) => (b.hitRate - a.hitRate) || (b.edge - a.edge)).slice(0, 120);
 
       tbody.innerHTML = rows.map(r => {
         const badgeCls = r.hitRate >= 70 ? 'tag-hot' : r.hitRate <= 35 ? 'tag-cold' : 'tag-neutral';
@@ -1937,14 +1958,292 @@
         `;
       }).join('');
     };
+    ['hrSearchInput', 'hrLineInput'].forEach(id => document.getElementById(id)?.addEventListener('input', renderHitRateFinder));
+    ['hrTeamFilter', 'hrStatSelect', 'hrWindowSelect'].forEach(id => document.getElementById(id)?.addEventListener('change', renderHitRateFinder));
 
-    ['hrSearchInput', 'hrLineInput'].forEach(id => {
-      document.getElementById(id)?.addEventListener('input', renderHitRateFinder);
-    });
-    ['hrTeamFilter', 'hrStatSelect', 'hrWindowSelect'].forEach(id => {
-      document.getElementById(id)?.addEventListener('change', renderHitRateFinder);
+    // SHARP #1: Injury / Lineup Impact Simulator
+    const calcPlayerImpact = (p) => {
+      // Estimación calibrada de impacto en puntos por juego al ausentarse (suavizada para reemplazo de banca)
+      const val = (p.avgPts * 0.22) + (p.avgAst * 0.25) + (p.avgReb * 0.12) + Math.max(-2.5, Math.min(2.5, p.avgPm * 0.22));
+      return Math.max(0.4, Math.min(7.5, val * 0.72));
+    };
+
+    const getInjuryProjection = () => {
+      const home = allTeams.find(t => String(t.id) === String(document.getElementById("injHomeSelect")?.value));
+      const away = allTeams.find(t => String(t.id) === String(document.getElementById("injAwaySelect")?.value));
+      if (!home || !away || !allTeams.length) return null;
+
+      const hca = Number(document.getElementById("injHcaSelect")?.value ?? 2.5);
+      const leagueAvgOrtg = allTeams.reduce((a, t) => a + Number(t.temporada?.avanzadas?.ortg ?? 112), 0) / allTeams.length;
+      const stH = getTeamModelStats(home, 'season'), stA = getTeamModelStats(away, 'season');
+      const projPace = (stH.pace + stA.pace) / 2;
+      const baseHomePts = (((stH.ortg + stA.drtg) - leagueAvgOrtg) * projPace / 100) + (hca / 2);
+      const baseAwayPts = (((stA.ortg + stH.drtg) - leagueAvgOrtg) * projPace / 100) - (hca / 2);
+
+      const hPlayers = allPlayersMap.filter(p => p.team === home.abreviatura).sort((a, b) => b.avgMin - a.avgMin).slice(0, 10);
+      const aPlayers = allPlayersMap.filter(p => p.team === away.abreviatura).sort((a, b) => b.avgMin - a.avgMin).slice(0, 10);
+
+      let homeDrop = 0, awayDrop = 0;
+      hPlayers.forEach(p => { if (outPlayerIds.has(p.player_id)) homeDrop += calcPlayerImpact(p); });
+      aPlayers.forEach(p => { if (outPlayerIds.has(p.player_id)) awayDrop += calcPlayerImpact(p); });
+
+      const adjHomePts = baseHomePts - homeDrop;
+      const adjAwayPts = baseAwayPts - awayDrop;
+      return {
+        home, away, hPlayers, aPlayers, homeDrop, awayDrop,
+        baseHomePts, baseAwayPts, baseSpread: baseAwayPts - baseHomePts, baseTotal: baseHomePts + baseAwayPts,
+        adjHomePts, adjAwayPts, adjSpread: adjAwayPts - adjHomePts, adjTotal: adjHomePts + adjAwayPts
+      };
+    };
+
+    const renderInjurySimulator = () => {
+      const proj = getInjuryProjection();
+      if (!proj) return;
+      const fmtSp = (sp) => sp < -0.1 ? `${proj.home.abreviatura} ${sp.toFixed(1)}` : sp > 0.1 ? `${proj.away.abreviatura} -${sp.toFixed(1)}` : 'PK';
+
+      document.getElementById('injurySummary').innerHTML = `
+        <div class="proj-summary-grid">
+          <div class="proj-card"><div class="p-label">Baseline (Healthy)</div><div class="p-value" style="font-size:1.2rem;">${fmtSp(proj.baseSpread)}</div><div class="p-sub">Total: ${proj.baseTotal.toFixed(1)} · ${proj.baseHomePts.toFixed(1)}–${proj.baseAwayPts.toFixed(1)}</div></div>
+          <div class="proj-card sharp-hl"><div class="p-label">Adjusted Spread</div><div class="p-value">${fmtSp(proj.adjSpread)}</div><div class="p-sub">Shift: ${fmtSigned(proj.adjSpread - proj.baseSpread)} pts</div></div>
+          <div class="proj-card sharp-hl"><div class="p-label">Adjusted Total (O/U)</div><div class="p-value">${proj.adjTotal.toFixed(1)}</div><div class="p-sub">Shift: ${fmtSigned(proj.adjTotal - proj.baseTotal)} pts</div></div>
+          <div class="proj-card"><div class="p-label">Adjusted Score</div><div class="p-value" style="font-size:1.25rem;">${proj.adjHomePts.toFixed(1)} – ${proj.adjAwayPts.toFixed(1)}</div><div class="p-sub">${proj.home.abreviatura} (-${proj.homeDrop.toFixed(1)}) vs ${proj.away.abreviatura} (-${proj.awayDrop.toFixed(1)})</div></div>
+        </div>
+      `;
+
+      const renderCol = (team, list, drop) => `
+        <div class="injury-col">
+          <h4><span>${team.nombre} (${team.abreviatura})</span><span class="neg">-${drop.toFixed(1)} pts</span></h4>
+          ${list.map(p => {
+            const out = outPlayerIds.has(p.player_id);
+            const imp = calcPlayerImpact(p);
+            return `
+              <label class="inj-player ${out ? 'is-out' : ''}">
+                <span class="inj-left">
+                  <input type="checkbox" class="inj-cb" data-pid="${p.player_id}" ${out ? 'checked' : ''} />
+                  <span><strong>${p.nombre}</strong> <span class="muted" style="font-size:0.74rem;">${p.avgMin.toFixed(0)}m · ${p.avgPts.toFixed(1)}p</span></span>
+                </span>
+                <span class="${out ? 'neg' : 'muted'}" style="font-weight:700;font-size:0.78rem;">-${imp.toFixed(1)}</span>
+              </label>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      document.getElementById('injuryCheckboxes').innerHTML = renderCol(proj.home, proj.hPlayers, proj.homeDrop) + renderCol(proj.away, proj.aPlayers, proj.awayDrop);
+      document.querySelectorAll('.inj-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) outPlayerIds.add(cb.dataset.pid);
+          else outPlayerIds.delete(cb.dataset.pid);
+          renderInjurySimulator();
+        });
+      });
+    };
+
+    ["injHomeSelect", "injAwaySelect", "injHcaSelect"].forEach(id => document.getElementById(id)?.addEventListener("change", renderInjurySimulator));
+    document.getElementById('injResetBtn')?.addEventListener('click', () => { outPlayerIds.clear(); renderInjurySimulator(); });
+
+    // SHARP #2: Monte Carlo (10,000 runs) & EV / Kelly Calculator
+    const randNormal = () => {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    };
+    const americanToImplied = (odds) => odds < 0 ? (-odds) / (-odds + 100) : 100 / (odds + 100);
+    const americanToDecimal = (odds) => odds < 0 ? 1 + (100 / -odds) : 1 + (odds / 100);
+
+    const runMonteCarlo = () => {
+      const proj = getInjuryProjection();
+      const box = document.getElementById('mcResults');
+      if (!proj || !box) return;
+
+      const market = document.getElementById('mcMarketSelect')?.value || 'spread';
+      const line = Number(document.getElementById('mcLineInput')?.value ?? -3.5);
+      const odds = Number(document.getElementById('mcOddsInput')?.value ?? -110);
+
+      const sdH = Math.max(7, getMarginVolatility(proj.home).stdDev || 11.5);
+      const sdA = Math.max(7, getMarginVolatility(proj.away).stdDev || 11.5);
+      const sdMargin = (sdH + sdA) / 2;
+      const sdTotal = sdMargin * 1.15;
+
+      const N = 10000;
+      let homeWins = 0, covers = 0;
+      const expMargin = proj.adjHomePts - proj.adjAwayPts;
+      const expTotal = proj.adjTotal;
+
+      for (let i = 0; i < N; i++) {
+        const simMargin = expMargin + randNormal() * sdMargin;
+        const simTotal = expTotal + randNormal() * sdTotal;
+        if (simMargin > 0) homeWins++;
+        if (market === 'spread' && (simMargin + line) > 0) covers++;
+        else if (market === 'total_over' && simTotal > line) covers++;
+        else if (market === 'total_under' && simTotal < line) covers++;
+      }
+
+      const winProb = (homeWins / N) * 100;
+      const coverProb = covers / N;
+      const impliedProb = americanToImplied(odds);
+      const decOdds = americanToDecimal(odds);
+      const edgePct = (coverProb - impliedProb) * 100;
+      const evPct = ((coverProb * (decOdds - 1)) - (1 - coverProb)) * 100;
+      const b = decOdds - 1;
+      const kellyFull = Math.max(0, (b * coverProb - (1 - coverProb)) / b);
+      const kellyQuarter = (kellyFull * 0.25) * 100;
+
+      box.innerHTML = `
+        <div class="proj-summary-grid">
+          <div class="proj-card"><div class="p-label">Win Prob (${proj.home.abreviatura})</div><div class="p-value">${winProb.toFixed(1)}%</div><div class="p-sub">${proj.away.abreviatura}: ${(100 - winProb).toFixed(1)}%</div></div>
+          <div class="proj-card sharp-hl"><div class="p-label">Cover / Hit Prob</div><div class="p-value">${(coverProb * 100).toFixed(1)}%</div><div class="p-sub">Book Implied: ${(impliedProb * 100).toFixed(1)}%</div></div>
+          <div class="proj-card"><div class="p-label">Model Edge / EV</div><div class="p-value ${evPct >= 0 ? 'pos' : 'neg'}">${fmtSigned(evPct)}% EV</div><div class="p-sub">Edge: ${fmtSigned(edgePct)}%</div></div>
+          <div class="proj-card"><div class="p-label">¼ Kelly Stake</div><div class="p-value">${kellyQuarter.toFixed(2)}%</div><div class="p-sub">${evPct > 0 ? 'Suggested bankroll unit' : 'No edge — Pass'}</div></div>
+        </div>
+      `;
+    };
+    document.getElementById('mcRunBtn')?.addEventListener('click', runMonteCarlo);
+
+    // SHARP #3: Teammate Injury Boost (Without X)
+    const populateBoostPlayers = () => {
+      const tm = document.getElementById('boostTeamSelect')?.value;
+      const pSel = document.getElementById('boostPlayerSelect');
+      if (!tm || !pSel) return;
+      const list = allPlayersMap.filter(p => p.team === tm).sort((a, b) => b.avgMin - a.avgMin).slice(0, 12);
+      pSel.innerHTML = list.map(p => `<option value="${p.player_id}">${p.nombre} (${p.avgPts.toFixed(1)} PTS)</option>`).join('');
+      renderTeammateBoost();
+    };
+
+    const renderTeammateBoost = () => {
+      const tm = document.getElementById('boostTeamSelect')?.value;
+      const starId = document.getElementById('boostPlayerSelect')?.value;
+      const tbody = document.getElementById('boostRows');
+      const info = document.getElementById('boostSampleInfo');
+      if (!tm || !starId || !tbody) return;
+
+      const star = allPlayersMap.find(p => p.player_id === starId);
+      if (!star) return;
+      const teamPlayers = allPlayersMap.filter(p => p.team === tm && p.player_id !== starId).sort((a, b) => b.avgMin - a.avgMin).slice(0, 12);
+      const teamGameIds = new Set();
+      teamPlayers.forEach(p => p.games.forEach(g => teamGameIds.add(g.gameId)));
+      let outGamesCount = 0;
+      teamGameIds.forEach(gid => { if (!star.gameIdSet.has(gid)) outGamesCount++; });
+      info.textContent = `Logged sample: ${star.games.length} games WITH · ${outGamesCount} games WITHOUT ${star.nombre}`;
+
+      const rows = teamPlayers.map(p => {
+        const gWith = p.games.filter(g => star.gameIdSet.has(g.gameId));
+        const gWithout = p.games.filter(g => !star.gameIdSet.has(g.gameId));
+        const avgObj = (arr) => {
+          if (!arr.length) return null;
+          const n = arr.length;
+          return {
+            pts: arr.reduce((a, g) => a + g.pts, 0) / n,
+            reb: arr.reduce((a, g) => a + g.reb, 0) / n,
+            ast: arr.reduce((a, g) => a + g.ast, 0) / n,
+            pra: arr.reduce((a, g) => a + g.pra, 0) / n
+          };
+        };
+        const w = avgObj(gWith), wo = avgObj(gWithout);
+        return { p, w, wo, dPts: (w && wo) ? wo.pts - w.pts : null, dReb: (w && wo) ? wo.reb - w.reb : null, dAst: (w && wo) ? wo.ast - w.ast : null, dPra: (w && wo) ? wo.pra - w.pra : null };
+      }).sort((a, b) => (b.dPra ?? -99) - (a.dPra ?? -99));
+
+      const fmtLine = (o) => o ? `${o.pts.toFixed(1)} / ${o.reb.toFixed(1)} / ${o.ast.toFixed(1)} / <strong>${o.pra.toFixed(1)}</strong>` : `<span class="muted">No games</span>`;
+      const fmtD = (d) => d === null ? `<span class="muted">-</span>` : `<span class="${d >= 0 ? 'pos' : 'neg'}">${fmtSigned(d)}</span>`;
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.p.nombre}</strong></td>
+          <td>${fmtLine(r.w)}</td>
+          <td>${fmtLine(r.wo)}</td>
+          <td>${fmtD(r.dPts)}</td>
+          <td>${fmtD(r.dReb)}</td>
+          <td>${fmtD(r.dAst)}</td>
+          <td>${fmtD(r.dPra)}</td>
+        </tr>
+      `).join('');
+    };
+    document.getElementById('boostTeamSelect')?.addEventListener('change', populateBoostPlayers);
+    document.getElementById('boostPlayerSelect')?.addEventListener('change', renderTeammateBoost);
+
+    // SHARP #4: Custom Weight Model Builder
+    const renderCustomModel = () => {
+      const home = allTeams.find(t => String(t.id) === String(document.getElementById('cmHomeSelect')?.value));
+      const away = allTeams.find(t => String(t.id) === String(document.getElementById('cmAwaySelect')?.value));
+      if (!home || !away || !allTeams.length) return;
+
+      const ws = Number(document.getElementById('wSzn')?.value ?? 40);
+      const w20 = Number(document.getElementById('w20')?.value ?? 30);
+      const w10 = Number(document.getElementById('w10')?.value ?? 20);
+      const w5 = Number(document.getElementById('w5')?.value ?? 10);
+      const hca = Number(document.getElementById('wHca')?.value ?? 2.5);
+      const sumW = (ws + w20 + w10 + w5) || 1;
+
+      document.getElementById('wSznVal').textContent = `${Math.round((ws / sumW) * 100)}%`;
+      document.getElementById('w20Val').textContent = `${Math.round((w20 / sumW) * 100)}%`;
+      document.getElementById('w10Val').textContent = `${Math.round((w10 / sumW) * 100)}%`;
+      document.getElementById('w5Val').textContent = `${Math.round((w5 / sumW) * 100)}%`;
+      document.getElementById('wHcaVal').textContent = `+${hca.toFixed(1)}`;
+
+      const blend = (team) => {
+        const s = getTeamModelStats(team, 'season'), l20 = getTeamModelStats(team, '20'), l10 = getTeamModelStats(team, '10'), l5 = getTeamModelStats(team, '5');
+        return {
+          ortg: (s.ortg * ws + l20.ortg * w20 + l10.ortg * w10 + l5.ortg * w5) / sumW,
+          drtg: (s.drtg * ws + l20.drtg * w20 + l10.drtg * w10 + l5.drtg * w5) / sumW,
+          pace: (s.pace * ws + l20.pace * w20 + l10.pace * w10 + l5.pace * w5) / sumW
+        };
+      };
+
+      const leagueAvgOrtg = allTeams.reduce((a, t) => a + Number(t.temporada?.avanzadas?.ortg ?? 112), 0) / allTeams.length;
+      const bH = blend(home), bA = blend(away);
+      const pace = (bH.pace + bA.pace) / 2;
+      const hPts = (((bH.ortg + bA.drtg) - leagueAvgOrtg) * pace / 100) + (hca / 2);
+      const aPts = (((bA.ortg + bH.drtg) - leagueAvgOrtg) * pace / 100) - (hca / 2);
+      const sp = aPts - hPts;
+      const spLabel = sp < -0.1 ? `${home.abreviatura} ${sp.toFixed(1)}` : sp > 0.1 ? `${away.abreviatura} -${sp.toFixed(1)}` : 'PK';
+
+      document.getElementById('customModelResults').innerHTML = `
+        <div class="proj-summary-grid">
+          <div class="proj-card"><div class="p-label">Custom Score</div><div class="p-value">${hPts.toFixed(1)} – ${aPts.toFixed(1)}</div><div class="p-sub">${home.abreviatura} vs ${away.abreviatura}</div></div>
+          <div class="proj-card sharp-hl"><div class="p-label">Custom Fair Spread</div><div class="p-value">${spLabel}</div><div class="p-sub">Includes +${hca.toFixed(1)} HCA</div></div>
+          <div class="proj-card"><div class="p-label">Custom Total</div><div class="p-value">${(hPts + aPts).toFixed(1)}</div><div class="p-sub">Blended Pace: ${pace.toFixed(1)}</div></div>
+        </div>
+      `;
+    };
+    ['wSzn', 'w20', 'w10', 'w5', 'wHca'].forEach(id => document.getElementById(id)?.addEventListener('input', renderCustomModel));
+    ['cmHomeSelect', 'cmAwaySelect'].forEach(id => document.getElementById(id)?.addEventListener('change', renderCustomModel));
+    document.getElementById('cmResetBtn')?.addEventListener('click', () => {
+      document.getElementById('wSzn').value = 40;
+      document.getElementById('w20').value = 30;
+      document.getElementById('w10').value = 20;
+      document.getElementById('w5').value = 10;
+      document.getElementById('wHca').value = 2.5;
+      renderCustomModel();
     });
 
+    // SHARP #5: CSV Export Lab
+    const downloadCsv = (filename, headers, rows) => {
+      const csv = [headers.join(','), ...rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    };
+    document.getElementById('expTeamsBtn')?.addEventListener('click', () => {
+      downloadCsv('skew_teams_efficiency.csv', ['Team', 'Abbr', 'W', 'L', 'ORtg', 'DRtg', 'NetRtg', 'Pace', 'PTS/G', 'OPP/G', 'L20_Net'],
+        allTeams.map(t => [t.nombre, t.abreviatura, t.temporada?.ganados, t.temporada?.perdidos, t.temporada?.avanzadas?.ortg, t.temporada?.avanzadas?.drtg, t.temporada?.avanzadas?.net_rtg, t.temporada?.avanzadas?.pace, t.temporada?.pts_favor_prom, t.temporada?.pts_contra_prom, t.ultimos_20_resumen?.net_rtg]));
+    });
+    document.getElementById('expQuartersBtn')?.addEventListener('click', () => {
+      downloadCsv('skew_quarter_splits.csv', ['Team', 'Q1_PTS', 'Q2_PTS', '1H_PTS', 'Q3_PTS', 'Q4_PTS', '2H_PTS'],
+        allTeams.map(t => { const pc = t.temporada?.promedios_por_cuarto || {}; return [t.abreviatura, pc.q1?.pts_favor_prom, pc.q2?.pts_favor_prom, pc.h1?.pts_favor_prom, pc.q3?.pts_favor_prom, pc.q4?.pts_favor_prom, pc.h2?.pts_favor_prom]; }));
+    });
+    document.getElementById('expPlayersBtn')?.addEventListener('click', () => {
+      downloadCsv('skew_player_props.csv', ['Player', 'Team', 'GP', 'MIN', 'PTS', 'REB', 'AST', 'PRA', 'PlusMinus'],
+        allPlayersMap.map(p => [p.nombre, p.team, p.games.length, p.avgMin.toFixed(1), p.avgPts.toFixed(1), p.avgReb.toFixed(1), p.avgAst.toFixed(1), p.avgPra.toFixed(1), p.avgPm.toFixed(1)]));
+    });
+    document.getElementById('expSplitsBtn')?.addEventListener('click', () => {
+      downloadCsv('skew_situational_splits.csv', ['Team', 'Home_L20', 'Home_Net', 'Road_L20', 'Road_Net'],
+        allTeams.map(t => { const s = getHomeAwaySplits(t); return [t.abreviatura, s.home.record, s.home.net.toFixed(1), s.away.record, s.away.net.toFixed(1)]; }));
+    });
+
+    // Core Tabs
     document.querySelectorAll('.core-tab-btn[data-core-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.core-tab-btn[data-core-tab]').forEach(b => b.classList.remove('active'));
@@ -1968,10 +2267,7 @@
       if (!games.length) return "-";
       const firstRes = games[0].resultado;
       let count = 0;
-      for (const g of games) {
-        if (g.resultado === firstRes) count++;
-        else break;
-      }
+      for (const g of games) { if (g.resultado === firstRes) count++; else break; }
       return `${firstRes}${count}`;
     };
 
@@ -1980,17 +2276,10 @@
       const calc = (list) => {
         if (!list.length) return { record: "0-0", net: 0, gp: 0 };
         let w = 0, l = 0, netSum = 0;
-        list.forEach(g => {
-          if (g.resultado === "W") w++;
-          else if (g.resultado === "L") l++;
-          netSum += Number(g.avanzadas_estimadas?.net_rtg ?? 0);
-        });
+        list.forEach(g => { if (g.resultado === "W") w++; else if (g.resultado === "L") l++; netSum += Number(g.avanzadas_estimadas?.net_rtg ?? 0); });
         return { record: `${w}-${l}`, net: netSum / list.length, gp: list.length };
       };
-      return {
-        home: calc(games.filter(g => g.condicion === "local")),
-        away: calc(games.filter(g => g.condicion !== "local"))
-      };
+      return { home: calc(games.filter(g => g.condicion === "local")), away: calc(games.filter(g => g.condicion !== "local")) };
     };
 
     const getMarginVolatility = (team) => {
@@ -2010,79 +2299,40 @@
       const bestDef = [...allTeams].sort((a, b) => (a.temporada?.avanzadas?.drtg ?? 999) - (b.temporada?.avanzadas?.drtg ?? 999))[0];
       const fastest = [...allTeams].sort((a, b) => (b.temporada?.avanzadas?.pace ?? 0) - (a.temporada?.avanzadas?.pace ?? 0))[0];
       const hottestL20 = [...allTeams].sort((a, b) => (b.ultimos_20_resumen?.net_rtg ?? -99) - (a.ultimos_20_resumen?.net_rtg ?? -99))[0];
-      const surging = [...allTeams].sort((a, b) => {
-        const diffA = (a.ultimos_20_resumen?.net_rtg ?? 0) - (a.temporada?.avanzadas?.net_rtg ?? 0);
-        const diffB = (b.ultimos_20_resumen?.net_rtg ?? 0) - (b.temporada?.avanzadas?.net_rtg ?? 0);
-        return diffB - diffA;
-      })[0];
+      const surging = [...allTeams].sort((a, b) => ((b.ultimos_20_resumen?.net_rtg ?? 0) - (b.temporada?.avanzadas?.net_rtg ?? 0)) - ((a.ultimos_20_resumen?.net_rtg ?? 0) - (a.temporada?.avanzadas?.net_rtg ?? 0)))[0];
       const surgeDiff = (surging.ultimos_20_resumen?.net_rtg ?? 0) - (surging.temporada?.avanzadas?.net_rtg ?? 0);
 
       document.getElementById("signalsGrid").innerHTML = `
-        <div class="signal-card">
-          <div class="s-label">Top Offense (ORtg)</div>
-          <div class="s-team"><span>${bestOff.abreviatura}</span><span class="s-val pos">${(bestOff.temporada?.avanzadas?.ortg ?? 0).toFixed(1)}</span></div>
-        </div>
-        <div class="signal-card">
-          <div class="s-label">Top Defense (DRtg)</div>
-          <div class="s-team"><span>${bestDef.abreviatura}</span><span class="s-val pos">${(bestDef.temporada?.avanzadas?.drtg ?? 0).toFixed(1)}</span></div>
-        </div>
-        <div class="signal-card">
-          <div class="s-label">Fastest Pace</div>
-          <div class="s-team"><span>${fastest.abreviatura}</span><span class="s-val">${(fastest.temporada?.avanzadas?.pace ?? 0).toFixed(1)}</span></div>
-        </div>
-        <div class="signal-card">
-          <div class="s-label">Hottest Form (L20)</div>
-          <div class="s-team"><span>${hottestL20.abreviatura}</span><span class="s-val pos">${fmtSigned(hottestL20.ultimos_20_resumen?.net_rtg)}</span></div>
-        </div>
-        <div class="signal-card">
-          <div class="s-label">Biggest Surge (vs Season)</div>
-          <div class="s-team"><span>${surging.abreviatura}</span><span class="s-val pos">▲ ${fmtSigned(surgeDiff)}</span></div>
-        </div>
+        <div class="signal-card"><div class="s-label">Top Offense (ORtg)</div><div class="s-team"><span>${bestOff.abreviatura}</span><span class="s-val pos">${(bestOff.temporada?.avanzadas?.ortg ?? 0).toFixed(1)}</span></div></div>
+        <div class="signal-card"><div class="s-label">Top Defense (DRtg)</div><div class="s-team"><span>${bestDef.abreviatura}</span><span class="s-val pos">${(bestDef.temporada?.avanzadas?.drtg ?? 0).toFixed(1)}</span></div></div>
+        <div class="signal-card"><div class="s-label">Fastest Pace</div><div class="s-team"><span>${fastest.abreviatura}</span><span class="s-val">${(fastest.temporada?.avanzadas?.pace ?? 0).toFixed(1)}</span></div></div>
+        <div class="signal-card"><div class="s-label">Hottest Form (L20)</div><div class="s-team"><span>${hottestL20.abreviatura}</span><span class="s-val pos">${fmtSigned(hottestL20.ultimos_20_resumen?.net_rtg)}</span></div></div>
+        <div class="signal-card"><div class="s-label">Biggest Surge (vs Season)</div><div class="s-team"><span>${surging.abreviatura}</span><span class="s-val pos">▲ ${fmtSigned(surgeDiff)}</span></div></div>
       `;
     };
 
     const populateMatchupSelects = () => {
       const sortedByName = [...allTeams].sort((a, b) => (a.nombre || "").localeCompare(b.nombre || ""));
-      const selA = document.getElementById("teamASelect");
-      const selB = document.getElementById("teamBSelect");
+      const selA = document.getElementById("teamASelect"), selB = document.getElementById("teamBSelect");
       selA.innerHTML = sortedByName.map(t => `<option value="${t.id}">${t.nombre} (${t.abreviatura})</option>`).join("");
       selB.innerHTML = sortedByName.map(t => `<option value="${t.id}">${t.nombre} (${t.abreviatura})</option>`).join("");
-      if (sortedByName.length >= 2) {
-        selA.value = sortedByName[0].id;
-        selB.value = sortedByName[1].id;
-      }
+      if (sortedByName.length >= 2) { selA.value = sortedByName[0].id; selB.value = sortedByName[1].id; }
       renderMatchup();
     };
 
     const findCommonGamesNote = (teamA, teamB) => {
-      const gamesA = teamA.ultimos_20_partidos || [];
-      const common = gamesA.filter(g => String(g.rival?.id) === String(teamB.id));
-      if (!common.length) {
-        return `No direct meetings found in the logged last-20-game window for ${teamA.abreviatura} vs ${teamB.abreviatura}.`;
-      }
-      return `Logged meetings in L20 sample: ` + common.map(g => {
-        const mark = g.condicion === "local" ? "vs" : "@";
-        return `${g.fecha}: ${teamA.abreviatura} ${mark} ${teamB.abreviatura} (${g.resultado} ${g.puntos_a_favor}-${g.puntos_en_contra})`;
-      }).join(" · ");
+      const common = (teamA.ultimos_20_partidos || []).filter(g => String(g.rival?.id) === String(teamB.id));
+      if (!common.length) return `No direct meetings found in the logged last-20-game window for ${teamA.abreviatura} vs ${teamB.abreviatura}.`;
+      return `Logged meetings in L20 sample: ` + common.map(g => `${g.fecha}: ${teamA.abreviatura} ${g.condicion === "local" ? "vs" : "@"} ${teamB.abreviatura} (${g.resultado} ${g.puntos_a_favor}-${g.puntos_en_contra})`).join(" · ");
     };
 
     const renderTeamSideHtml = (team) => {
-      const s = team.temporada || {};
-      const adv = s.avanzadas || {};
-      const l20 = team.ultimos_20_resumen || {};
-      const streak = getStreakText(team);
-      const splits = getHomeAwaySplits(team);
-      const vol = getMarginVolatility(team);
-      const volBadge = vol.isVolatile
-        ? `<span class="badge-volatile">σ ${vol.stdDev.toFixed(1)} · ${vol.label}</span>`
-        : `<span class="badge-steady">σ ${vol.stdDev.toFixed(1)} · ${vol.label}</span>`;
-
+      const s = team.temporada || {}, adv = s.avanzadas || {}, l20 = team.ultimos_20_resumen || {};
+      const streak = getStreakText(team), splits = getHomeAwaySplits(team), vol = getMarginVolatility(team);
+      const volBadge = vol.isVolatile ? `<span class="badge-volatile">σ ${vol.stdDev.toFixed(1)} · ${vol.label}</span>` : `<span class="badge-steady">σ ${vol.stdDev.toFixed(1)} · ${vol.label}</span>`;
       return `
         <div class="team-panel">
-          <div class="team-panel-head">
-            <div class="team-panel-name">${team.nombre} <span class="muted">(${team.abreviatura})</span></div>
-            <div class="team-panel-rec">${s.ganados ?? 0}-${s.perdidos ?? 0}</div>
-          </div>
+          <div class="team-panel-head"><div class="team-panel-name">${team.nombre} <span class="muted">(${team.abreviatura})</span></div><div class="team-panel-rec">${s.ganados ?? 0}-${s.perdidos ?? 0}</div></div>
           <div class="metric-row"><span class="k">Season NetRtg</span><span class="v ${(adv.net_rtg ?? 0) >= 0 ? "pos" : "neg"}">${fmtSigned(adv.net_rtg)}</span></div>
           <div class="metric-row"><span class="k">ORtg / DRtg</span><span class="v">${(adv.ortg ?? 0).toFixed(1)} / ${(adv.drtg ?? 0).toFixed(1)}</span></div>
           <div class="metric-row"><span class="k">Pace</span><span class="v">${(adv.pace ?? 0).toFixed(1)}</span></div>
@@ -2096,24 +2346,14 @@
     };
 
     const renderMatchup = () => {
-      const idA = document.getElementById("teamASelect").value;
-      const idB = document.getElementById("teamBSelect").value;
-      const teamA = allTeams.find(t => String(t.id) === String(idA));
-      const teamB = allTeams.find(t => String(t.id) === String(idB));
+      const teamA = allTeams.find(t => String(t.id) === String(document.getElementById("teamASelect").value));
+      const teamB = allTeams.find(t => String(t.id) === String(document.getElementById("teamBSelect").value));
       if (!teamA || !teamB) return;
-
-      const advA = teamA.temporada?.avanzadas || {};
-      const advB = teamB.temporada?.avanzadas || {};
-      const l20A = teamA.ultimos_20_resumen || {};
-      const l20B = teamB.ultimos_20_resumen || {};
-      const netDiff = (advA.net_rtg ?? 0) - (advB.net_rtg ?? 0);
-      const l20NetDiff = (l20A.net_rtg ?? 0) - (l20B.net_rtg ?? 0);
-      const avgPace = (((advA.pace ?? 0) + (advB.pace ?? 0)) / 2).toFixed(1);
-      const paceDiff = Math.abs((advA.pace ?? 0) - (advB.pace ?? 0)).toFixed(1);
-      const leaderText =
-        netDiff > 0.2 ? `${teamA.abreviatura} (+${netDiff.toFixed(1)} NetRtg)` :
-        netDiff < -0.2 ? `${teamB.abreviatura} (+${Math.abs(netDiff).toFixed(1)} NetRtg)` :
-        "Even matchup";
+      const advA = teamA.temporada?.avanzadas || {}, advB = teamB.temporada?.avanzadas || {};
+      const l20A = teamA.ultimos_20_resumen || {}, l20B = teamB.ultimos_20_resumen || {};
+      const netDiff = (advA.net_rtg ?? 0) - (advB.net_rtg ?? 0), l20NetDiff = (l20A.net_rtg ?? 0) - (l20B.net_rtg ?? 0);
+      const avgPace = (((advA.pace ?? 0) + (advB.pace ?? 0)) / 2).toFixed(1), paceDiff = Math.abs((advA.pace ?? 0) - (advB.pace ?? 0)).toFixed(1);
+      const leaderText = netDiff > 0.2 ? `${teamA.abreviatura} (+${netDiff.toFixed(1)} NetRtg)` : netDiff < -0.2 ? `${teamB.abreviatura} (+${Math.abs(netDiff).toFixed(1)} NetRtg)` : "Even matchup";
 
       document.getElementById("matchupGrid").innerHTML = `
         ${renderTeamSideHtml(teamA)}
@@ -2133,72 +2373,41 @@
 
     const renderTable = () => {
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      let filtered = allTeams.filter(t => {
-        const matchConf = currentConf === "ALL" || (t.conferencia || "") === currentConf;
-        const matchText =
-          !query ||
-          (t.nombre || "").toLowerCase().includes(query) ||
-          (t.abreviatura || "").toLowerCase().includes(query) ||
-          (t.ciudad || "").toLowerCase().includes(query);
-        return matchConf && matchText;
-      });
-
+      let filtered = allTeams.filter(t => (currentConf === "ALL" || (t.conferencia || "") === currentConf) && (!query || (t.nombre || "").toLowerCase().includes(query) || (t.abreviatura || "").toLowerCase().includes(query) || (t.ciudad || "").toLowerCase().includes(query)));
       filtered.sort((a, b) => {
-        const va = getSortValue(a, sortKey);
-        const vb = getSortValue(b, sortKey);
-        if (typeof va === "string") return sortDesc ? vb.localeCompare(va) : va.localeCompare(vb);
-        return sortDesc ? vb - va : va - vb;
+        const va = getSortValue(a, sortKey), vb = getSortValue(b, sortKey);
+        return typeof va === "string" ? (sortDesc ? vb.localeCompare(va) : va.localeCompare(vb)) : (sortDesc ? vb - va : va - vb);
       });
 
       const tbody = document.getElementById("teamRows");
       tbody.innerHTML = filtered.map((t, idx) => {
-        const s = t.temporada || {};
-        const adv = s.avanzadas || {};
-        const l20 = t.ultimos_20_resumen || {};
-        const netClass = (adv.net_rtg ?? 0) >= 0 ? "pos" : "neg";
-        const l20Class = (l20.net_rtg ?? 0) >= 0 ? "pos" : "neg";
+        const s = t.temporada || {}, adv = s.avanzadas || {}, l20 = t.ultimos_20_resumen || {};
         const trendDelta = (l20.net_rtg ?? 0) - (adv.net_rtg ?? 0);
-        const trendHtml = trendDelta >= 1.0
-          ? `<span class="trend-up" title="Trending up vs season">▲</span>`
-          : trendDelta <= -1.0
-          ? `<span class="trend-down" title="Trending down vs season">▼</span>`
-          : "";
-
+        const trendHtml = trendDelta >= 1.0 ? `<span class="trend-up">▲</span>` : trendDelta <= -1.0 ? `<span class="trend-down">▼</span>` : "";
         return `
           <tr data-id="${t.id}">
             <td class="muted">${idx + 1}</td>
-            <td>
-              <div class="team-cell">
-                <span class="abbr">${t.abreviatura}</span>
-                <span>${t.nombre}</span>
-              </div>
-            </td>
+            <td><div class="team-cell"><span class="abbr">${t.abreviatura}</span><span>${t.nombre}</span></div></td>
             <td>${s.ganados ?? 0}-${s.perdidos ?? 0}</td>
             <td>${(adv.ortg ?? 0).toFixed(1)}</td>
             <td>${(adv.drtg ?? 0).toFixed(1)}</td>
-            <td class="${netClass}">${fmtSigned(adv.net_rtg)}</td>
+            <td class="${(adv.net_rtg ?? 0) >= 0 ? "pos" : "neg"}">${fmtSigned(adv.net_rtg)}</td>
             <td>${(adv.pace ?? 0).toFixed(1)}</td>
             <td>${(s.pts_favor_prom ?? 0).toFixed(1)}</td>
             <td>${(s.pts_contra_prom ?? 0).toFixed(1)}</td>
-            <td class="${l20Class}">${fmtSigned(l20.net_rtg)} ${trendHtml} <span class="muted">(${l20.record || "-"})</span></td>
+            <td class="${(l20.net_rtg ?? 0) >= 0 ? "pos" : "neg"}">${fmtSigned(l20.net_rtg)} ${trendHtml} <span class="muted">(${l20.record || "-"})</span></td>
           </tr>
         `;
       }).join("");
 
-      tbody.querySelectorAll("tr").forEach(row => {
-        row.addEventListener("click", () => {
-          const team = allTeams.find(x => String(x.id) === row.dataset.id);
-          if (team) openModal(team);
-        });
-      });
+      tbody.querySelectorAll("tr").forEach(row => row.addEventListener("click", () => {
+        const team = allTeams.find(x => String(x.id) === row.dataset.id);
+        if (team) openModal(team);
+      }));
     };
 
     const openModal = (team) => {
-      const l20 = team.ultimos_20_resumen || {};
-      const games = team.ultimos_20_partidos || [];
-      const splits = getHomeAwaySplits(team);
-      const vol = getMarginVolatility(team);
-
+      const l20 = team.ultimos_20_resumen || {}, games = team.ultimos_20_partidos || [], splits = getHomeAwaySplits(team), vol = getMarginVolatility(team);
       document.getElementById("modalTitle").textContent = `${team.nombre} (${team.abreviatura})`;
       document.getElementById("modalSubtitle").textContent = `${team.conferencia} · ${team.division} — Last ${games.length} Games`;
       document.getElementById("modalSummary").innerHTML = `
@@ -2211,21 +2420,16 @@
         <div class="stat-box"><div class="label">L20 Road</div><div class="value ${splits.away.net >= 0 ? "pos" : "neg"}">${splits.away.record}</div></div>
         <div class="stat-box"><div class="label">Volatility (σ)</div><div class="value">${vol.stdDev.toFixed(1)}</div></div>
       `;
-
       document.getElementById("modalGames").innerHTML = games.map(g => {
-        const adv = g.avanzadas_estimadas || {};
-        const q = g.cuartos || {};
+        const adv = g.avanzadas_estimadas || {}, q = g.cuartos || {};
         const qText = ["q1", "q2", "q3", "q4"].map(k => q[k]?.a_favor ?? "-").join(" / ");
-        const vs = g.condicion === "local" ? "vs" : "@";
-        const resClass = g.resultado === "W" ? "badge-w" : "badge-l";
-        const diffClass = (g.diferencial ?? 0) >= 0 ? "pos" : "neg";
         return `
           <tr>
             <td class="muted">${g.fecha || "-"}</td>
-            <td>${vs} ${g.rival?.abreviatura || "-"}</td>
-            <td class="${resClass}">${g.resultado}</td>
+            <td>${g.condicion === "local" ? "vs" : "@"} ${g.rival?.abreviatura || "-"}</td>
+            <td class="${g.resultado === "W" ? "badge-w" : "badge-l"}">${g.resultado}</td>
             <td>${g.puntos_a_favor}-${g.puntos_en_contra}</td>
-            <td class="${diffClass}">${g.diferencial > 0 ? "+" : ""}${g.diferencial}</td>
+            <td class="${(g.diferencial ?? 0) >= 0 ? "pos" : "neg"}">${g.diferencial > 0 ? "+" : ""}${g.diferencial}</td>
             <td>${(adv.ortg ?? 0).toFixed(1)}</td>
             <td>${(adv.drtg ?? 0).toFixed(1)}</td>
             <td class="${(adv.net_rtg ?? 0) >= 0 ? "pos" : "neg"}">${fmtSigned(adv.net_rtg)}</td>
@@ -2234,80 +2438,41 @@
           </tr>
         `;
       }).join("");
-
       document.getElementById("modalBackdrop").classList.add("open");
     };
 
     document.getElementById("teamASelect").addEventListener("change", renderMatchup);
     document.getElementById("teamBSelect").addEventListener("change", renderMatchup);
     document.getElementById("swapTeamsBtn").addEventListener("click", () => {
-      const a = document.getElementById("teamASelect");
-      const b = document.getElementById("teamBSelect");
-      const temp = a.value;
-      a.value = b.value;
-      b.value = temp;
-      renderMatchup();
+      const a = document.getElementById("teamASelect"), b = document.getElementById("teamBSelect");
+      const temp = a.value; a.value = b.value; b.value = temp; renderMatchup();
     });
+    document.getElementById("closeModal").addEventListener("click", () => document.getElementById("modalBackdrop").classList.remove("open"));
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => { if (e.target.id === "modalBackdrop") document.getElementById("modalBackdrop").classList.remove("open"); });
 
-    document.getElementById("closeModal").addEventListener("click", () => {
-      document.getElementById("modalBackdrop").classList.remove("open");
-    });
-    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
-      if (e.target.id === "modalBackdrop") document.getElementById("modalBackdrop").classList.remove("open");
-    });
-
-    const openLogin = () => {
-      document.getElementById("authMsg").style.display = "none";
-      document.getElementById("loginBackdrop").classList.add("open");
-    };
-    document.getElementById("loginOpenBtn").addEventListener("click", openLogin);
-    document.getElementById("lockLoginBtn").addEventListener("click", openLogin);
-    document.getElementById("proLockLoginBtn").addEventListener("click", openLogin);
-    document.getElementById("closeLogin").addEventListener("click", () => {
-      document.getElementById("loginBackdrop").classList.remove("open");
-    });
+    const openLogin = () => { document.getElementById("authMsg").style.display = "none"; document.getElementById("loginBackdrop").classList.add("open"); };
+    ["loginOpenBtn", "lockLoginBtn", "proLockLoginBtn", "sharpLockLoginBtn"].forEach(id => document.getElementById(id)?.addEventListener("click", openLogin));
+    document.getElementById("closeLogin").addEventListener("click", () => document.getElementById("loginBackdrop").classList.remove("open"));
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const btn = document.getElementById("loginSubmitBtn");
-      const msg = document.getElementById("authMsg");
-      btn.disabled = true;
-      btn.textContent = "Signing in...";
-      msg.style.display = "none";
-
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-
-      btn.disabled = false;
-      btn.textContent = "Sign In";
-
-      if (error) {
-        msg.textContent = error.message;
-        msg.style.display = "block";
-        return;
-      }
-
+      const btn = document.getElementById("loginSubmitBtn"), msg = document.getElementById("authMsg");
+      btn.disabled = true; btn.textContent = "Signing in..."; msg.style.display = "none";
+      const { error } = await supabaseClient.auth.signInWithPassword({ email: document.getElementById("loginEmail").value.trim(), password: document.getElementById("loginPassword").value });
+      btn.disabled = false; btn.textContent = "Sign In";
+      if (error) { msg.textContent = error.message; msg.style.display = "block"; return; }
       document.getElementById("loginBackdrop").classList.remove("open");
       await syncSession();
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      await supabaseClient.auth.signOut();
-      currentUserPlan = 'free';
-      applyAccessUI(null);
-    });
-
+    document.getElementById("logoutBtn").addEventListener("click", async () => { await supabaseClient.auth.signOut(); currentUserPlan = 'free'; applyAccessUI(null); });
     document.getElementById("searchInput").addEventListener("input", renderTable);
     document.querySelectorAll(".controls button").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".controls button").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentConf = btn.dataset.conf;
-        renderTable();
+        btn.classList.add("active"); currentConf = btn.dataset.conf; renderTable();
       });
     });
-
     document.querySelectorAll("th[data-sort]").forEach(th => {
       th.addEventListener("click", () => {
         const key = th.dataset.sort;
@@ -2323,12 +2488,8 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         allTeams = data.equipos || [];
-
         const dt = data.actualizado_en ? new Date(data.actualizado_en).toLocaleString("en-US") : "N/A";
-        document.getElementById("metaInfo").innerHTML = `
-          Season ${data.temporada || "2026"} · ${data.total_partidos_finalizados_usados ?? 0} final games<br />
-          Updated: ${dt}
-        `;
+        document.getElementById("metaInfo").innerHTML = `Season ${data.temporada || "2026"} · ${data.total_partidos_finalizados_usados ?? 0} final games<br />Updated: ${dt}`;
         renderSignals();
         populateMatchupSelects();
         populateProjectorSelects();
@@ -2336,14 +2497,10 @@
         renderQuarterSplits();
         renderStreaksAndPace();
         renderTable();
-        loadPlayerStats();renderSituationalSplits();
+        renderSituationalSplits();
+        loadPlayerStats();
       } catch (err) {
-        document.getElementById("content").innerHTML = `
-          <div class="error-box">
-            <strong>Could not load datos.json</strong><br />
-            Make sure <code>index.html</code> and <code>datos.json</code> are in the same folder on GitHub/Vercel. (${err.message})
-          </div>
-        `;
+        document.getElementById("content").innerHTML = `<div class="error-box"><strong>Could not load datos.json</strong><br />Make sure <code>index.html</code> and <code>datos.json</code> are in the same folder on GitHub/Vercel. (${err.message})</div>`;
       }
     }
 
