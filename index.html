@@ -328,8 +328,8 @@
       color: #fff;
     }
 
-    .core-panel { display: none; }
-    .core-panel.active { display: block; }
+    .core-panel, .pro-panel { display: none; }
+    .core-panel.active, .pro-panel.active { display: block; }
 
     .q-metric-select {
       background: var(--surface-2);
@@ -356,7 +356,7 @@
     .tag-under { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
     .tag-neutral { background: rgba(138, 153, 181, 0.14); color: var(--muted); }
 
-    /* Pro Matchup Projector */
+    /* Pro Matchup Projector & Player Props Lab */
     .proj-controls {
       display: grid;
       grid-template-columns: 1fr 1fr auto auto;
@@ -433,6 +433,28 @@
       color: var(--accent);
       margin-bottom: 8px;
     }
+
+    .props-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .props-controls input {
+      flex: 1;
+      min-width: 210px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .props-controls input:focus { border-color: var(--accent); }
 
     /* Controls & Sticky Table */
     .controls {
@@ -920,13 +942,13 @@
     <!-- NIVEL 2: PRO+ (Pestañas compactas) -->
     <div class="section-title">
       <h2>Pro Analytics Lab <span class="tier-badge pro">Pro+</span></h2>
-      <span>Matchup Projector, Prop Hit-Rate Finder &amp; Situational Splits — included in Pro &amp; Sharp</span>
+      <span>Matchup Projector, Player Props Lab &amp; Situational Splits — included in Pro &amp; Sharp</span>
     </div>
 
     <div class="locked-wrap" id="proLabWrap">
       <div class="lock-overlay" id="proLockOverlay">
         <h3>🔒 Pro Member Feature</h3>
-        <p>Unlock the Matchup Projector (Fair Spread, Total &amp; 1H/2H splits), Prop Hit-Rate Finder, Player Props Lab, and Quality Splits. Available on <strong>Pro ($15)</strong> and <strong>Sharp ($50)</strong>.</p>
+        <p>Unlock the Matchup Projector (Fair Spread, Total &amp; 1H/2H splits), Player Props Lab, Quality Splits, and Prop Hit-Rate Finder. Available on <strong>Pro ($15)</strong> and <strong>Sharp ($50)</strong>.</p>
         <div class="lock-actions">
           <button type="button" class="btn-auth" id="proLockLoginBtn">Member Login</button>
           <a href="./vip.html" class="btn-vip">Unlock Pro Access</a>
@@ -937,9 +959,11 @@
         <div class="core-tabs">
           <div class="tab-group">
             <button type="button" class="core-tab-btn active" data-pro-tab="projPanel">1. Matchup Projector</button>
+            <button type="button" class="core-tab-btn" data-pro-tab="propsLabPanel">2. Player Props Lab</button>
           </div>
         </div>
 
+        <!-- Pestaña 1: Matchup Projector -->
         <div class="matchup-card pro-panel active" id="projPanel">
           <div class="proj-controls">
             <select id="projHomeSelect" class="team-select" aria-label="Home Team"></select>
@@ -951,11 +975,46 @@
               <option value="5">Model: L5 Form</option>
             </select>
             <select id="projHcaSelect" class="q-metric-select">
-              <option value="2.5" selected>Home Court: +2.5</option>
-              <option value="0">Neutral Court (0)</option>
+              <option value="2.5" selected>Standard Home Court</option>
+              <option value="0">Neutral Court</option>
             </select>
           </div>
           <div id="projResults"></div>
+        </div>
+
+        <!-- Pestaña 2: Player Props Lab -->
+        <div class="pro-panel" id="propsLabPanel">
+          <div class="props-controls">
+            <input type="text" id="propsSearchInput" placeholder="Search player (e.g. Tatum, Jokic, Ausar)..." />
+            <select id="propsTeamFilter" class="q-metric-select">
+              <option value="ALL">All Teams</option>
+            </select>
+            <select id="propsWindowSelect" class="q-metric-select">
+              <option value="season" selected>Window: Season (Logged)</option>
+              <option value="20">Window: L20</option>
+              <option value="10">Window: L10</option>
+              <option value="5">Window: L5</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Player</th>
+                  <th>Team</th>
+                  <th>GP</th>
+                  <th>MIN</th>
+                  <th>PTS</th>
+                  <th>REB</th>
+                  <th>AST</th>
+                  <th>3PM</th>
+                  <th>PRA</th>
+                  <th>+/-</th>
+                </tr>
+              </thead>
+              <tbody id="propsLabRows"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -1052,7 +1111,6 @@
     const SUPABASE_KEY = 'sb_publishable_a5pQE0HGBRaxBGbVhVN_4g_wCzmM09g';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    // Jerarquía acumulativa: Sharp incluye Pro y Core; Pro incluye Core
     const PLAN_RANK = { free: 0, core: 1, pro: 2, sharp: 3 };
     let currentUserPlan = 'free';
 
@@ -1479,7 +1537,7 @@
           <div class="proj-card highlight">
             <div class="p-label">Fair Spread</div>
             <div class="p-value">${spreadLabel}</div>
-            <div class="p-sub">Includes ${hca >= 0 ? '+' : ''}${hca.toFixed(1)} home-court edge</div>
+            <div class="p-sub">${hca > 0 ? `Includes +${hca.toFixed(1)} home-court edge` : 'Neutral court (no HCA)'}</div>
           </div>
           <div class="proj-card">
             <div class="p-label">Projected Total (O/U)</div>
@@ -1513,6 +1571,148 @@
     ["projHomeSelect", "projAwaySelect", "projWindowSelect", "projHcaSelect"].forEach(id => {
       document.getElementById(id)?.addEventListener("change", renderMatchupProjector);
     });
+
+    // Pestañas del bloque Pro+
+    document.querySelectorAll('.core-tab-btn[data-pro-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.core-tab-btn[data-pro-tab]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.pro-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.proTab).classList.add('active');
+      });
+    });
+
+    // PRO #2: Player Props Lab (leyendo stats_jugadores_2026.json)
+    let allPlayersMap = [];
+
+    const parseMinutes = (minStr) => {
+      if (!minStr || typeof minStr !== 'string') return 0;
+      const parts = minStr.split(':');
+      if (parts.length !== 2) return Number(minStr) || 0;
+      return Number(parts[0]) + (Number(parts[1]) / 60);
+    };
+
+    async function loadPlayerStats() {
+      try {
+        const res = await fetch('./stats_jugadores_2026.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const raw = await res.json();
+
+        const gameDateMap = {};
+        allTeams.forEach(t => {
+          (t.ultimos_20_partidos || []).forEach(g => {
+            if (g.id != null && g.fecha) {
+              gameDateMap[String(g.id)] = g.fecha;
+            }
+          });
+        });
+
+        const byPlayer = {};
+        Object.entries(raw).forEach(([gameId, players]) => {
+          if (!Array.isArray(players)) return;
+          const gDate = gameDateMap[String(gameId)] || '';
+          players.forEach(p => {
+            const mins = parseMinutes(p.min);
+            if (mins <= 0) return;
+            const pid = String(p.player_id);
+            if (!byPlayer[pid]) {
+              byPlayer[pid] = {
+                player_id: pid,
+                nombre: p.nombre || 'Unknown',
+                posicion: p.posicion || '',
+                team: p.abreviatura_equipo || '',
+                games: []
+              };
+            }
+            const pts = Number(p.pts ?? 0);
+            const reb = Number(p.reb ?? 0);
+            const ast = Number(p.ast ?? 0);
+            byPlayer[pid].games.push({
+              gameId: String(gameId),
+              fecha: gDate,
+              min: mins,
+              pts,
+              reb,
+              ast,
+              fg3m: Number(p.fg3m ?? 0),
+              pra: pts + reb + ast,
+              pm: Number(p.plus_minus ?? 0)
+            });
+          });
+        });
+
+        allPlayersMap = Object.values(byPlayer).map(pl => {
+          pl.games.sort((a, b) => {
+            if (a.fecha && b.fecha) return b.fecha.localeCompare(a.fecha);
+            return Number(b.gameId) - Number(a.gameId);
+          });
+          return pl;
+        });
+
+        const teamFilter = document.getElementById('propsTeamFilter');
+        if (teamFilter) {
+          const teams = [...new Set(allPlayersMap.map(p => p.team).filter(Boolean))].sort();
+          teamFilter.innerHTML = `<option value="ALL">All Teams</option>` +
+            teams.map(tm => `<option value="${tm}">${tm}</option>`).join('');
+        }
+
+        renderPlayerPropsLab();
+      } catch (err) {
+        console.error('Error loading stats_jugadores_2026.json:', err);
+      }
+    }
+
+    const renderPlayerPropsLab = () => {
+      const tbody = document.getElementById('propsLabRows');
+      if (!tbody) return;
+      const query = (document.getElementById('propsSearchInput')?.value || '').trim().toLowerCase();
+      const teamSel = document.getElementById('propsTeamFilter')?.value || 'ALL';
+      const winVal = document.getElementById('propsWindowSelect')?.value || 'season';
+
+      const rows = allPlayersMap
+        .filter(p => {
+          const okTeam = teamSel === 'ALL' || p.team === teamSel;
+          const okName = !query || p.nombre.toLowerCase().includes(query) || p.team.toLowerCase().includes(query);
+          return okTeam && okName;
+        })
+        .map(p => {
+          const gList = winVal === 'season' ? p.games : p.games.slice(0, Number(winVal));
+          const n = gList.length || 1;
+          const avg = (fn) => gList.reduce((acc, g) => acc + fn(g), 0) / n;
+          return {
+            p,
+            gp: gList.length,
+            min: avg(g => g.min),
+            pts: avg(g => g.pts),
+            reb: avg(g => g.reb),
+            ast: avg(g => g.ast),
+            fg3m: avg(g => g.fg3m),
+            pra: avg(g => g.pra),
+            pm: avg(g => g.pm)
+          };
+        })
+        .sort((a, b) => b.pts - a.pts)
+        .slice(0, 120);
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.p.nombre}</strong> <span class="muted" style="font-size:0.76rem;">${r.p.posicion}</span></td>
+          <td><span class="abbr">${r.p.team}</span></td>
+          <td class="muted">${r.gp}</td>
+          <td>${r.min.toFixed(1)}</td>
+          <td><strong>${r.pts.toFixed(1)}</strong></td>
+          <td>${r.reb.toFixed(1)}</td>
+          <td>${r.ast.toFixed(1)}</td>
+          <td>${r.fg3m.toFixed(1)}</td>
+          <td class="pos">${r.pra.toFixed(1)}</td>
+          <td class="${r.pm >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.pm)}</td>
+        </tr>
+      `).join('');
+    };
+
+    document.getElementById('propsSearchInput')?.addEventListener('input', renderPlayerPropsLab);
+    document.getElementById('propsTeamFilter')?.addEventListener('change', renderPlayerPropsLab);
+    document.getElementById('propsWindowSelect')?.addEventListener('change', renderPlayerPropsLab);
 
     document.querySelectorAll('.core-tab-btn[data-core-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1905,6 +2105,7 @@
         renderQuarterSplits();
         renderStreaksAndPace();
         renderTable();
+        loadPlayerStats();
       } catch (err) {
         document.getElementById("content").innerHTML = `
           <div class="error-box">
