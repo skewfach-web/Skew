@@ -961,6 +961,7 @@
             <button type="button" class="core-tab-btn active" data-pro-tab="projPanel">1. Matchup Projector</button>
             <button type="button" class="core-tab-btn" data-pro-tab="propsLabPanel">2. Player Props Lab</button>
             <button type="button" class="core-tab-btn" data-pro-tab="splitsPanel">3. Quality &amp; Situational Splits</button>
+            <button type="button" class="core-tab-btn" data-pro-tab="hitRatePanel">4. ⭐ Prop Hit-Rate Finder</button>
           </div>
         </div>
 
@@ -1031,6 +1032,46 @@
             <table>
               <thead id="splitsHead"></thead>
               <tbody id="splitsRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <!-- Pestaña 4 (JOYA PRO): Prop Hit-Rate Finder -->
+        <div class="pro-panel" id="hitRatePanel">
+          <div class="props-controls">
+            <input type="text" id="hrSearchInput" placeholder="Search player (e.g. Tatum, Jokic, Curry)..." />
+            <select id="hrTeamFilter" class="q-metric-select">
+              <option value="ALL">All Teams</option>
+            </select>
+            <select id="hrStatSelect" class="q-metric-select">
+              <option value="pts" selected>Stat: PTS</option>
+              <option value="reb">Stat: REB</option>
+              <option value="ast">Stat: AST</option>
+              <option value="fg3m">Stat: 3PM</option>
+              <option value="pra">Stat: PRA</option>
+            </select>
+            <select id="hrWindowSelect" class="q-metric-select">
+              <option value="10" selected>Window: L10</option>
+              <option value="5">Window: L5</option>
+              <option value="20">Window: L20</option>
+              <option value="season">Window: Season</option>
+            </select>
+            <input type="number" id="hrLineInput" step="0.5" placeholder="Line (auto = Szn Avg)" style="max-width: 170px;" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Player</th>
+                  <th>Team</th>
+                  <th>Line Used</th>
+                  <th>Avg (Win)</th>
+                  <th>Edge vs Line</th>
+                  <th>Hits</th>
+                  <th>Hit Rate</th>
+                  <th>Last 5 (O/U)</th>
+                </tr>
+              </thead>
+              <tbody id="hitRateRows"></tbody>
             </table>
           </div>
         </div>
@@ -1673,6 +1714,13 @@
           teamFilter.innerHTML = `<option value="ALL">All Teams</option>` +
             teams.map(tm => `<option value="${tm}">${tm}</option>`).join('');
         }
+        const hrTeamFilter = document.getElementById('hrTeamFilter');
+        if (hrTeamFilter) {
+          const teams = [...new Set(allPlayersMap.map(p => p.team).filter(Boolean))].sort();
+          hrTeamFilter.innerHTML = `<option value="ALL">All Teams</option>` +
+            teams.map(tm => `<option value="${tm}">${tm}</option>`).join('');
+        }
+        renderHitRateFinder();
 
         renderPlayerPropsLab();
       } catch (err) {
@@ -1835,6 +1883,67 @@
     };
 
     document.getElementById('splitsViewSelect')?.addEventListener('change', renderSituationalSplits);
+    // PRO #4 (JOYA): Prop Hit-Rate Finder
+    const renderHitRateFinder = () => {
+      const tbody = document.getElementById('hitRateRows');
+      if (!tbody || !allPlayersMap.length) return;
+
+      const query = (document.getElementById('hrSearchInput')?.value || '').trim().toLowerCase();
+      const teamSel = document.getElementById('hrTeamFilter')?.value || 'ALL';
+      const statKey = document.getElementById('hrStatSelect')?.value || 'pts';
+      const winVal = document.getElementById('hrWindowSelect')?.value || '10';
+      const manualLineRaw = document.getElementById('hrLineInput')?.value;
+      const hasManualLine = manualLineRaw !== '' && !isNaN(Number(manualLineRaw));
+      const manualLine = hasManualLine ? Number(manualLineRaw) : null;
+
+      const rows = allPlayersMap
+        .filter(p => {
+          const okTeam = teamSel === 'ALL' || p.team === teamSel;
+          const okName = !query || p.nombre.toLowerCase().includes(query) || p.team.toLowerCase().includes(query);
+          return okTeam && okName && p.games.length >= 3;
+        })
+        .map(p => {
+          const gList = winVal === 'season' ? p.games : p.games.slice(0, Number(winVal));
+          const sznAvg = p.games.reduce((a, g) => a + Number(g[statKey] ?? 0), 0) / (p.games.length || 1);
+          const line = hasManualLine ? manualLine : Number(sznAvg.toFixed(1));
+          const winAvg = gList.reduce((a, g) => a + Number(g[statKey] ?? 0), 0) / (gList.length || 1);
+          const hits = gList.filter(g => Number(g[statKey] ?? 0) > line).length;
+          const hitRate = (hits / (gList.length || 1)) * 100;
+          const edge = winAvg - line;
+
+          const l5Html = p.games.slice(0, 5).map(g => {
+            const over = Number(g[statKey] ?? 0) > line;
+            return `<span class="tag-pill ${over ? 'tag-hot' : 'tag-cold'}" style="padding:1px 5px;margin:0 1px;">${over ? 'O' : 'U'}</span>`;
+          }).join('');
+
+          return { p, line, winAvg, edge, hits, total: gList.length, hitRate, l5Html };
+        })
+        .sort((a, b) => (b.hitRate - a.hitRate) || (b.edge - a.edge))
+        .slice(0, 120);
+
+      tbody.innerHTML = rows.map(r => {
+        const badgeCls = r.hitRate >= 70 ? 'tag-hot' : r.hitRate <= 35 ? 'tag-cold' : 'tag-neutral';
+        return `
+          <tr>
+            <td><strong>${r.p.nombre}</strong> <span class="muted" style="font-size:0.76rem;">${r.p.posicion}</span></td>
+            <td><span class="abbr">${r.p.team}</span></td>
+            <td><strong>${r.line.toFixed(1)}</strong></td>
+            <td>${r.winAvg.toFixed(1)}</td>
+            <td class="${r.edge >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.edge)}</td>
+            <td>${r.hits} / ${r.total}</td>
+            <td><span class="tag-pill ${badgeCls}">${r.hitRate.toFixed(0)}%</span></td>
+            <td>${r.l5Html}</td>
+          </tr>
+        `;
+      }).join('');
+    };
+
+    ['hrSearchInput', 'hrLineInput'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', renderHitRateFinder);
+    });
+    ['hrTeamFilter', 'hrStatSelect', 'hrWindowSelect'].forEach(id => {
+      document.getElementById(id)?.addEventListener('change', renderHitRateFinder);
+    });
 
     document.querySelectorAll('.core-tab-btn[data-core-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
