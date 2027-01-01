@@ -1199,7 +1199,7 @@
         <div class="core-tabs">
           <div class="tab-group">
             <button type="button" class="core-tab-btn active" data-sharp-tab="injuryPanel">1. 🔥 Injury Impact Simulator</button>
-            <button type="button" class="core-tab-btn" data-sharp-tab="mcPanel">2. 🎲 Monte Carlo &amp; EV</button>
+            <button type="button" class="core-tab-btn" data-sharp-tab="mcPanel">2. 🎲 Probabilities Simulator</button>
             <button type="button" class="core-tab-btn" data-sharp-tab="boostPanel">3. 🚀 Teammate Boost</button>
             <button type="button" class="core-tab-btn" data-sharp-tab="customModelPanel">4. ⚙️ Custom Model</button>
             <button type="button" class="core-tab-btn" data-sharp-tab="exportPanel">5. 📥 CSV Export Lab</button>
@@ -1221,19 +1221,18 @@
           <div class="injury-grid" id="injuryCheckboxes"></div>
         </div>
 
-        <!-- Sharp Pestaña 2: Monte Carlo & EV Calculator -->
+        <!-- Sharp Pestaña 2: Probabilities Simulator (Full Game, Halves & Quarters) -->
         <div class="matchup-card sharp-panel" id="mcPanel">
           <div class="props-controls">
-            <select id="mcMarketSelect" class="q-metric-select">
-              <option value="spread" selected>Market: Home Spread</option>
-              <option value="total_over">Market: Total Over</option>
-              <option value="total_under">Market: Total Under</option>
-            </select>
-            <input type="number" id="mcLineInput" step="0.5" placeholder="Book Line (e.g. -4.5 or 224.5)" value="-3.5" style="max-width: 210px;" />
-            <input type="number" id="mcOddsInput" step="5" placeholder="Odds (e.g. -110)" value="-110" style="max-width: 170px;" />
-            <button type="button" class="btn-sharp" id="mcRunBtn">Run 10,000 Simulations</button>
+            <input type="number" id="mcSpreadInput" step="0.5" placeholder="Home Handicap (e.g. -4.5)" value="-3.5" style="max-width: 190px;" />
+            <input type="number" id="mcTotalInput" step="0.5" placeholder="Game Total O/U (e.g. 224.5)" value="224.5" style="max-width: 200px;" />
+            <input type="number" id="mcHomeTotalInput" step="0.5" placeholder="Home Team O/U (auto)" style="max-width: 185px;" />
+            <input type="number" id="mcAwayTotalInput" step="0.5" placeholder="Away Team O/U (auto)" style="max-width: 185px;" />
+            <button type="button" class="btn-sharp" id="mcRunBtn">Simulate 10,000x</button>
           </div>
-          <p class="muted" style="font-size:0.8rem;margin-bottom:14px;">Uses the matchup selected in <strong>1. Injury Impact Simulator</strong> (including any players currently marked <strong>OUT</strong>) and each team's real margin volatility (σ).</p>
+          <p class="muted" style="font-size:0.8rem;margin-bottom:14px;">
+            Uses the matchup from <strong>1. Injury Impact Simulator</strong> (including any <strong>OUT</strong> players). Full-game lines are automatically scaled for <strong>1H, 2H, Q1, Q2, Q3 &amp; Q4</strong>.
+          </p>
           <div id="mcResults"></div>
         </div>
 
@@ -2075,45 +2074,153 @@
       const box = document.getElementById('mcResults');
       if (!proj || !box) return;
 
-      const market = document.getElementById('mcMarketSelect')?.value || 'spread';
-      const line = Number(document.getElementById('mcLineInput')?.value ?? -3.5);
-      const odds = Number(document.getElementById('mcOddsInput')?.value ?? -110);
+      const spreadLine = Number(document.getElementById('mcSpreadInput')?.value ?? -3.5);
+      const gameTotalLine = Number(document.getElementById('mcTotalInput')?.value ?? proj.adjTotal.toFixed(1));
+
+      const homeTotalRaw = document.getElementById('mcHomeTotalInput')?.value;
+      const awayTotalRaw = document.getElementById('mcAwayTotalInput')?.value;
+      const homeTotalLine = (homeTotalRaw !== '' && !isNaN(Number(homeTotalRaw))) ? Number(homeTotalRaw) : Number(proj.adjHomePts.toFixed(1));
+      const awayTotalLine = (awayTotalRaw !== '' && !isNaN(Number(awayTotalRaw))) ? Number(awayTotalRaw) : Number(proj.adjAwayPts.toFixed(1));
 
       const sdH = Math.max(7, getMarginVolatility(proj.home).stdDev || 11.5);
       const sdA = Math.max(7, getMarginVolatility(proj.away).stdDev || 11.5);
       const sdMargin = (sdH + sdA) / 2;
-      const sdTotal = sdMargin * 1.15;
+      const sdTeam = sdMargin * 0.78;
 
       const N = 10000;
-      let homeWins = 0, covers = 0;
-      const expMargin = proj.adjHomePts - proj.adjAwayPts;
-      const expTotal = proj.adjTotal;
+      const simPeriod = (expH, expA, lineSpread, lineTot, lineHTot, lineATot, scale) => {
+        const sTeam = sdTeam * Math.sqrt(scale);
+        let hWin = 0, hCov = 0, gOver = 0, hOver = 0, aOver = 0;
+        for (let i = 0; i < N; i++) {
+          const hp = expH + randNormal() * sTeam;
+          const ap = expA + randNormal() * sTeam;
+          const margin = hp - ap;
+          const tot = hp + ap;
+          if (margin > 0) hWin++;
+          if (margin + lineSpread > 0) hCov++;
+          if (tot > lineTot) gOver++;
+          if (hp > lineHTot) hOver++;
+          if (ap > lineATot) aOver++;
+        }
+        return {
+          expH, expA, lineSpread, lineTot, lineHTot, lineATot,
+          hWinPct: (hWin / N) * 100, aWinPct: 100 - (hWin / N) * 100,
+          hCovPct: (hCov / N) * 100, aCovPct: 100 - (hCov / N) * 100,
+          gOverPct: (gOver / N) * 100, gUnderPct: 100 - (gOver / N) * 100,
+          hOverPct: (hOver / N) * 100, hUnderPct: 100 - (hOver / N) * 100,
+          aOverPct: (aOver / N) * 100, aUnderPct: 100 - (aOver / N) * 100
+        };
+      };
 
-      for (let i = 0; i < N; i++) {
-        const simMargin = expMargin + randNormal() * sdMargin;
-        const simTotal = expTotal + randNormal() * sdTotal;
-        if (simMargin > 0) homeWins++;
-        if (market === 'spread' && (simMargin + line) > 0) covers++;
-        else if (market === 'total_over' && simTotal > line) covers++;
-        else if (market === 'total_under' && simTotal < line) covers++;
-      }
+      const fg = simPeriod(proj.adjHomePts, proj.adjAwayPts, spreadLine, gameTotalLine, homeTotalLine, awayTotalLine, 1);
 
-      const winProb = (homeWins / N) * 100;
-      const coverProb = covers / N;
-      const impliedProb = americanToImplied(odds);
-      const decOdds = americanToDecimal(odds);
-      const edgePct = (coverProb - impliedProb) * 100;
-      const evPct = ((coverProb * (decOdds - 1)) - (1 - coverProb)) * 100;
-      const b = decOdds - 1;
-      const kellyFull = Math.max(0, (b * coverProb - (1 - coverProb)) / b);
-      const kellyQuarter = (kellyFull * 0.25) * 100;
+      const getPeriodExp = (pKey, frac) => {
+        const hAvg = proj.home.temporada?.promedios_por_cuarto?.[pKey]?.pts_favor_prom;
+        const aAvg = proj.away.temporada?.promedios_por_cuarto?.[pKey]?.pts_favor_prom;
+        if (hAvg && aAvg) {
+          const sumH = proj.home.temporada?.pts_favor_prom || proj.adjHomePts;
+          const sumA = proj.away.temporada?.pts_favor_prom || proj.adjAwayPts;
+          return {
+            h: proj.adjHomePts * (hAvg / sumH),
+            a: proj.adjAwayPts * (aAvg / sumA)
+          };
+        }
+        return { h: proj.adjHomePts * frac, a: proj.adjAwayPts * frac };
+      };
+
+      const periods = [
+        { label: '1st Half (1H)', key: 'h1', frac: 0.5 },
+        { label: '2nd Half (2H)', key: 'h2', frac: 0.5 },
+        { label: 'Quarter 1 (Q1)', key: 'q1', frac: 0.25 },
+        { label: 'Quarter 2 (Q2)', key: 'q2', frac: 0.25 },
+        { label: 'Quarter 3 (Q3)', key: 'q3', frac: 0.25 },
+        { label: 'Quarter 4 (Q4)', key: 'q4', frac: 0.25 }
+      ].map(p => {
+        const exp = getPeriodExp(p.key, p.frac);
+        return {
+          label: p.label,
+          ...simPeriod(exp.h, exp.a, spreadLine * p.frac, gameTotalLine * p.frac, homeTotalLine * p.frac, awayTotalLine * p.frac, p.frac)
+        };
+      });
+
+      const pctClass = (v) => v >= 55 ? 'pos' : v <= 45 ? 'neg' : '';
+      const fmtSp = (abbr, sp) => `${abbr} ${sp > 0 ? '+' : ''}${sp.toFixed(1)}`;
 
       box.innerHTML = `
-        <div class="proj-summary-grid">
-          <div class="proj-card"><div class="p-label">Win Prob (${proj.home.abreviatura})</div><div class="p-value">${winProb.toFixed(1)}%</div><div class="p-sub">${proj.away.abreviatura}: ${(100 - winProb).toFixed(1)}%</div></div>
-          <div class="proj-card sharp-hl"><div class="p-label">Cover / Hit Prob</div><div class="p-value">${(coverProb * 100).toFixed(1)}%</div><div class="p-sub">Book Implied: ${(impliedProb * 100).toFixed(1)}%</div></div>
-          <div class="proj-card"><div class="p-label">Model Edge / EV</div><div class="p-value ${evPct >= 0 ? 'pos' : 'neg'}">${fmtSigned(evPct)}% EV</div><div class="p-sub">Edge: ${fmtSigned(edgePct)}%</div></div>
-          <div class="proj-card"><div class="p-label">¼ Kelly Stake</div><div class="p-value">${kellyQuarter.toFixed(2)}%</div><div class="p-sub">${evPct > 0 ? 'Suggested bankroll unit' : 'No edge — Pass'}</div></div>
+        <div class="proj-summary-grid" style="margin-bottom:14px;">
+          <div class="proj-card sharp-hl">
+            <div class="p-label">Win Probability (ML)</div>
+            <div class="p-value" style="font-size:1.15rem;">
+              ${proj.home.abreviatura} <span class="${pctClass(fg.hWinPct)}">${fg.hWinPct.toFixed(1)}%</span><br/>
+              ${proj.away.abreviatura} <span class="${pctClass(fg.aWinPct)}">${fg.aWinPct.toFixed(1)}%</span>
+            </div>
+            <div class="p-sub">Proj: ${fg.expH.toFixed(1)} – ${fg.expA.toFixed(1)}</div>
+          </div>
+          <div class="proj-card sharp-hl">
+            <div class="p-label">Spread Cover Prob</div>
+            <div class="p-value" style="font-size:1.15rem;">
+              ${fmtSp(proj.home.abreviatura, spreadLine)}: <span class="${pctClass(fg.hCovPct)}">${fg.hCovPct.toFixed(1)}%</span><br/>
+              ${fmtSp(proj.away.abreviatura, -spreadLine)}: <span class="${pctClass(fg.aCovPct)}">${fg.aCovPct.toFixed(1)}%</span>
+            </div>
+            <div class="p-sub">Handicap entered: ${spreadLine > 0 ? '+' : ''}${spreadLine}</div>
+          </div>
+          <div class="proj-card">
+            <div class="p-label">Game Total O/U (${gameTotalLine})</div>
+            <div class="p-value" style="font-size:1.15rem;">
+              Over: <span class="${pctClass(fg.gOverPct)}">${fg.gOverPct.toFixed(1)}%</span><br/>
+              Under: <span class="${pctClass(fg.gUnderPct)}">${fg.gUnderPct.toFixed(1)}%</span>
+            </div>
+            <div class="p-sub">Proj Total: ${(fg.expH + fg.expA).toFixed(1)}</div>
+          </div>
+          <div class="proj-card">
+            <div class="p-label">Team Totals O/U</div>
+            <div class="p-value" style="font-size:0.95rem;line-height:1.5;">
+              ${proj.home.abreviatura} (${homeTotalLine}): <span class="${pctClass(fg.hOverPct)}">O ${fg.hOverPct.toFixed(1)}%</span> / <span class="${pctClass(fg.hUnderPct)}">U ${fg.hUnderPct.toFixed(1)}%</span><br/>
+              ${proj.away.abreviatura} (${awayTotalLine}): <span class="${pctClass(fg.aOverPct)}">O ${fg.aOverPct.toFixed(1)}%</span> / <span class="${pctClass(fg.aUnderPct)}">U ${fg.aUnderPct.toFixed(1)}%</span>
+            </div>
+            <div class="p-sub">Individual Team Over/Under</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Proj Score</th>
+                <th>Win Prob (${proj.home.abreviatura} / ${proj.away.abreviatura})</th>
+                <th>Spread Prob</th>
+                <th>Game O/U</th>
+                <th>${proj.home.abreviatura} Team O/U</th>
+                <th>${proj.away.abreviatura} Team O/U</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${periods.map(p => `
+                <tr>
+                  <td><strong>${p.label}</strong></td>
+                  <td>${p.expH.toFixed(1)} – ${p.expA.toFixed(1)}</td>
+                  <td><span class="${pctClass(p.hWinPct)}">${p.hWinPct.toFixed(0)}%</span> / <span class="${pctClass(p.aWinPct)}">${p.aWinPct.toFixed(0)}%</span></td>
+                  <td>
+                    <div style="font-size:0.78rem;">${fmtSp(proj.home.abreviatura, p.lineSpread)}: <strong class="${pctClass(p.hCovPct)}">${p.hCovPct.toFixed(0)}%</strong></div>
+                    <div style="font-size:0.78rem;">${fmtSp(proj.away.abreviatura, -p.lineSpread)}: <strong class="${pctClass(p.aCovPct)}">${p.aCovPct.toFixed(0)}%</strong></div>
+                  </td>
+                  <td>
+                    <div class="muted" style="font-size:0.72rem;">Line ${p.lineTot.toFixed(1)}</div>
+                    <div style="font-size:0.8rem;"><span class="${pctClass(p.gOverPct)}">O ${p.gOverPct.toFixed(0)}%</span> / <span class="${pctClass(p.gUnderPct)}">U ${p.gUnderPct.toFixed(0)}%</span></div>
+                  </td>
+                  <td>
+                    <div class="muted" style="font-size:0.72rem;">Line ${p.lineHTot.toFixed(1)}</div>
+                    <div style="font-size:0.8rem;"><span class="${pctClass(p.hOverPct)}">O ${p.hOverPct.toFixed(0)}%</span> / <span class="${pctClass(p.hUnderPct)}">U ${p.hUnderPct.toFixed(0)}%</span></div>
+                  </td>
+                  <td>
+                    <div class="muted" style="font-size:0.72rem;">Line ${p.lineATot.toFixed(1)}</div>
+                    <div style="font-size:0.8rem;"><span class="${pctClass(p.aOverPct)}">O ${p.aOverPct.toFixed(0)}%</span> / <span class="${pctClass(p.aUnderPct)}">U ${p.aUnderPct.toFixed(0)}%</span></div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
         </div>
       `;
     };
