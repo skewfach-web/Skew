@@ -1398,8 +1398,12 @@
   <div class="modal-backdrop" id="loginBackdrop">
     <div class="modal login-modal" role="dialog" aria-modal="true">
       <div class="modal-header">
-        <h2>Member Login</h2>
+        <h2 id="authModalTitle">Member Login</h2>
         <button type="button" class="close-btn" id="closeLogin">Close</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button type="button" class="core-tab-btn active" id="authTabLogin" style="flex:1;">Sign In</button>
+        <button type="button" class="core-tab-btn" id="authTabSignup" style="flex:1;">Create Account</button>
       </div>
       <form id="loginForm">
         <div class="form-group">
@@ -1408,7 +1412,7 @@
         </div>
         <div class="form-group">
           <label for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" placeholder="••••••••" required />
+          <input type="password" id="loginPassword" placeholder="Min. 6 characters" minlength="6" required />
         </div>
         <button type="submit" class="submit-auth" id="loginSubmitBtn">Sign In</button>
         <div class="auth-msg" id="authMsg"></div>
@@ -2454,12 +2458,49 @@
     ["loginOpenBtn", "lockLoginBtn", "proLockLoginBtn", "sharpLockLoginBtn"].forEach(id => document.getElementById(id)?.addEventListener("click", openLogin));
     document.getElementById("closeLogin").addEventListener("click", () => document.getElementById("loginBackdrop").classList.remove("open"));
 
+    let authMode = 'login';
+    const setAuthMode = (mode) => {
+      authMode = mode;
+      document.getElementById('authModalTitle').textContent = mode === 'signup' ? 'Create Account' : 'Member Login';
+      document.getElementById('loginSubmitBtn').textContent = mode === 'signup' ? 'Create Account' : 'Sign In';
+      document.getElementById('authTabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('authTabSignup').classList.toggle('active', mode === 'signup');
+      const msg = document.getElementById('authMsg');
+      msg.style.display = 'none';
+      msg.style.color = '#fca5a5';
+    };
+    document.getElementById('authTabLogin').addEventListener('click', () => setAuthMode('login'));
+    document.getElementById('authTabSignup').addEventListener('click', () => setAuthMode('signup'));
+
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("loginSubmitBtn"), msg = document.getElementById("authMsg");
-      btn.disabled = true; btn.textContent = "Signing in..."; msg.style.display = "none";
-      const { error } = await supabaseClient.auth.signInWithPassword({ email: document.getElementById("loginEmail").value.trim(), password: document.getElementById("loginPassword").value });
-      btn.disabled = false; btn.textContent = "Sign In";
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      btn.disabled = true;
+      btn.textContent = authMode === 'signup' ? "Creating account..." : "Signing in...";
+      msg.style.display = "none";
+      msg.style.color = '#fca5a5';
+
+      if (authMode === 'signup') {
+        const { data, error } = await supabaseClient.auth.signUp({ email, password });
+        btn.disabled = false;
+        btn.textContent = "Create Account";
+        if (error) { msg.textContent = error.message; msg.style.display = "block"; return; }
+        if (!data.session) {
+          msg.style.color = '#86efac';
+          msg.textContent = "Account created! Check your email to confirm, then sign in.";
+          msg.style.display = "block";
+          return;
+        }
+        document.getElementById("loginBackdrop").classList.remove("open");
+        await syncSession();
+        return;
+      }
+
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+      btn.textContent = "Sign In";
       if (error) { msg.textContent = error.message; msg.style.display = "block"; return; }
       document.getElementById("loginBackdrop").classList.remove("open");
       await syncSession();
