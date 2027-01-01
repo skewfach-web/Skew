@@ -1516,7 +1516,7 @@
 
       // Si otro dispositivo inició sesión después, expulsamos a este
       const localSid = localStorage.getItem('skew_session_id');
-      if (profile?.active_session_id && localSid && profile.active_session_id !== localSid) {
+      if (profile?.active_session_id && profile.active_session_id !== localSid) {
         await supabaseClient.auth.signOut();
         localStorage.removeItem('skew_session_id');
         currentUserPlan = 'free';
