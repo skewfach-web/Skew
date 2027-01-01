@@ -1415,6 +1415,9 @@
           <input type="password" id="loginPassword" placeholder="Min. 6 characters" minlength="6" required />
         </div>
         <button type="submit" class="submit-auth" id="loginSubmitBtn">Sign In</button>
+        <p class="muted" style="font-size:0.76rem;text-align:center;margin-top:10px;">
+          1 active device per account. Signing in here will log out any other device.
+        </p>
         <div class="auth-msg" id="authMsg"></div>
       </form>
     </div>
@@ -1507,9 +1510,20 @@
 
       const { data: profile } = await supabaseClient
         .from('vip_users')
-        .select('plan, status')
+        .select('plan, status, active_session_id')
         .eq('id', session.user.id)
         .maybeSingle();
+
+      // Si otro dispositivo inició sesión después, expulsamos a este
+      const localSid = localStorage.getItem('skew_session_id');
+      if (profile?.active_session_id && localSid && profile.active_session_id !== localSid) {
+        await supabaseClient.auth.signOut();
+        localStorage.removeItem('skew_session_id');
+        currentUserPlan = 'free';
+        applyAccessUI(null);
+        alert('Tu cuenta fue abierta en otro dispositivo. Esta sesión ha sido cerrada.');
+        return;
+      }
 
       if (profile && profile.status === 'active' && PLAN_RANK[profile.plan] !== undefined) {
         currentUserPlan = profile.plan;
@@ -2503,6 +2517,9 @@
       btn.textContent = "Sign In";
       if (error) { msg.textContent = error.message; msg.style.display = "block"; return; }
       document.getElementById("loginBackdrop").classList.remove("open");
+      const newSessionId = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random();
+      localStorage.setItem('skew_session_id', newSessionId);
+      await supabaseClient.rpc('claim_active_session', { new_session_id: newSessionId });
       await syncSession();
     });
 
@@ -2547,6 +2564,7 @@
 
     syncSession();
     loadData();
+    setInterval(syncSession, 60000);
   </script>
 </body>
 </html>
