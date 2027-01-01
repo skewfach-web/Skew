@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Skew Basketball — VIP Plans & Access</title>
+  <title>Skew Basketball — VIP Plans &amp; Access</title>
   <style>
     :root {
       --bg: #0b0e14;
@@ -14,6 +14,8 @@
       --muted: #8fa0bc;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
+      --amber: #f59e0b;
+      --purple: #a855f7;
       --green: #10b981;
       --red: #ef4444;
     }
@@ -22,7 +24,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top, #121b2e 0%, var(--bg) 55%);
       color: var(--text);
       line-height: 1.5;
       padding: 24px 16px 64px;
@@ -83,7 +85,7 @@
 
     .hero {
       text-align: center;
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto 40px;
     }
 
@@ -123,27 +125,37 @@
     }
 
     .tier-card.featured {
-      border-color: var(--accent);
-      background: linear-gradient(180deg, rgba(59,130,246,0.08) 0%, var(--surface) 100%);
+      border-color: var(--amber);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, var(--surface) 100%);
+    }
+
+    .tier-card.sharp-card {
+      border-color: rgba(168, 85, 247, 0.55);
+      background: linear-gradient(180deg, rgba(168, 85, 247, 0.08) 0%, var(--surface) 100%);
     }
 
     .badge {
       position: absolute;
       top: 16px;
       right: 16px;
-      background: var(--accent);
-      color: #fff;
+      background: var(--amber);
+      color: #111827;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       padding: 4px 10px;
       border-radius: 999px;
     }
 
+    .badge.sharp {
+      background: var(--purple);
+      color: #fff;
+    }
+
     .tier-name {
       font-size: 20px;
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 6px;
     }
 
@@ -176,7 +188,7 @@
       font-size: 14px;
       color: var(--text);
       padding: 7px 0;
-      border-bottom: 1px solid rgba(36,48,71,0.5);
+      border-bottom: 1px solid rgba(36, 48, 71, 0.5);
       display: flex;
       gap: 10px;
       align-items: flex-start;
@@ -202,15 +214,22 @@
       transition: background 0.15s, border-color 0.15s;
     }
 
-    .select-plan-btn:hover,
-    .tier-card.featured .select-plan-btn {
+    .select-plan-btn:hover {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
     }
 
-    .tier-card.featured .select-plan-btn:hover {
-      background: var(--accent-hover);
+    .tier-card.featured .select-plan-btn {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #111827;
+    }
+
+    .tier-card.sharp-card .select-plan-btn {
+      background: linear-gradient(135deg, #9333ea, #6366f1);
+      border-color: transparent;
+      color: #fff;
     }
 
     .verification-section {
@@ -290,9 +309,7 @@
 
     .copy-btn:hover { border-color: var(--accent); }
 
-    .form-group {
-      margin-bottom: 14px;
-    }
+    .form-group { margin-bottom: 14px; }
 
     label {
       display: block;
@@ -313,9 +330,7 @@
       outline: none;
     }
 
-    input:focus, select:focus {
-      border-color: var(--accent);
-    }
+    input:focus, select:focus { border-color: var(--accent); }
 
     .submit-btn {
       width: 100%;
@@ -342,13 +357,13 @@
     }
 
     .status-msg.ok {
-      background: rgba(16,185,129,0.12);
+      background: rgba(16, 185, 129, 0.12);
       border: 1px solid var(--green);
       color: #a7f3d0;
     }
 
     .status-msg.err {
-      background: rgba(239,68,68,0.12);
+      background: rgba(239, 68, 68, 0.12);
       border: 1px solid var(--red);
       color: #fecaca;
     }
@@ -367,25 +382,25 @@
         <div class="brand-tag">Skew Basketball · Membership</div>
         <h1><span>Skew</span> VIP Access</h1>
       </div>
-      <a href="./index.html" class="back-btn">← Back to Free Feed</a>
+      <a href="./index.html" class="back-btn">← Back to Dashboard</a>
     </header>
 
     <section class="hero">
       <h2>Upgrade Your NBA Edge</h2>
-      <p>Automated daily efficiency feeds stay free for everyone. VIP tiers unlock deeper matchup splits, volatility alerts, and historical edge tracking — with transparent manual verification while we roll out automated checkout.</p>
+      <p>The League Efficiency Table &amp; Head-to-Head comparator stay free forever. Unlock automated props scanners, injury impact simulators, Monte Carlo modeling, and custom model builders.</p>
     </section>
 
     <section class="tiers-grid">
       <!-- Core -->
       <div class="tier-card">
         <div class="tier-name">Core</div>
-        <div class="tier-desc">Essential signals for daily slate scanning and team form tracking.</div>
+        <div class="tier-desc">Essential team-level form, quarter splits, and tempo trends for daily slate scanning.</div>
         <div class="tier-price">$5 <span>/ month</span></div>
         <ul class="tier-features">
-          <li>Full daily efficiency ratings &amp; L20 trends</li>
-          <li>Expanded Market Signals (Top Offense / Defense)</li>
-          <li>Extended Head-to-Head pace &amp; margin splits</li>
-          <li>Ad-free clean dashboard experience</li>
+          <li>4-Window Trends (L5 / L10 / L20 / Season)</li>
+          <li>Quarter &amp; Half Splits (Q1–Q4, 1H &amp; 2H)</li>
+          <li>Over/Under Streaks &amp; Pace Consistency</li>
+          <li>Heating Up / Cooling Off form alerts</li>
         </ul>
         <button type="button" class="select-plan-btn" data-plan="Core ($5/mo)">Select Core</button>
       </div>
@@ -394,29 +409,31 @@
       <div class="tier-card featured">
         <div class="badge">Most Popular</div>
         <div class="tier-name">Pro</div>
-        <div class="tier-desc">Advanced volatility, rolling windows, and high-signal matchup filters.</div>
+        <div class="tier-desc">Built for player props and matchup handicapping with automated hit-rate scanners.</div>
         <div class="tier-price">$15 <span>/ month</span></div>
         <ul class="tier-features">
           <li>Everything in Core</li>
-          <li>Margin volatility &amp; blowout-risk ratings</li>
-          <li>Home/Away &amp; Rest-advantage efficiency splits</li>
-          <li>Exportable daily CSV matchup sheets</li>
-          <li>Priority email support</li>
+          <li>Matchup Projector (Fair Spread, Total &amp; 1H/2H)</li>
+          <li>Player Props Lab (PTS, REB, AST, 3PM, PRA)</li>
+          <li>Quality Splits (Home/Road, B2B, vs .500+)</li>
+          <li>⭐ Prop Hit-Rate Finder (Custom Lines &amp; L5)</li>
         </ul>
         <button type="button" class="select-plan-btn" data-plan="Pro ($15/mo)">Select Pro</button>
       </div>
 
       <!-- Sharp -->
-      <div class="tier-card">
+      <div class="tier-card sharp-card">
+        <div class="badge sharp">Full Suite</div>
         <div class="tier-name">Sharp</div>
-        <div class="tier-desc">Full model access built for serious bettors and high-volume analysts.</div>
+        <div class="tier-desc">Institutional-grade simulation suite for serious bettors and data-driven analysts.</div>
         <div class="tier-price">$50 <span>/ month</span></div>
         <ul class="tier-features">
-          <li>Everything in Pro</li>
-          <li>Projected spread &amp; total efficiency edges</li>
-          <li>Raw JSON / API daily feed access</li>
-          <li>Early access to new predictive models</li>
-          <li>Direct Telegram / Discord alert channel</li>
+          <li>Everything in Pro &amp; Core</li>
+          <li>🔥 Injury / Lineup Impact Simulator</li>
+          <li>🎲 10,000-run Monte Carlo &amp; EV / Kelly Calc</li>
+          <li>🚀 Teammate Injury Boost (WITH vs WITHOUT)</li>
+          <li>⚙️ Custom Model Builder (L5/L10/L20/Szn sliders)</li>
+          <li>📥 CSV Export Lab (Teams, Splits &amp; Props)</li>
         </ul>
         <button type="button" class="select-plan-btn" data-plan="Sharp ($50/mo)">Select Sharp</button>
       </div>
